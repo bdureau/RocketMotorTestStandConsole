@@ -92,9 +92,9 @@ public class FlashFirmware extends AppCompatActivity {
     private static final String ASSET_FILE_NAME_TESTSTANDESP32V3_FILE4 = "firmwares/ESP32/MotorTestStand1.9V3.ino.partitions.bin";
 
     private static final String ASSET_FILE_NAME_TESTSTANDESP32V4_FILE1 = "firmwares/ESP32/boot_app0.bin";
-    private static final String ASSET_FILE_NAME_TESTSTANDESP32V4_FILE2 = "firmwares/ESP32/MotorTestStand1.9_V4fix.ino.bootloader.bin";
-    private static final String ASSET_FILE_NAME_TESTSTANDESP32V4_FILE3 = "firmwares/ESP32/MotorTestStand1.9_V4fix.ino.bin";
-    private static final String ASSET_FILE_NAME_TESTSTANDESP32V4_FILE4 = "firmwares/ESP32/MotorTestStand1.9_V4fix.ino.partitions.bin";
+    private static final String ASSET_FILE_NAME_TESTSTANDESP32V4_FILE2 = "firmwares/ESP32/MotorTestStand1.10V4.ino.bootloader.bin";
+    private static final String ASSET_FILE_NAME_TESTSTANDESP32V4_FILE3 = "firmwares/ESP32/MotorTestStand1.10V4.ino.bin";
+    private static final String ASSET_FILE_NAME_TESTSTANDESP32V4_FILE4 = "firmwares/ESP32/MotorTestStand1.10V4.ino.partitions.bin";
     private static final String ASSET_FILE_RESET_TESTSTANDESP32_FILE1 = "recover_firmwares/ESP32/boot_app0.bin";
     private static final String ASSET_FILE_RESET_TESTSTANDESP32_FILE2 = "recover_firmwares/ESP32/MotorTestStandReset.ino.bootloader.bin";
     private static final String ASSET_FILE_RESET_TESTSTANDESP32_FILE3 = "recover_firmwares/ESP32/MotorTestStandReset.ino.bin";
