@@ -1,53 +1,60 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurar el banco de pruebas</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
         .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
         .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
         .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .param-item { margin-bottom: 12px; }
-        .param-item strong { color: #0277BD; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
         ul, ol { padding-left: 20px; }
     </style>
 </head>
 <body>
 
-<h1>Configuración del Banco de Pruebas</h1>
+<h1>Configurar el banco de pruebas</h1>
 
-<p>La configuración del banco de pruebas está dividida en 2 pantallas. Al acceder a ellas, la aplicación se conecta a la placa y recupera la configuración almacenada en su memoria interna.</p>
+<p>La configuración del banco está repartida en 2 páginas (deslice a la izquierda o a la derecha para cambiar de página). Al abrir la pantalla, la aplicación lee la configuración guardada en la memoria del banco.</p>
 
 <div class="info-box">
-    <strong>Estado de conexión:</strong> Compruebe que el banco de pruebas esté encendido y vinculado mediante Bluetooth o USB antes de cambiar los parámetros.
+    <strong>Conexión:</strong> el banco debe estar encendido y conectado (Bluetooth o USB) antes de abrir esta pantalla.
 </div>
 
-<h2>Configuración del Banco de Pruebas (Página 1)</h2>
-<div class="param-item">
-    <p><strong>Velocidad en baudios (Baud Rate):</strong> Permite modificar la velocidad de comunicación serie (requiere reiniciar la placa).</p>
-</div>
-<div class="param-item">
-    <p><strong>Resolución del banco de pruebas:</strong> Tasa de muestreo y precisión (número de lecturas por segundo).</p>
-</div>
-<div class="param-item">
-    <p><strong>Tamaño de EEPROM:</strong> Capacidad de almacenamiento disponible en la memoria interna de la placa.</p>
-</div>
-<div class="param-item">
-    <p><strong>Duración de grabación:</strong> Tiempo máximo de registro de la curva de empuje en segundos.</p>
-</div>
-<div class="param-item">
-    <p><strong>Tipo de batería:</strong> Define el tipo de batería utilizado para generar avisos ante caídas de tensión.</p>
-</div>
+<h2>Página 1</h2>
+<div class="item"><p><strong>Baudios:</strong> velocidad serie del banco. Si la cambia, se pide una confirmación: el teléfono deberá usar después la misma velocidad o ya no podrá conectarse.</p></div>
+<div class="item"><p><strong>Resolución del banco:</strong> resolución de las medidas.</p></div>
+<div class="item"><p><strong>Tamaño EEPROM:</strong> tamaño de la memoria que almacena las curvas de empuje.</p></div>
+<div class="item"><p><strong>Tiempo máx. de grabación:</strong> duración máxima de una grabación, en segundos.</p></div>
+<div class="item"><p><strong>Tipo de batería:</strong> tipo de batería, usado para avisarle cuando la tensión es demasiado baja.</p></div>
+<div class="item"><p><strong>Tipo de sensor CH1 / CH2:</strong> sensores de presión conectados a la placa (solo en las placas con entradas de presión).</p></div>
+<div class="item"><p><strong>Tipo de telemetría:</strong> velocidad de envío de los valores de telemetría (Fast, Medium, Slow, Very slow). Use una velocidad más lenta con módulos de largo alcance.</p></div>
 
-<h2>Configuración del Banco de Pruebas (Página 2)</h2>
-<ul>
-    <li><strong>Información de firmware:</strong> Lee y muestra la versión del firmware y el modelo de placa detectado.</li>
-    <li><strong>Unidades del banco de pruebas:</strong> Permite seleccionar las unidades de medida (sistema métrico o imperial).</li>
-    <li><strong>Calibración del sensor:</strong> Permite calibrar la célula de carga mediante una masa patrón de peso conocido.</li>
-</ul>
+<h2>Página 2</h2>
+<div class="item"><p><strong>Nombre del banco:</strong> modelo y versión del firmware de la placa.</p></div>
+<div class="item"><p><strong>Unidades:</strong> unidad de empuje usada por el banco.</p></div>
+<div class="item"><p><strong>Nombre Bluetooth:</strong> nombre del Bluetooth integrado de las placas ESP32 (firmware 1.8 o posterior).</p></div>
+<div class="item"><p><strong>Factor y desplazamiento de calibración:</strong> resultado de la calibración de la célula de carga.</p></div>
+
+<h2>Calibrar la célula de carga</h2>
+<ol>
+    <li class="step-item">Introduzca el <strong>peso de calibración</strong> en kg (debe ser mayor que cero).</li>
+    <li class="step-item">Pulse <strong>[Calibrar]</strong>, retire cualquier peso de la célula y pulse OK: el banco hace la tara.</li>
+    <li class="step-item">Coloque el peso de calibración en la célula y pulse OK. El nuevo factor de calibración aparece al terminar la calibración.</li>
+    <li class="step-item">Pulse <strong>[Enviar]</strong> para guardar la nueva calibración en el banco.</li>
+</ol>
+
+<h2>Guardar</h2>
+<p>Pulse <strong>[Enviar]</strong> para mandar la configuración al banco. Si pulsa <strong>[Cerrar]</strong> o Atrás después de cambiar un valor (incluida una calibración) sin enviarlo, la aplicación le pregunta si desea enviar sus cambios: <strong>[Guardar]</strong>, <strong>[Salir sin guardar]</strong> o <strong>[Cancelar]</strong>.</p>
 
 </body>
 </html>

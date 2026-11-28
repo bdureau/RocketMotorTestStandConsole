@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Télémétrie et état</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Télémétrie et état</h1>
+
+<h2>Télémétrie</h2>
+<p>L'écran de télémétrie affiche et trace en temps réel les valeurs envoyées par le banc pendant l'allumage d'un moteur : poussée et, sur les cartes équipées de capteurs de pression, pression des voies 1 et 2. Les valeurs sont converties dans les unités choisies dans les paramètres de l'application.</p>
+<ul>
+    <li><strong>[Démarrer Tel]</strong> lance la réception des valeurs.</li>
+    <li><strong>[Arret Tel]</strong> l'arrête.</li>
+</ul>
+
+<h2>État</h2>
+<p>L'écran d'état affiche l'état du banc : poussée actuelle, pressions actuelles, tension de la batterie, type de liaison et occupation de la mémoire. Il permet de vérifier que le capteur de force et les capteurs fonctionnent correctement avant un essai.</p>
+<p>Si <em>Autoriser l'enregistrement manuel</em> est activé dans les paramètres de l'application, le bouton <strong>[Enregistrement]</strong> lance un enregistrement depuis le téléphone.</p>
+
+<div class="info-box">
+    <strong>Télémétrie longue portée :</strong> avec un module 3DR ou LoRa, choisissez un <em>type de télémétrie</em> plus lent dans la configuration du banc et vérifiez la liaison avec l'écran <em>Test de connexion</em> avant l'allumage.
+</div>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; SÉCURITÉ</div>
+    <div>Restez toujours à distance de sécurité du banc pendant l'allumage d'un moteur. Ne vous approchez jamais pour regarder le téléphone.</div>
+</div>
+
+</body>
+</html>

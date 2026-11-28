@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wgrywanie firmware</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Wgrywanie firmware</h1>
+
+<p>Najpierw wybierz firmware. Zależy on od płytki stanowiska, którą chcesz zaprogramować.</p>
+<p>Następnie zdecyduj, czy wgrać od razu firmware roboczy, czy najpierw użyć firmware ratunkowego.</p>
+
+<div class="info-box">
+    <strong>Firmware ratunkowy:</strong> użyj go, jeśli konfiguracja płytki jest uszkodzona i stanowisko nie może się już połączyć. Potem trzeba ponownie wgrać firmware roboczy.
+</div>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; UWAGA</div>
+    <div>Wgranie złego firmware sprawi, że stanowisko nie będzie działać wcale lub nie tak, jak powinno.</div>
+</div>
+
+<h2>Potrzebny sprzęt</h2>
+<p>Do zaprogramowania stanowiska potrzebny jest kabel USB-TTL i adapter OTG (USB-C lub Micro-USB) do urządzenia z Androidem.</p>
+
+<h2>Obsługiwane stanowiska</h2>
+<p>Dokładnie porównaj swoją płytkę z poniższymi zdjęciami:</p>
+
+<div class="hardware-item"><p>&bull; <strong>Stanowisko ATMega328 (prototyp)</strong> (duża wersja)</p></div>
+<div class="hardware-item"><p>&bull; <strong>Stanowisko STM32 V1</strong></p><p><img src="file:///android_asset/help/images/testStandV1-small.jpg" alt="Stanowisko STM32 V1"/></p></div>
+<div class="hardware-item"><p>&bull; <strong>Stanowisko STM32 V2</strong></p><p><img src="file:///android_asset/help/images/testStandV2-small-1.jpg" alt="Stanowisko STM32 V2"/></p></div>
+<div class="hardware-item"><p>&bull; <strong>Stanowisko ESP32 V3</strong></p><p><img src="file:///android_asset/help/images/testStandESP32-small.jpg" alt="Stanowisko ESP32"/></p></div>
+
+<h2>Instrukcje według typu płytki</h2>
+<p>Możesz też spróbować automatycznie wykryć podłączony firmware (<strong>[Wykryj firmware]</strong>).</p>
+
+<h3>1. Stanowisko z ATMega328</h3>
+<ul>
+    <li>Podłącz kabel USB.</li>
+    <li>Wybierz właściwy firmware lub go wykryj.</li>
+    <li>Naciśnij i zwolnij przycisk <strong>reset</strong> stanowiska, a następnie naciśnij <strong>[Wgraj firmware]</strong>.</li>
+</ul>
+<p><img src="file:///android_asset/help/images/alti-reset.jpg" alt="Przycisk reset ATMega328"/></p>
+
+<h3>2. Stanowisko z STM32</h3>
+<ul>
+    <li>Podłącz kabel USB.</li>
+    <li>Wybierz właściwy firmware lub go wykryj.</li>
+    <li>Przestaw zworkę <strong>BOOT0</strong> w prawo (pozycja programowania):</li>
+</ul>
+<p><img src="file:///android_asset/help/images/stm32-prog2-small.jpg" alt="STM32 BOOT0 w prawo"/></p>
+<ul>
+    <li>Naciśnij przycisk <strong>reset</strong> płytki.</li>
+    <li>Naciśnij <strong>[Wgraj firmware]</strong>.</li>
+    <li>Po zakończeniu wgrywania przestaw zworkę <strong>BOOT0</strong> z powrotem w lewo (praca normalna):</li>
+</ul>
+<p><img src="file:///android_asset/help/images/stm32-prog1-small.jpg" alt="STM32 BOOT0 w lewo"/></p>
+<ul>
+    <li>Naciśnij przycisk <strong>reset</strong>, aby uruchomić stanowisko w trybie normalnym.</li>
+</ul>
+
+<h3>3. Stanowisko z ESP32</h3>
+<ul>
+    <li>Podłącz kabel USB.</li>
+    <li>Wybierz właściwy firmware lub go wykryj.</li>
+    <li>Naciśnij i przytrzymaj górny przełącznik:</li>
+</ul>
+<p><img src="file:///android_asset/help/images/testStandESP32-top-switch.jpg" alt="Górny przełącznik ESP32"/></p>
+<ul>
+    <li>Naciśnij i zwolnij dolny przełącznik, nadal trzymając górny:</li>
+</ul>
+<p><img src="file:///android_asset/help/images/testStandESP32-bottom-switch.jpg" alt="Dolny przełącznik ESP32"/></p>
+<ul>
+    <li>Zwolnij górny przełącznik.</li>
+    <li>Naciśnij <strong>[Wgraj firmware]</strong>.</li>
+</ul>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; WAŻNA UWAGA</div>
+    <div>Nigdy nie odłączaj kabla podczas wgrywania. Firmware zostałby uszkodzony i trzeba by go wgrać od nowa.</div>
+</div>
+
+</body>
+</html>

@@ -1,17 +1,22 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configure Test Stand</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
         .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
         .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
         .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .param-item { margin-bottom: 12px; }
-        .param-item strong { color: #0277BD; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
         ul, ol { padding-left: 20px; }
     </style>
 </head>
@@ -19,35 +24,37 @@
 
 <h1>Configure Test Stand</h1>
 
-<p>The Test Stand configuration is split across 2 different screens. When opening these screens, the application connects to the Test Stand board and retrieves the configuration stored in onboard memory.</p>
+<p>The test stand configuration is split across 2 pages (swipe left or right to change page). When the screen opens, the application reads the configuration stored in the test stand memory.</p>
 
 <div class="info-box">
-    <strong>Connection Status:</strong> Ensure the Test Stand board is powered on and connected via Bluetooth or USB before updating parameters.
+    <strong>Connection:</strong> the test stand must be powered on and connected (Bluetooth or USB) before you open this screen.
 </div>
 
-<h2>Test Stand Configuration (Page 1)</h2>
-<div class="param-item">
-    <p><strong>Baud Rate:</strong> Allows changing the Test Stand serial communication speed (reboot required).</p>
-</div>
-<div class="param-item">
-    <p><strong>Test Stand Resolution:</strong> Sampling rate and measurement resolution (number of samples per second).</p>
-</div>
-<div class="param-item">
-    <p><strong>EEPROM Size:</strong> Defines onboard flash/memory storage capacity.</p>
-</div>
-<div class="param-item">
-    <p><strong>Recording Duration:</strong> Maximum recording duration in seconds for motor thrust curves.</p>
-</div>
-<div class="param-item">
-    <p><strong>Battery Type:</strong> Defines the battery chemistry used, enabling low voltage warning alerts on supported boards.</p>
-</div>
+<h2>Page 1</h2>
+<div class="item"><p><strong>Baud Rate:</strong> serial speed of the test stand. If you change it, a confirmation is requested: the phone must then use the same speed, otherwise it will not be able to connect any more.</p></div>
+<div class="item"><p><strong>Test Stand Resolution:</strong> resolution of the measurements.</p></div>
+<div class="item"><p><strong>EEPROM Size:</strong> size of the memory used to store the thrust curves.</p></div>
+<div class="item"><p><strong>Record timeout:</strong> maximum duration of a recording, in seconds.</p></div>
+<div class="item"><p><strong>Battery Type:</strong> type of battery, used to warn you when the voltage is too low.</p></div>
+<div class="item"><p><strong>CH1 / CH2 Sensor type:</strong> pressure sensors connected to the board (only on the boards that have pressure inputs).</p></div>
+<div class="item"><p><strong>Telemetry type:</strong> speed at which the telemetry values are sent (Fast, Medium, Slow, Very slow). Use a slower speed with long range modules.</p></div>
 
-<h2>Test Stand Configuration (Page 2)</h2>
-<ul>
-    <li><strong>Firmware Info:</strong> Retrieves and displays the Test Stand firmware version and hardware model.</li>
-    <li><strong>Test Stand Units:</strong> Allows selecting measurement units (Metric or Imperial).</li>
-    <li><strong>Sensor Calibration:</strong> Allows calibration of the load cell / thrust sensor using a certified known weight.</li>
-</ul>
+<h2>Page 2</h2>
+<div class="item"><p><strong>Test stand name:</strong> model and firmware version of the board.</p></div>
+<div class="item"><p><strong>Units:</strong> thrust unit used by the test stand.</p></div>
+<div class="item"><p><strong>Bluetooth name:</strong> name of the built-in Bluetooth of the ESP32 boards (firmware 1.8 or later).</p></div>
+<div class="item"><p><strong>Calibration factor and offset:</strong> result of the load cell calibration.</p></div>
+
+<h2>Calibrating the load cell</h2>
+<ol>
+    <li class="step-item">Enter the <strong>Calibration Weight</strong> in kg (it must be greater than zero).</li>
+    <li class="step-item">Tap <strong>[Calibrate]</strong>, remove any weight from the load cell and press OK: the test stand is tared.</li>
+    <li class="step-item">Put the calibration weight on the load cell and press OK. The new calibration factor is displayed when the calibration is done.</li>
+    <li class="step-item">Tap <strong>[Upload]</strong> to store the new calibration in the test stand.</li>
+</ol>
+
+<h2>Saving</h2>
+<p>Tap <strong>[Upload]</strong> to send the configuration to the test stand. If you press <strong>[Dismiss]</strong> or the Back button after changing a value (a calibration included) without uploading, the application asks whether you want to upload your changes: <strong>[Save]</strong>, <strong>[Leave without saving]</strong> or <strong>[Cancel]</strong>.</p>
 
 </body>
 </html>

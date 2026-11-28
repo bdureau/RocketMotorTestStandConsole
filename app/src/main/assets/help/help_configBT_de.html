@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfiguration des Bluetooth-Moduls</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Konfiguration des Bluetooth-Moduls</h1>
+
+<p>Damit Ihr Bluetooth-Modul den Prüfstand mit dem Telefon verbinden kann, müssen Sie es zuerst so konfigurieren, dass es mit derselben Geschwindigkeit wie die Prüfstandplatine arbeitet.</p>
+
+<p>Mit diesem Werkzeug konfigurieren Sie kompatible Module wie <strong>HC-05, HC-06 usw.</strong></p>
+
+<p><img src="file:///android_asset/help/images/bluetooth_module.jpg" alt="Bluetooth-Modul"/></p>
+
+<h2>Benötigte Hardware</h2>
+<ul>
+    <li>Ein USB-TTL-Seriell-Adapterkabel.<br/><img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="TTL-Kabel"/></li>
+    <li>Ein USB-Adapter (USB-C oder Micro-USB je nach Android-Gerät).<br/><img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="USB-Adapter"/></li>
+    <li>Ein JST-Adapter und passende JST-Kabel.</li>
+</ul>
+
+<h2>Baudrate abstimmen</h2>
+<p>Das Modul muss so konfiguriert werden, dass es mit Ihrer Platine funktioniert. Diese Module sind meist auf <strong>9600 Baud</strong> voreingestellt, Ihre Platine arbeitet standardmäßig jedoch mit <strong>38400 Baud</strong>. Achten Sie daher auf die richtige Geschwindigkeit.</p>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; VORSICHT</div>
+    <div>Ziehen Sie das Modul nicht ab und trennen Sie das Kabel nicht, während Sie die folgenden Schritte ausführen.</div>
+</div>
+
+<h2>Vorgehensweise</h2>
+<ol>
+    <li class="step-item"><strong>Hardware anschließen:</strong> Verbinden Sie das Bluetooth-Modul über das TTL-Kabel und den USB-OTG-Adapter mit Ihrem Android-Gerät.</li>
+    <li class="step-item"><strong>Modultyp wählen:</strong> Wählen Sie Ihr Bluetooth-Modulmodell. Wenn Sie es nicht kennen, wählen Sie das Standardmodell oder ein anderes kompatibles Profil. Funktioniert keines, senden Sie Fotos und Bezeichnungen Ihres Moduls an den Support.</li>
+    <li class="step-item"><strong>Konfiguration lesen:</strong> Tippen Sie auf <strong>[Konf. lesen]</strong>. Die Anwendung versucht, sich mit 38400 Baud zu verbinden. Schlägt dies fehl, versuchen Sie es erneut; sie probiert verschiedene Standard-Baudraten, bis die Verbindung steht und die aktuellen Einstellungen geladen sind.</li>
+    <li class="step-item"><strong>Konfiguration speichern:</strong> Ändern Sie die gewünschten Parameter wie Modulname, PIN oder Geschwindigkeit. Wählen Sie eine Baudrate, die mit Ihrer Platine funktioniert (meist 38400 Baud), und tippen Sie auf <strong>[Konf. speichern]</strong>. Bei einem Fehler wird das Speichern sicher abgebrochen.</li>
+</ol>
+
+<div class="info-box">
+    <strong>Hinweis:</strong> Wiederholen Sie diesen Vorgang für jedes Bluetooth-Modul, das Sie konfigurieren möchten.
+</div>
+
+<!-- unsaved-changes-note -->
+<div class="info-box">
+    <strong>Nicht gespeicherte Änderungen:</strong> Wenn Sie die aus dem Modul gelesene Konfiguration ändern und dann ohne Speichern auf <strong>[Schließen]</strong> oder die Zurück-Taste drücken, fragt die Anwendung, ob Sie Ihre Änderungen zuerst speichern möchten. Wählen Sie <strong>[Speichern]</strong>, um sie in das Modul zu schreiben, <strong>[Ohne Speichern verlassen]</strong>, um sie zu verwerfen, oder <strong>[Abbrechen]</strong>, um auf dem Bildschirm zu bleiben.
+</div>
+
+</body>
+</html>

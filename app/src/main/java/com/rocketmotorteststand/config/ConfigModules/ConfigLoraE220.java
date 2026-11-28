@@ -3,10 +3,8 @@ package com.rocketmotorteststand.config.ConfigModules;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.AlertDialog;
-import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
@@ -21,12 +19,12 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.rocketmotorteststand.ConsoleApplication;
 import com.rocketmotorteststand.Help.AboutActivity;
 import com.rocketmotorteststand.Help.HelpActivity;
 import com.rocketmotorteststand.R;
 import com.physicaloid.lib.Physicaloid;
 import com.rocketmotorteststand.ShareHandler;
+import com.rocketmotorteststand.UnsavedChangesHelper;
 import com.rocketmotorteststand.config.AppConfigTabActivity;
 
 import java.nio.ByteBuffer;
@@ -38,7 +36,10 @@ import java.nio.ByteBuffer;
  * Make sure that you report any bugs or suggestions so that it can be improved
  * @author: boris.dureau@neuf.fr
  **/
-public class ConfigLoraE220 extends AppCompatActivity {
+public class ConfigLoraE220 extends AppCompatActivity implements UnsavedChangesHelper.Screen {
+
+    // values shown after the configuration was read from the module (null = not read yet)
+    private String savedState = null;
     Physicaloid mPhysicaloid;
     public String TAG = "ConfigLoraE220.class";
 
@@ -67,6 +68,8 @@ public class ConfigLoraE220 extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_config_lora);
+        // Back button: ask to save the changes made to the module configuration
+        UnsavedChangesHelper.install(this, this);
 
         btRetrieveConfig = (Button) findViewById(R.id.butLoraRetrieveConfig);
         btSaveConfig = (Button) findViewById(R.id.butLoraSaveConfig);
@@ -360,6 +363,30 @@ public class ConfigLoraE220 extends AppCompatActivity {
     }
 
     public void onClickDismiss(View v) {
+        // ask to save the changes before leaving
+        UnsavedChangesHelper.requestExit(this, this);
+    }
+
+    /** @return the values of every configuration field of the screen */
+    private String getScreenState() {
+        return UnsavedChangesHelper.snapshot(findViewById(android.R.id.content));
+    }
+
+    @Override
+    public boolean hasUnsavedChanges() {
+        // The configuration can only be changed (and saved) once it has been read
+        return btSaveConfig.isEnabled() && savedState != null
+                && !savedState.equals(getScreenState());
+    }
+
+    @Override
+    public void saveChanges() {
+        if (btSaveConfig.isEnabled())
+            onClickSaveConfig(btSaveConfig);
+    }
+
+    @Override
+    public void exitScreen() {
         //close();
         finish();
     }
@@ -600,6 +627,8 @@ public class ConfigLoraE220 extends AppCompatActivity {
             if (!cancelled & error == 0) {
                 EnableUI();
                 btSaveConfig.setEnabled(true);
+                // configuration read: the values of the screen are now the saved ones
+                savedState = getScreenState();
             }
         }
     }
@@ -1053,4 +1082,4 @@ public class ConfigLoraE220 extends AppCompatActivity {
         }
         return super.onOptionsItemSelected(item);
     }
-}
+}

@@ -1,59 +1,60 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки приложения</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
         .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
         .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
         .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .setting-item { margin-bottom: 12px; }
-        .setting-item strong { color: #0277BD; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
         ul, ol { padding-left: 20px; }
     </style>
 </head>
 <body>
 
-<h1>Настройка приложения Test Stand</h1>
+<h1>Настройки приложения</h1>
 
-<p>Все параметры конфигурации приложения собраны на одном экране.</p>
+<p>Этот экран содержит настройки самого приложения. Они хранятся на телефоне и не передаются на стенд.</p>
 
-<h2>Общие настройки</h2>
-<div class="setting-item">
-    <p><strong>Язык приложения:</strong> Отображает текущий язык (в данный момент автоматически соответствует системному языку устройства Android).</p>
+<h2>Язык</h2>
+<div class="item">
+    <p><strong>Язык приложения:</strong> по умолчанию приложение использует язык телефона (<em>Язык телефона</em>). Можно принудительно выбрать один из доступных языков: English, Français, Español, Italiano, Nederlands, Русский, Deutsch, Português, Magyar или Polski. Каждый язык показан под собственным названием, чтобы вы всегда могли найти свой. Новый язык применяется ко всем экранам и к этой справке сразу после сохранения, без перезапуска приложения.</p>
 </div>
-<div class="setting-item">
-    <p><strong>Цвет графика:</strong> Выбор цвета линии для построения графиков тяги ракетных двигателей.</p>
-</div>
-<div class="setting-item">
-    <p><strong>Единицы измерения:</strong> Переключение между метрической (ньютоны, граммы) и имперской (фунт-сила, унции) системами.</p>
-</div>
-<div class="setting-item">
-    <p><strong>Цвет фона графика:</strong> Настройка цвета фона рабочей области графиков. <em>Убедитесь, что фон контрастирует с цветом линии графика!</em></p>
-</div>
-<div class="setting-item">
-    <p><strong>Размер шрифта:</strong> Настройка размера текста для удобного чтения графиков и параметров.</p>
-</div>
-<div class="setting-item">
-    <p><strong>Скорость (Baud rate):</strong> Скорость передачи данных по кабелю USB (должна совпадать со скоростью платы стенда, обычно 38400 бод).</p>
-</div>
-<div class="setting-item">
-    <p><strong>Тип подключения:</strong> Выбор между <strong>Bluetooth</strong> (ближняя связь) и <strong>USB</strong> (прямое кабельное подключение или радиомодули дальней связи).</p>
-</div>
-<div class="setting-item">
-    <p><strong>Графическая библиотека:</strong> Выбор движка отрисовки графиков. <em>Внимание: на устройствах с Android 8.0 и выше обязательно используйте библиотеку <strong>MPAndroidChart</strong> во избежание сбоев в работе приложения.</em></p>
-</div>
+
+<h2>Отображение</h2>
+<div class="item"><p><strong>Цвет графика:</strong> цвет кривых тяги.</p></div>
+<div class="item"><p><strong>Фон графика:</strong> цвет фона графиков. <em>Убедитесь, что он контрастирует с цветом кривой!</em></p></div>
+<div class="item"><p><strong>Размер шрифта:</strong> размер текста на графиках.</p></div>
+<div class="item"><p><strong>Графическая библиотека:</strong> движок графиков. Начиная с Android 8 всегда используется библиотека <strong>MPAndroidChart</strong>, изменить её нельзя.</p></div>
+
+<h2>Единицы</h2>
+<div class="item"><p><strong>Единицы тяги:</strong> кг, фунты или ньютоны.</p></div>
+<div class="item"><p><strong>Единицы давления:</strong> PSI, BAR или кПа (стенды с датчиками давления).</p></div>
+
+<h2>Подключение</h2>
+<div class="item"><p><strong>Тип подключения:</strong> <strong>Bluetooth</strong> или <strong>USB</strong> для кабеля либо модуля телеметрии большой дальности (3DR, LoRa).</p></div>
+<div class="item"><p><strong>Скорость обмена:</strong> скорость USB. Она должна совпадать со скоростью стенда (по умолчанию 38400 бод).</p></div>
+<div class="item"><p><strong>Разрешить ручную запись:</strong> показывает кнопку <strong>[Запись]</strong> на экране состояния, чтобы запускать запись с телефона.</p></div>
 
 <div class="warning-box">
     <div class="warning-title">&#9888; ВНИМАНИЕ: НАСТРОЙКА USB</div>
-    <div><strong>Полная поддержка USB:</strong> Включайте <strong>только</strong> при прямом проводном подключении через USB-кабель. <strong>Не включайте</strong> при использовании радиомодулей дальней связи (LoRa / 3DR), чтобы избежать повреждения конфигурации испытательного стенда.</div>
+    <div><strong>Полная поддержка USB:</strong> включайте <strong>только</strong> при прямом подключении стенда USB-кабелем. <strong>Оставляйте выключенной</strong> при использовании модулей телеметрии большой дальности (LoRa / 3DR).</div>
 </div>
 
-<h2>Сохранение настроек</h2>
-<p>После завершения настройки нажмите <strong>[Сохранить]</strong> для применения параметров. Вы также можете выйти без сохранения изменений или сбросить настройки до заводских значений.</p>
+<h2>Кнопки</h2>
+<div class="item"><p><strong>[Сохранить]:</strong> сохраняет настройки и сразу применяет их.</p></div>
+<div class="item"><p><strong>[По умолчанию]:</strong> заменяет все настройки экрана значениями по умолчанию. Сначала появится предупреждение с запросом подтверждения. Значения по умолчанию сохраняются только после нажатия <strong>[Сохранить]</strong>: если выйти без сохранения, прежние настройки останутся.</p></div>
+<div class="item"><p><strong>[Закрыть]:</strong> закрывает экран. Если вы что-то изменили и не сохранили, приложение спросит, хотите ли вы сохранить: <strong>[Сохранить]</strong>, <strong>[Выйти без сохранения]</strong> или <strong>[Отмена]</strong>. Тот же вопрос задаётся при нажатии кнопки «Назад».</p></div>
 
 </body>
 </html>

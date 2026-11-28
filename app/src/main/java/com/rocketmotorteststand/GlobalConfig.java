@@ -9,7 +9,7 @@ import android.graphics.Color;
 
 import com.rocketmotorteststand.config.AppConfigData;
 
-/**
+/*
  * @description: Application settings (language, units, graph colours and font, connection type,
  * USB baud rate, chart library...) stored in the shared preferences.
  * The default values are defined once (DEFAULT_* constants) and used by the field
@@ -17,7 +17,7 @@ import com.rocketmotorteststand.config.AppConfigData;
  * fresh installation started with a font size of 0, a 300 baud USB speed and a black graph
  * background instead of the documented defaults.
  * @author: boris.dureau@neuf.fr
- **/
+ */
 public class GlobalConfig {
     // Default values of the settings
     private static final int DEFAULT_LANGUAGE = 0;         // phone language
@@ -133,6 +133,9 @@ public class GlobalConfig {
     }
 
     public void setApplicationLanguage(int value) {
+        // An unknown value (corrupted preference) falls back on the phone language
+        if (value < 0 || value >= ConsoleApplication.LANGUAGE_TAGS.length)
+            value = DEFAULT_LANGUAGE;
         applicationLanguage = value;
     }
 
@@ -293,4 +296,4 @@ public class GlobalConfig {
         public static final int BT = 0;
         public static final int USB = 1;
     }
-}
+}

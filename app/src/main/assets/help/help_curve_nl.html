@@ -1,34 +1,44 @@
 <!DOCTYPE html>
-<html>
+<html lang="nl">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stuwkrachtcurves</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
         .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .screen-item { margin-bottom: 12px; }
-        .screen-item strong { color: #0277BD; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
         ul, ol { padding-left: 20px; }
     </style>
 </head>
 <body>
 
-<h1>Handleiding Stuwkrachtcurvescherm</h1>
+<h1>Stuwkrachtcurves</h1>
 
-<p>Het onderdeel stuwkrachtcurves is onderverdeeld in 2 specifieke schermen:</p>
+<p>Kies na het lezen van de in de testbank opgeslagen stuwkrachtcurves een curve in de lijst om deze te openen. De curve wordt op 2 pagina's getoond (veeg om van pagina te wisselen).</p>
 
-<div class="screen-item">
-    <p><strong>Grafiekweergave (Curves):</strong> Toont de interactieve stuwkrachtcurves van de motor. Op dit scherm kunt u bepalen welke curves u wilt weergeven (momenteel alleen stuwkracht; ondersteuning voor kamerdruk volgt in toekomstige updates).</p>
-</div>
+<h2>Curveweergave</h2>
+<div class="item"><p>Toont de stuwkracht in de tijd en, op printen met druksensoren, de druk van kanaal 1 en kanaal 2. Gebruik de knop <strong>[Curve kiezen]</strong> om de getoonde curves te kiezen. U kunt met twee vingers zoomen.</p></div>
 
-<div class="screen-item">
-    <p><strong>Stuwkrachtinformatie:</strong> Toont een gedetailleerd overzicht van de geselecteerde stuwkrachtcurve (piekstuwkracht, totale impuls, brandtijd). U kunt alle opgeslagen curves tevens exporteren naar CSV-formaat.</p>
-</div>
+<h2>Info stuwkrachtcurve</h2>
+<div class="item"><p>Toont de belangrijkste waarden van de motor: opnameduur, brandduur, maximale en gemiddelde stuwkracht, totale impuls, motorklasse en maximale drukken. De verbranding wordt automatisch gedetecteerd: het einde van de verbranding is het moment waarop de stuwkracht onder 5% van het maximum zakt.</p></div>
+
+<h2>Exporteren en delen</h2>
+<div class="item"><p><strong>[Exporteren naar CSV]</strong> / <strong>[Volledige CSV-export]:</strong> slaat de metingen op in een CSV-bestand dat in een spreadsheet kan worden geopend.</p></div>
+<div class="item"><p><strong>[Exporteren naar ENG]:</strong> maakt een RASP .eng-bestand voor raketsimulatoren (OpenRocket, RockSim...). Voer diameter, lengte, vertragingen, stuwstofmassa, totale massa en fabrikant van de motor in.</p></div>
+<div class="item"><p><strong>[Eng delen]</strong> / <strong>[Zip delen]:</strong> verstuurt de bestanden met een andere app (e-mail, berichten, cloud...).</p></div>
 
 <div class="info-box">
-    <strong>Exporttip :</strong> Het gegenereerde CSV-bestand kan worden geopend in spreadsheetprogramma's of analysehulpmiddelen voor een grondige evaluatie van de motorprestaties.
+    <strong>Waar staan de bestanden?</strong> De geëxporteerde bestanden worden opgeslagen in de map <em>Download/RocketMotorTestStand</em> van uw telefoon.
 </div>
 
 </body>

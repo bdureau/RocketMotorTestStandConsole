@@ -54,6 +54,26 @@ public class TestStandConfigTab1Fragment extends Fragment {
         return ViewCreated;
     }
 
+    // values shown when the screen was opened (= the configuration read from the board)
+    private String savedState = null;
+
+    /** @return a string describing the values currently selected in this tab */
+    private String getState() {
+        return dropdownBaudRate.getSelectedItemPosition() + "|"
+                + dropdownTestStandResolution.getSelectedItemPosition() + "|"
+                + dropdownEEpromSize.getSelectedItemPosition() + "|"
+                + StopRecordingTime.getText().toString() + "|"
+                + dropdownBatteryType.getSelectedItemPosition() + "|"
+                + dropdownSensorType.getSelectedItemPosition() + "|"
+                + dropdownSensorType2.getSelectedItemPosition() + "|"
+                + dropdownTelemetryType.getSelectedItemPosition();
+    }
+
+    /** @return true if a value has been changed since the configuration was read */
+    public boolean hasUnsavedChanges() {
+        return ViewCreated && savedState != null && !savedState.equals(getState());
+    }
+
 
     public int getTestStandResolution() {
         return (int) this.dropdownTestStandResolution.getSelectedItemId();
@@ -334,6 +354,7 @@ public class TestStandConfigTab1Fragment extends Fragment {
             dropdownTelemetryType.setSelection(lTestStandCfg.getTelemetryType());
         }
         ViewCreated = true;
+        savedState = getState();
         return view;
     }
 }

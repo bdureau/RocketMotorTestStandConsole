@@ -1,34 +1,44 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thrust Curves</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
         .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .screen-item { margin-bottom: 12px; }
-        .screen-item strong { color: #0277BD; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
         ul, ol { padding-left: 20px; }
     </style>
 </head>
 <body>
 
-<h1>Thrust Curve Screen Help File</h1>
+<h1>Thrust Curves</h1>
 
-<p>The Thrust Curve section is divided into 2 dedicated screens:</p>
+<p>After reading the thrust curves stored in the test stand, select a curve in the list to open it. The curve is shown on 2 pages (swipe to change page).</p>
 
-<div class="screen-item">
-    <p><strong>Curve View:</strong> Plots interactive motor thrust curves. On this screen, you can choose which specific curves you want to display (currently thrust only, with chamber pressure support planned for future updates).</p>
-</div>
+<h2>Curve view</h2>
+<div class="item"><p>Plots the thrust over time and, on the boards that have pressure sensors, the pressure of channel 1 and channel 2. Use the <strong>[Select Curve]</strong> button to choose the curves to display. You can zoom with two fingers.</p></div>
 
-<div class="screen-item">
-    <p><strong>Thrust Curve Info:</strong> Displays a comprehensive summary and key metrics of the selected thrust curve (peak thrust, total impulse, burn time). You can also export the recorded curve data to CSV format.</p>
-</div>
+<h2>Thrust curve info</h2>
+<div class="item"><p>Shows the main values of the motor: recording duration, thrust duration, maximum and average thrust, total impulse, motor class and maximum pressures. The burn is detected automatically: the end of the burn is the moment when the thrust drops below 5% of its maximum.</p></div>
+
+<h2>Export and share</h2>
+<div class="item"><p><strong>[Export to CSV]</strong> / <strong>[Export to csv Full]:</strong> saves the measurements in a CSV file that can be opened in a spreadsheet.</p></div>
+<div class="item"><p><strong>[Export to ENG]:</strong> creates a RASP .eng file that can be used in rocket simulators (OpenRocket, RockSim...). Enter the motor diameter, length, delays, propellant mass, total mass and manufacturer.</p></div>
+<div class="item"><p><strong>[Share Eng]</strong> / <strong>[Share Zip]:</strong> sends the files with another application (e-mail, messaging, cloud...).</p></div>
 
 <div class="info-box">
-    <strong>Export Tip:</strong> The generated CSV file can be opened in spreadsheet software or external analysis tools for detailed post-test propulsion performance evaluations.
+    <strong>Where are the files?</strong> The exported files are saved in the <em>Download/RocketMotorTestStand</em> folder of your phone.
 </div>
 
 </body>

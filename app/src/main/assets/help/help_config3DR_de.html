@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfiguration des 3DR-Moduls</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Konfiguration des 3DR-Moduls</h1>
+
+<p>Für Telemetrie über große Entfernungen müssen Sie Ihr Bluetooth-Modul durch ein 3DR-Telemetriemodul ersetzen.</p>
+
+<div class="info-box">
+    <strong>Stromversorgung:</strong> Der Akku Ihres Android-Geräts muss stark genug sein, um das 3DR-Modul zu versorgen. Verwenden Sie bei einem leistungsstarken Modul einen externen Akku oder einen USB-Hub mit eigener Stromversorgung.
+</div>
+
+<h2>Benötigte Hardware</h2>
+<ul>
+    <li>Ein USB-TTL-Seriell-Adapterkabel.<br/><img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="TTL-Kabel"/></li>
+    <li>Ein USB-Adapter (USB-C oder Micro-USB je nach Android-Gerät).<br/><img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="USB-Adapter"/></li>
+    <li>Ein JST-Adapter und passende JST-Kabel.</li>
+</ul>
+
+<h2>Baudrate abstimmen</h2>
+<p>Das Modul muss so konfiguriert werden, dass es mit Ihrer Prüfstandplatine funktioniert. Diese Module sind meist auf 57600 Baud voreingestellt, Ihre Platine arbeitet standardmäßig jedoch mit 38400 Baud. Achten Sie daher auf die richtige Geschwindigkeit.</p>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; VORSICHT</div>
+    <div>Ziehen Sie das Modul während der Konfiguration nicht ab, um eine Beschädigung des Speichers zu vermeiden.</div>
+</div>
+
+<h2>Vorgehensweise</h2>
+<ol>
+    <li class="step-item"><strong>Hardware anschließen:</strong> Verbinden Sie das Modul über ein OTG-Kabel oder einen USB-Adapter mit Ihrem Android-Gerät.</li>
+    <li class="step-item"><strong>Konfiguration lesen:</strong> Tippen Sie auf <strong>[Konf. lesen]</strong>. Die Anwendung probiert verschiedene Baudraten, bis sie sich verbindet, und lädt dann die aktuelle Konfiguration des Moduls.</li>
+    <li class="step-item"><strong>Konfiguration speichern:</strong> Ändern Sie die gewünschten Einstellungen. Wählen Sie eine mit Ihrer Platine kompatible Baudrate (38400 Baud) und tippen Sie auf <strong>[Konf. speichern]</strong>. Bei einem Fehler wird das Speichern sicher abgebrochen.</li>
+</ol>
+
+<div class="info-box">
+    <strong>Modulpaar:</strong> 3DR-Module werden paarweise geliefert; wiederholen Sie diesen Vorgang für Sender und Empfänger.
+</div>
+
+<!-- unsaved-changes-note -->
+<div class="info-box">
+    <strong>Nicht gespeicherte Änderungen:</strong> Wenn Sie die aus dem Modul gelesene Konfiguration ändern und dann ohne Speichern auf <strong>[Schließen]</strong> oder die Zurück-Taste drücken, fragt die Anwendung, ob Sie Ihre Änderungen zuerst speichern möchten. Wählen Sie <strong>[Speichern]</strong>, um sie in das Modul zu schreiben, <strong>[Ohne Speichern verlassen]</strong>, um sie zu verwerfen, oder <strong>[Abbrechen]</strong>, um auf dem Bildschirm zu bleiben.
+</div>
+
+</body>
+</html>

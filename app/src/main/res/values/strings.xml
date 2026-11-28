@@ -14,7 +14,7 @@
     <string name="dismiss_config">Dismiss</string>
     <!-- TestStandConfigActivity Spinners -->
     <string name="liftoff_config">Liftoff</string>
-    <string name="altitude_config">Poussée</string>
+    <string name="altitude_config">Thrust</string>
 
     <!-- Config tab1 tooltips -->
     <string name="txtViewBaudRate_tooltip">Choose the test stand baud rate. Be carefull you might not be able to communicate</string>
@@ -453,4 +453,13 @@
     <string name="no_burn_detected">No burn detected in this curve (the thrust never drops back below 5% of its maximum)</string>
     <!-- Activity labels that used to be hard coded in the manifest -->
     <string name="flash_firmware_title">Flash firmware</string>
-</resources>
+    <!-- Unsaved changes and default settings warnings -->
+    <string name="unsaved_changes_title">Unsaved changes</string>
+    <string name="unsaved_changes_msg">Your changes have not been saved. Do you want to save them before leaving?</string>
+    <string name="unsaved_changes_save">Save</string>
+    <string name="unsaved_changes_discard">Leave without saving</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="restore_default_title">Restore default settings</string>
+    <string name="restore_default_msg">All the settings of this screen will be replaced by their default values. Your current settings will be lost when you save. Do you want to continue?</string>
+    <string name="restore_default_ok">Restore</string>
+</resources>

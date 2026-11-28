@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curvas de impulso</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Curvas de impulso</h1>
+
+<p>Depois de ler as curvas de impulso guardadas na bancada, selecione uma curva na lista para a abrir. A curva é apresentada em 2 páginas (deslize para mudar de página).</p>
+
+<h2>Vista da curva</h2>
+<div class="item"><p>Traça o impulso ao longo do tempo e, nas placas com sensores de pressão, a pressão dos canais 1 e 2. Use o botão <strong>[Selecionar curva]</strong> para escolher as curvas apresentadas. Pode ampliar com dois dedos.</p></div>
+
+<h2>Info da curva de impulso</h2>
+<div class="item"><p>Mostra os principais valores do motor: duração da gravação, duração do impulso, impulso máximo e médio, impulso total, classe do motor e pressões máximas. A combustão é detetada automaticamente: o fim da combustão é o momento em que o impulso desce abaixo de 5% do seu máximo.</p></div>
+
+<h2>Exportar e partilhar</h2>
+<div class="item"><p><strong>[Exportar para CSV]</strong> / <strong>[Exportar CSV completo]:</strong> guarda as medições num ficheiro CSV que pode ser aberto numa folha de cálculo.</p></div>
+<div class="item"><p><strong>[Exportar para ENG]:</strong> cria um ficheiro RASP .eng utilizável em simuladores de foguetes (OpenRocket, RockSim...). Introduza o diâmetro, o comprimento, os retardos, a massa de propelente, a massa total e o fabricante do motor.</p></div>
+<div class="item"><p><strong>[Partilhar Eng]</strong> / <strong>[Partilhar Zip]:</strong> envia os ficheiros com outra aplicação (e-mail, mensagens, nuvem...).</p></div>
+
+<div class="info-box">
+    <strong>Onde estão os ficheiros?</strong> Os ficheiros exportados são guardados na pasta <em>Download/RocketMotorTestStand</em> do telefone.
+</div>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemetría y estado</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Telemetría y estado</h1>
+
+<h2>Telemetría</h2>
+<p>La pantalla de telemetría muestra y traza en tiempo real los valores enviados por el banco durante el encendido de un motor: empuje y, en las placas con sensores de presión, la presión de los canales 1 y 2. Los valores se convierten a las unidades elegidas en los ajustes de la aplicación.</p>
+<ul>
+    <li><strong>[Iniciar telemetría]</strong> empieza a recibir los valores.</li>
+    <li><strong>[Detener telemetría]</strong> la detiene.</li>
+</ul>
+
+<h2>Estado</h2>
+<p>La pantalla de estado muestra el estado del banco: empuje actual, presiones actuales, tensión de la batería, tipo de enlace y uso de la memoria. Sirve para comprobar que la célula de carga y los sensores funcionan bien antes de una prueba.</p>
+<p>Si <em>Permitir grabación manual</em> está activado en los ajustes de la aplicación, el botón <strong>[Grabación]</strong> inicia una grabación desde el teléfono.</p>
+
+<div class="info-box">
+    <strong>Telemetría de largo alcance:</strong> con un módulo 3DR o LoRa, elija un <em>tipo de telemetría</em> más lento en la configuración del banco y compruebe el enlace con la pantalla <em>Probar conexión</em> antes del encendido.
+</div>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; SEGURIDAD</div>
+    <div>Permanezca siempre a una distancia segura del banco durante el encendido de un motor. Nunca se acerque para mirar el teléfono.</div>
+</div>
+
+</body>
+</html>

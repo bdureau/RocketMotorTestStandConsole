@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prüfstand konfigurieren</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Prüfstand konfigurieren</h1>
+
+<p>Die Konfiguration des Prüfstands ist auf 2 Seiten verteilt (nach links oder rechts wischen, um die Seite zu wechseln). Beim Öffnen des Bildschirms liest die Anwendung die im Speicher des Prüfstands abgelegte Konfiguration.</p>
+
+<div class="info-box">
+    <strong>Verbindung:</strong> Der Prüfstand muss eingeschaltet und verbunden sein (Bluetooth oder USB), bevor Sie diesen Bildschirm öffnen.
+</div>
+
+<h2>Seite 1</h2>
+<div class="item"><p><strong>Baudrate:</strong> serielle Geschwindigkeit des Prüfstands. Bei einer Änderung wird eine Bestätigung verlangt: Das Telefon muss danach dieselbe Geschwindigkeit verwenden, sonst kann es sich nicht mehr verbinden.</p></div>
+<div class="item"><p><strong>Prüfstand-Auflösung:</strong> Auflösung der Messungen.</p></div>
+<div class="item"><p><strong>EEPROM-Größe:</strong> Größe des Speichers für die Schubkurven.</p></div>
+<div class="item"><p><strong>Aufzeichnungs-Timeout:</strong> maximale Dauer einer Aufzeichnung in Sekunden.</p></div>
+<div class="item"><p><strong>Akkutyp:</strong> Typ des Akkus, um Sie bei zu niedriger Spannung zu warnen.</p></div>
+<div class="item"><p><strong>Sensortyp CH1 / CH2:</strong> an die Platine angeschlossene Drucksensoren (nur bei Platinen mit Druckeingängen).</p></div>
+<div class="item"><p><strong>Telemetrie-Typ:</strong> Sendegeschwindigkeit der Telemetriewerte (Fast, Medium, Slow, Very slow). Verwenden Sie bei Modulen mit großer Reichweite eine langsamere Geschwindigkeit.</p></div>
+
+<h2>Seite 2</h2>
+<div class="item"><p><strong>Name des Prüfstands:</strong> Modell und Firmware-Version der Platine.</p></div>
+<div class="item"><p><strong>Einheiten:</strong> vom Prüfstand verwendete Schubeinheit.</p></div>
+<div class="item"><p><strong>Bluetooth-Name:</strong> Name des eingebauten Bluetooth der ESP32-Platinen (Firmware 1.8 oder neuer).</p></div>
+<div class="item"><p><strong>Kalibrierfaktor und -Offset:</strong> Ergebnis der Kalibrierung der Wägezelle.</p></div>
+
+<h2>Wägezelle kalibrieren</h2>
+<ol>
+    <li class="step-item">Geben Sie das <strong>Kalibriergewicht</strong> in kg ein (größer als null).</li>
+    <li class="step-item">Tippen Sie auf <strong>[Kalibrieren]</strong>, entfernen Sie jedes Gewicht von der Wägezelle und drücken Sie OK: Der Prüfstand tariert.</li>
+    <li class="step-item">Legen Sie das Kalibriergewicht auf die Wägezelle und drücken Sie OK. Der neue Kalibrierfaktor wird nach Abschluss der Kalibrierung angezeigt.</li>
+    <li class="step-item">Tippen Sie auf <strong>[Hochladen]</strong>, um die neue Kalibrierung im Prüfstand zu speichern.</li>
+</ol>
+
+<h2>Speichern</h2>
+<p>Tippen Sie auf <strong>[Hochladen]</strong>, um die Konfiguration an den Prüfstand zu senden. Wenn Sie nach dem Ändern eines Werts (auch durch eine Kalibrierung) ohne Hochladen auf <strong>[Schließen]</strong> oder Zurück drücken, fragt die Anwendung, ob Sie Ihre Änderungen hochladen möchten: <strong>[Speichern]</strong>, <strong>[Ohne Speichern verlassen]</strong> oder <strong>[Abbrechen]</strong>.</p>
+
+</body>
+</html>

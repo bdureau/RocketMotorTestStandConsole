@@ -24,6 +24,8 @@ public class AppConfigTab1Fragment extends Fragment {
     private ConsoleApplication BT;
     private boolean ViewCreated = false;
     private AppConfigData appConfigData = null;
+    // values shown when the screen was opened (= the saved settings)
+    private String savedState = null;
 
 
     /**
@@ -127,6 +129,19 @@ public class AppConfigTab1Fragment extends Fragment {
     public boolean isViewCreated() {
         return ViewCreated;
     }
+
+    /** @return a string describing the values currently selected in the screen */
+    private String getState() {
+        return getAppLanguage() + "|" + getGraphColor() + "|" + getAppUnit() + "|"
+                + getAppUnitPressure() + "|" + getGraphBackColor() + "|" + getFontSize() + "|"
+                + getBaudRate() + "|" + getConnectionType() + "|" + getGraphicsLibType() + "|"
+                + getFullUSBSupport() + "|" + getAllowManualRecording();
+    }
+
+    /** @return true if a value has been changed since the screen was opened */
+    public boolean hasUnsavedChanges() {
+        return ViewCreated && savedState != null && !savedState.equals(getState());
+    }
     @Nullable
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -217,7 +232,8 @@ public class AppConfigTab1Fragment extends Fragment {
         cbAllowManualRecording.setChecked(BT.getAppConf().getManualRecording());
 
         ViewCreated = true;
+        savedState = getState();
         return view;
     }
 
-}
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Settings</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Reset Settings</h1>
+
+<p>These functions modify the content of the test stand memory. Each of them asks for a confirmation before doing anything. The test stand must be connected.</p>
+
+<div class="item"><p><strong>[Restore Test stand config]:</strong> replaces the configuration of the test stand by its factory default values. You will then need to check the configuration and calibrate the load cell again.</p></div>
+<div class="item"><p><strong>[Clear Thrust Curves]:</strong> erases every thrust curve stored in the test stand.</p></div>
+<div class="item"><p><strong>[Delete Last Thrust Curve]:</strong> erases only the last recorded thrust curve.</p></div>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; WARNING</div>
+    <div>The erased data cannot be recovered. Export the thrust curves you want to keep before clearing them.</div>
+</div>
+
+</body>
+</html>

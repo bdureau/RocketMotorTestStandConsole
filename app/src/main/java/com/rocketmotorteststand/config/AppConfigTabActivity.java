@@ -12,6 +12,7 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
@@ -21,17 +22,19 @@ import android.widget.Button;
 
 import com.rocketmotorteststand.ConsoleApplication;
 import com.rocketmotorteststand.FragmentRecreationHelper;
+import com.rocketmotorteststand.GlobalConfig;
 import com.rocketmotorteststand.Help.AboutActivity;
 import com.rocketmotorteststand.Help.HelpActivity;
 import com.rocketmotorteststand.R;
 import com.rocketmotorteststand.ShareHandler;
+import com.rocketmotorteststand.UnsavedChangesHelper;
 import com.rocketmotorteststand.config.AppConfig.AppConfigTab1Fragment;
 
 import java.util.ArrayList;
 import java.util.List;
 
 
-public class AppConfigTabActivity extends AppCompatActivity {
+public class AppConfigTabActivity extends AppCompatActivity implements UnsavedChangesHelper.Screen {
     Button btnDismiss, btnSave, bdtDefault;
     private ViewPager mViewPager;
     SectionsPageAdapter adapter;
@@ -64,7 +67,8 @@ public class AppConfigTabActivity extends AppCompatActivity {
         btnDismiss.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                finish();      //exit the application configuration activity
+                //exit the application configuration activity, after asking to save the changes
+                UnsavedChangesHelper.requestExit(AppConfigTabActivity.this, AppConfigTabActivity.this);
             }
         });
 
@@ -81,10 +85,45 @@ public class AppConfigTabActivity extends AppCompatActivity {
         bdtDefault.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                //restore the application default configuration
-                RestoreToDefault();
+                //restore the application default configuration, after a warning
+                confirmRestoreToDefault();
             }
         });
+
+        // Back button: ask to save the changes
+        UnsavedChangesHelper.install(this, this);
+    }
+
+    @Override
+    public boolean hasUnsavedChanges() {
+        return appConfigPage1 != null && appConfigPage1.hasUnsavedChanges();
+    }
+
+    @Override
+    public void saveChanges() {
+        SaveConfig();
+    }
+
+    @Override
+    public void exitScreen() {
+        finish();
+    }
+
+    /**
+     * Warns the user before replacing every setting of the screen by its default value.
+     */
+    private void confirmRestoreToDefault() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.restore_default_title)
+                .setMessage(R.string.restore_default_msg)
+                .setIcon(android.R.drawable.ic_dialog_alert)
+                .setCancelable(true)
+                .setPositiveButton(R.string.restore_default_ok, (dialog, which) -> {
+                    dialog.dismiss();
+                    RestoreToDefault();
+                })
+                .setNegativeButton(R.string.dialog_cancel, (dialog, which) -> dialog.dismiss())
+                .show();
     }
 
     private void SaveConfig() {
@@ -108,20 +147,31 @@ public class AppConfigTabActivity extends AppCompatActivity {
         ConsoleApplication.applyAppLanguage(myBT.getAppConf().getApplicationLanguage());
     }
 
+    /**
+     * Shows the default values in the screen. They are only applied when the user saves:
+     * the current settings of the application are not modified (they used to be reset in
+     * memory even if the user left the screen without saving).
+     */
     private void RestoreToDefault() {
-        myBT.getAppConf().ResetDefaultConfig();
-        appConfigPage1.setAppLanguage(myBT.getAppConf().getApplicationLanguage());
-        appConfigPage1.setAppUnit(myBT.getAppConf().getUnits());
-        appConfigPage1.setAppUnitPressure(myBT.getAppConf().getUnitsPressure());
-        appConfigPage1.setGraphColor(myBT.getAppConf().getGraphColor());
-        appConfigPage1.setGraphBackColor(myBT.getAppConf().getGraphBackColor());
-        appConfigPage1.setFontSize(myBT.getAppConf().getFontSize());
-        appConfigPage1.setBaudRate(myBT.getAppConf().getBaudRate());
-        appConfigPage1.setConnectionType(myBT.getAppConf().getConnectionType());
-        appConfigPage1.setGraphicsLibType(myBT.getAppConf().getGraphicsLibType());
+        if (appConfigPage1 == null || !appConfigPage1.isViewCreated())
+            return;
+        GlobalConfig defaults = new GlobalConfig(this);
+        defaults.ResetDefaultConfig();
+        appConfigPage1.setAppLanguage(defaults.getApplicationLanguage());
+        appConfigPage1.setAppUnit(defaults.getUnits());
+        appConfigPage1.setAppUnitPressure(defaults.getUnitsPressure());
+        appConfigPage1.setGraphColor(defaults.getGraphColor());
+        appConfigPage1.setGraphBackColor(defaults.getGraphBackColor());
+        appConfigPage1.setFontSize(defaults.getFontSize());
+        appConfigPage1.setBaudRate(defaults.getBaudRate());
+        appConfigPage1.setConnectionType(defaults.getConnectionType());
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) {
+            // from Android 8 the graphics library is forced to MPAndroidChart
+            appConfigPage1.setGraphicsLibType(defaults.getGraphicsLibType());
+        }
 
-        appConfigPage1.setFullUSBSupport(myBT.getAppConf().getFullUSBSupport());
-        appConfigPage1.setAllowManualRecording(myBT.getAppConf().getManualRecording());
+        appConfigPage1.setFullUSBSupport(defaults.getFullUSBSupport());
+        appConfigPage1.setAllowManualRecording(defaults.getManualRecording());
     }
 
 

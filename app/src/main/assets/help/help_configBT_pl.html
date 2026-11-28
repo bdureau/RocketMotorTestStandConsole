@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfiguracja modułu Bluetooth</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Konfiguracja modułu Bluetooth</h1>
+
+<p>Aby moduł Bluetooth mógł połączyć stanowisko z telefonem, musisz najpierw skonfigurować go tak, aby pracował z tą samą prędkością co płytka stanowiska.</p>
+
+<p>To narzędzie pozwala skonfigurować kompatybilne moduły, takie jak <strong>HC-05, HC-06 itp.</strong></p>
+
+<p><img src="file:///android_asset/help/images/bluetooth_module.jpg" alt="Moduł Bluetooth"/></p>
+
+<h2>Potrzebny sprzęt</h2>
+<ul>
+    <li>Kabel adaptera szeregowego USB-TTL.<br/><img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="Kabel TTL"/></li>
+    <li>Adapter USB (USB-C lub Micro-USB w zależności od urządzenia z Androidem).<br/><img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="Adapter USB"/></li>
+    <li>Adapter JST i pasujące kable JST.</li>
+</ul>
+
+<h2>Dopasowanie prędkości</h2>
+<p>Moduł trzeba skonfigurować tak, aby współpracował z płytką. Moduły te są zwykle ustawione na <strong>9600 baud</strong>, a płytka domyślnie pracuje z prędkością <strong>38400 baud</strong>, więc upewnij się, że łączysz się z właściwą prędkością.</p>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; UWAGA</div>
+    <div>Nie odłączaj modułu ani kabla podczas wykonywania poniższych kroków.</div>
+</div>
+
+<h2>Procedura</h2>
+<ol>
+    <li class="step-item"><strong>Podłączenie:</strong> podłącz moduł Bluetooth do urządzenia z Androidem kablem TTL i adapterem USB-OTG.</li>
+    <li class="step-item"><strong>Wybór typu modułu:</strong> wybierz model modułu Bluetooth. Jeśli go nie znasz, wybierz domyślny lub inny kompatybilny profil. Jeśli żaden nie działa, wyślij zdjęcia i oznaczenia modułu do wsparcia.</li>
+    <li class="step-item"><strong>Odczyt konfiguracji:</strong> naciśnij <strong>[Odczytaj]</strong>. Aplikacja próbuje połączyć się z prędkością 38400 baud. Jeśli się nie uda, spróbuj ponownie; aplikacja sprawdza różne standardowe prędkości, aż do nawiązania połączenia i wczytania bieżących ustawień.</li>
+    <li class="step-item"><strong>Zapis konfiguracji:</strong> zmień wybrane parametry, np. nazwę, PIN lub prędkość. Wybierz prędkość działającą z płytką (zwykle 38400 baud) i naciśnij <strong>[Zapisz]</strong>. W razie błędu zapis zostanie bezpiecznie przerwany.</li>
+</ol>
+
+<div class="info-box">
+    <strong>Uwaga:</strong> powtórz tę procedurę dla każdego modułu Bluetooth, który chcesz skonfigurować.
+</div>
+
+<!-- unsaved-changes-note -->
+<div class="info-box">
+    <strong>Niezapisane zmiany:</strong> jeśli zmienisz konfigurację odczytaną z modułu, a następnie naciśniesz <strong>[Zamknij]</strong> lub przycisk Wstecz bez zapisywania, aplikacja zapyta, czy najpierw zapisać zmiany. Wybierz <strong>[Zapisz]</strong>, aby zapisać je w module, <strong>[Wyjdź bez zapisywania]</strong>, aby je odrzucić, lub <strong>[Anuluj]</strong>, aby pozostać na ekranie.
+</div>
+
+</body>
+</html>

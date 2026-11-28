@@ -2,6 +2,7 @@ package com.rocketmotorteststand.config;
 
 import android.content.Context;
 
+import com.rocketmotorteststand.ConsoleApplication;
 import com.rocketmotorteststand.R;
 
 /**
@@ -15,7 +16,7 @@ public class AppConfigData {
     private Context context;
 
     // cannot initialize those that require translations
-    //"Phone language", "English"
+    //"Phone language", then the languages of ConsoleApplication.LANGUAGE_NAMES
     private String[] itemsLanguages = null;
 
     private String[] itemsColor = null;
@@ -48,10 +49,13 @@ public class AppConfigData {
     public AppConfigData(Context current)
     {
         context = current;
-        itemsLanguages = new String[]{
-                context.getResources().getString(R.string.phone_language),//"Phone language"
-                context.getResources().getString(R.string.phone_english)// "English",
-        };
+        // The languages are shown with their own name ("Deutsch", "Polski"...) so that a
+        // user can always find his language, whatever the current language of the screen
+        itemsLanguages = new String[ConsoleApplication.LANGUAGE_NAMES.length];
+        itemsLanguages[0] = context.getResources().getString(R.string.phone_language);//"Phone language"
+        for (int i = 1; i < ConsoleApplication.LANGUAGE_NAMES.length; i++) {
+            itemsLanguages[i] = ConsoleApplication.LANGUAGE_NAMES[i];
+        }
         itemsUnits = new String[]{
                 context.getResources().getString(R.string.config_unit_kg),
                 context.getResources().getString(R.string.config_unit_pounds),
@@ -81,6 +85,8 @@ public class AppConfigData {
         return itemsLanguages;
     }
     public String getLanguageByNbr(int langNbr) {
+        if (langNbr < 0 || langNbr >= itemsLanguages.length)
+            langNbr = 0;
         return itemsLanguages [langNbr];
     }
 

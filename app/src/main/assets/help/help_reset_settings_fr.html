@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réinitialisation</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Réinitialisation</h1>
+
+<p>Ces fonctions modifient le contenu de la mémoire du banc de test. Chacune demande une confirmation avant d'agir. Le banc doit être connecté.</p>
+
+<div class="item"><p><strong>[Réinitialiser la config du banc] :</strong> remplace la configuration du banc par ses valeurs d'usine. Vous devrez ensuite vérifier la configuration et recalibrer le capteur de force.</p></div>
+<div class="item"><p><strong>[Effacer courbes poussées] :</strong> efface toutes les courbes de poussée enregistrées dans le banc.</p></div>
+<div class="item"><p><strong>[Effacer dernière courbe] :</strong> efface uniquement la dernière courbe de poussée enregistrée.</p></div>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; ATTENTION</div>
+    <div>Les données effacées ne peuvent pas être récupérées. Exportez les courbes que vous voulez conserver avant de les effacer.</div>
+</div>
+
+</body>
+</html>

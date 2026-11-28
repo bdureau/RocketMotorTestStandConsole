@@ -1,12 +1,12 @@
 package com.rocketmotorteststand;
-/**
+/*
  * @description: Application singleton shared by every screen. It owns the active connection
  * (Bluetooth or USB serial), the test stand configuration read from the board, the
  * downloaded thrust curves and the application settings. It also implements the serial
  * protocol parser (ReadResult) that decodes the "$sentence,...,checksum;" frames sent by
  * the test stand firmware.
  * @author: boris.dureau@neuf.fr
- **/
+ */
 
 import android.app.Application;
 
@@ -94,15 +94,43 @@ public class ConsoleApplication extends Application {
     }
 
     /**
+     * Languages that can be forced in the application settings. The index is the value
+     * stored in the "AppLanguage" preference: 0 = phone language, 1 = English (as in the
+     * previous versions, so the saved settings stay valid), then the other translations.
+     * To add a language: add its tag and its name (in that language) at the END of both
+     * arrays, add res/values-xx/strings.xml and the help/xxx_xx.html files.
+     */
+    public static final String[] LANGUAGE_TAGS = {
+            "",     // phone language
+            "en", "fr", "es", "it", "nl", "ru", "de", "pt", "hu", "pl"
+    };
+    public static final String[] LANGUAGE_NAMES = {
+            null,   // "Phone language", translated: see R.string.phone_language
+            "English", "Français", "Español", "Italiano", "Nederlands", "Русский",
+            "Deutsch", "Português", "Magyar", "Polski"
+    };
+
+    /**
+     * Returns the language tag ("fr", "de"...) of a language setting, or an empty string
+     * for the phone language (or an unknown value).
+     */
+    public static String getLanguageTag(int appLanguage) {
+        if (appLanguage > 0 && appLanguage < LANGUAGE_TAGS.length)
+            return LANGUAGE_TAGS[appLanguage];
+        return "";
+    }
+
+    /**
      * Returns a context whose resources use the language selected in the application
-     * settings: 0 = phone language, 1 = English.
+     * settings (see LANGUAGE_TAGS, 0 = phone language).
      * Only the Application context uses it; activities get their language from
      * AppCompatDelegate (see applyAppLanguage).
      */
     public static Context updateBaseContextLocale(Context context, int appLanguage) {
         Locale locale;
-        if (appLanguage == 1) {
-            locale = Locale.ENGLISH;
+        String tag = getLanguageTag(appLanguage);
+        if (!tag.isEmpty()) {
+            locale = Locale.forLanguageTag(tag);
         } else {
             // Read the real system locale. Locale.getDefault() is not used because it may
             // have been overridden earlier in the same process, which prevented switching
@@ -122,12 +150,13 @@ public class ConsoleApplication extends Application {
     /**
      * Applies the language selected in the settings to every AppCompat activity using the
      * per-app language API. AppCompat recreates the visible activities when it changes.
-     * 0 = phone language, 1 = English.
+     * 0 = phone language, otherwise an index of LANGUAGE_TAGS.
      */
     public static void applyAppLanguage(int appLanguage) {
-        LocaleListCompat locales = (appLanguage == 1)
-                ? LocaleListCompat.forLanguageTags("en")
-                : LocaleListCompat.getEmptyLocaleList();
+        String tag = getLanguageTag(appLanguage);
+        LocaleListCompat locales = tag.isEmpty()
+                ? LocaleListCompat.getEmptyLocaleList()
+                : LocaleListCompat.forLanguageTags(tag);
         if (!locales.equals(AppCompatDelegate.getApplicationLocales())) {
             AppCompatDelegate.setApplicationLocales(locales);
         }

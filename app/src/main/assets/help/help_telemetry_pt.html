@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemetria e estado</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Telemetria e estado</h1>
+
+<h2>Telemetria</h2>
+<p>O ecrã de telemetria mostra e traça em tempo real os valores enviados pela bancada durante a queima de um motor: impulso e, nas placas com sensores de pressão, a pressão dos canais 1 e 2. Os valores são convertidos nas unidades escolhidas nas definições da aplicação.</p>
+<ul>
+    <li><strong>[Iniciar telemetria]</strong> começa a receber os valores.</li>
+    <li><strong>[Parar telemetria]</strong> para a receção.</li>
+</ul>
+
+<h2>Estado</h2>
+<p>O ecrã de estado mostra o estado da bancada: impulso atual, pressões atuais, tensão da bateria, tipo de ligação e ocupação da memória. Permite verificar, antes de um ensaio, se a célula de carga e os sensores funcionam corretamente.</p>
+<p>Se <em>Permitir gravação manual</em> estiver ativado nas definições da aplicação, o botão <strong>[Gravação]</strong> inicia uma gravação a partir do telefone.</p>
+
+<div class="info-box">
+    <strong>Telemetria de longo alcance:</strong> com um módulo 3DR ou LoRa, escolha um <em>tipo de telemetria</em> mais lento na configuração da bancada e verifique a ligação no ecrã <em>Testar ligação</em> antes da ignição.
+</div>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; SEGURANÇA</div>
+    <div>Mantenha-se sempre a uma distância segura da bancada durante a queima de um motor. Nunca se aproxime para olhar para o telefone.</div>
+</div>
+
+</body>
+</html>

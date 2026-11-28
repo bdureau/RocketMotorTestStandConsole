@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schubkurven</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Schubkurven</h1>
+
+<p>Wählen Sie nach dem Lesen der im Prüfstand gespeicherten Schubkurven eine Kurve aus der Liste, um sie zu öffnen. Die Kurve wird auf 2 Seiten angezeigt (wischen, um die Seite zu wechseln).</p>
+
+<h2>Kurvenansicht</h2>
+<div class="item"><p>Zeigt den Schub über der Zeit und bei Platinen mit Drucksensoren den Druck von Kanal 1 und Kanal 2. Mit der Schaltfläche <strong>[Kurve wählen]</strong> wählen Sie die angezeigten Kurven. Mit zwei Fingern können Sie zoomen.</p></div>
+
+<h2>Schubkurven-Info</h2>
+<div class="item"><p>Zeigt die wichtigsten Werte des Motors: Aufzeichnungsdauer, Brenndauer, maximaler und mittlerer Schub, Gesamtimpuls, Motorklasse und maximale Drücke. Der Abbrand wird automatisch erkannt: Das Brennende ist der Zeitpunkt, an dem der Schub unter 5 % seines Maximums fällt.</p></div>
+
+<h2>Exportieren und teilen</h2>
+<div class="item"><p><strong>[Als CSV exportieren]</strong> / <strong>[Vollständiger CSV-Export]:</strong> speichert die Messwerte in einer CSV-Datei, die in einer Tabellenkalkulation geöffnet werden kann.</p></div>
+<div class="item"><p><strong>[Als ENG exportieren]:</strong> erstellt eine RASP-.eng-Datei für Raketensimulatoren (OpenRocket, RockSim...). Geben Sie Durchmesser, Länge, Verzögerungen, Treibstoffmasse, Gesamtmasse und Hersteller des Motors ein.</p></div>
+<div class="item"><p><strong>[ENG teilen]</strong> / <strong>[ZIP teilen]:</strong> sendet die Dateien mit einer anderen App (E-Mail, Messenger, Cloud...).</p></div>
+
+<div class="info-box">
+    <strong>Wo sind die Dateien?</strong> Die exportierten Dateien werden im Ordner <em>Download/RocketMotorTestStand</em> Ihres Telefons gespeichert.
+</div>
+
+</body>
+</html>

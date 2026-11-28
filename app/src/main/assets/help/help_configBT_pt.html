@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuração do módulo Bluetooth</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Configuração do módulo Bluetooth</h1>
+
+<p>Para que o módulo Bluetooth ligue a bancada ao telefone, tem primeiro de o configurar para funcionar à mesma velocidade que a placa da bancada.</p>
+
+<p>Esta ferramenta permite configurar módulos compatíveis como o <strong>HC-05, HC-06, etc.</strong></p>
+
+<p><img src="file:///android_asset/help/images/bluetooth_module.jpg" alt="Módulo Bluetooth"/></p>
+
+<h2>Material necessário</h2>
+<ul>
+    <li>Um cabo adaptador série USB-TTL.<br/><img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="Cabo TTL"/></li>
+    <li>Um adaptador USB (USB-C ou Micro-USB conforme o dispositivo Android).<br/><img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="Adaptador USB"/></li>
+    <li>Um adaptador JST e cabos JST compatíveis.</li>
+</ul>
+
+<h2>Acertar a velocidade</h2>
+<p>O módulo tem de ser configurado para funcionar com a sua placa. Estes módulos vêm normalmente configurados a <strong>9600 baud</strong>, mas a placa funciona por predefinição a <strong>38400 baud</strong>. Certifique-se de que se liga à velocidade correta.</p>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; CUIDADO</div>
+    <div>Não desligue o módulo nem o cabo durante os passos seguintes.</div>
+</div>
+
+<h2>Procedimento</h2>
+<ol>
+    <li class="step-item"><strong>Ligar o material:</strong> ligue o módulo Bluetooth ao dispositivo Android com o cabo TTL e o adaptador USB-OTG.</li>
+    <li class="step-item"><strong>Escolher o tipo de módulo:</strong> selecione o modelo do seu módulo Bluetooth. Se não souber qual é, escolha o predefinido ou outro perfil compatível. Se nenhum funcionar, envie fotos e referências do módulo ao suporte.</li>
+    <li class="step-item"><strong>Ler a configuração:</strong> carregue em <strong>[Ler cfg]</strong>. A aplicação tenta ligar-se a 38400 baud. Se falhar, tente novamente; ela experimenta várias velocidades padrão até conseguir ligar-se e carregar as definições atuais.</li>
+    <li class="step-item"><strong>Guardar a configuração:</strong> altere os parâmetros pretendidos, como o nome, o PIN ou a velocidade. Escolha uma velocidade que funcione com a placa (normalmente 38400 baud) e carregue em <strong>[Guardar cfg]</strong>. Em caso de erro, a gravação é interrompida em segurança.</li>
+</ol>
+
+<div class="info-box">
+    <strong>Nota:</strong> repita este procedimento para cada módulo Bluetooth que pretende configurar.
+</div>
+
+<!-- unsaved-changes-note -->
+<div class="info-box">
+    <strong>Alterações não guardadas:</strong> se modificar a configuração lida do módulo e depois carregar em <strong>[Fechar]</strong> ou no botão Voltar sem guardar, a aplicação pergunta se pretende guardar primeiro as alterações. Escolha <strong>[Guardar]</strong> para as escrever no módulo, <strong>[Sair sem guardar]</strong> para as descartar ou <strong>[Cancelar]</strong> para permanecer no ecrã.
+</div>
+
+</body>
+</html>

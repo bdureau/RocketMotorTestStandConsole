@@ -2,10 +2,7 @@ package com.rocketmotorteststand.Help;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import android.content.Context;
 import android.content.Intent;
-//import android.os.Build;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.WebSettings;
@@ -15,6 +12,10 @@ import android.widget.Button;
 import com.rocketmotorteststand.ConsoleApplication;
 import com.rocketmotorteststand.R;
 
+import androidx.core.os.ConfigurationCompat;
+
+import java.io.IOException;
+import java.util.Arrays;
 import java.util.Locale;
 
 /**
@@ -32,8 +33,14 @@ public class HelpActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         //get the bluetooth Application pointer
         myBT = (ConsoleApplication) getApplication();
-        //Check the local and force it if needed
-        //getApplicationContext().getResources().updateConfiguration(myBT.getAppLocal(), null);
+
+        // Choose the help page before creating the WebView: on some Android versions the
+        // WebView initialisation resets the language of the activity resources
+        Intent newint = getIntent();
+        String FileName = newint.getStringExtra("help_file");
+        if (FileName == null)
+            FileName = "help";
+        String helpFile = getHelpFileName(FileName);
 
         setContentView(R.layout.activity_help);
         webView = (WebView) findViewById(R.id.webView);
@@ -48,32 +55,7 @@ public class HelpActivity extends AppCompatActivity {
             webView.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         webView.getSettings().setAllowFileAccess(true);*/
 
-        Intent newint = getIntent();
-        String FileName = newint.getStringExtra("help_file");
-        if(myBT.getAppConf().getApplicationLanguage()==0) {
-            //use phone language
-            try {
-                if (Locale.getDefault().getLanguage().equals("fr")  )
-                    webView.loadUrl("file:///android_asset/help/" + FileName + "_fr.html");
-                else if (Locale.getDefault().getLanguage().equals("es"))
-                    webView.loadUrl("file:///android_asset/help/" + FileName + "_es.html");
-                else if (Locale.getDefault().getLanguage().equals("it"))
-                    webView.loadUrl("file:///android_asset/help/" + FileName + "_it.html");
-                else if (Locale.getDefault().getLanguage().equals("nl"))
-                    webView.loadUrl("file:///android_asset/help/" + FileName + "_nl.html");
-                else if (Locale.getDefault().getLanguage().equals("ru"))
-                    webView.loadUrl("file:///android_asset/help/" + FileName + "_ru.html");
-                else
-                    webView.loadUrl("file:///android_asset/help/" + FileName + ".html");
-            } catch (Exception e) {
-                e.printStackTrace();
-                webView.loadUrl("file:///android_asset/help/" + FileName + ".html");
-            }
-        }
-        else {
-            //force it to English
-            webView.loadUrl("file:///android_asset/help/" + FileName + ".html");
-        }
+        webView.loadUrl("file:///android_asset/help/" + helpFile);
 
         btnDismiss = (Button) findViewById(R.id.butClose);
         btnDismiss.setOnClickListener(new View.OnClickListener() {
@@ -82,6 +64,35 @@ public class HelpActivity extends AppCompatActivity {
                 finish();      //exit the help activity
             }
         });
+    }
+
+    /**
+     * Returns the help file in the language used by the screens: the language forced in the
+     * application settings, otherwise the phone language. The resources of the activity
+     * already use that language (AppCompat per-app language). If the page has not been
+     * translated in that language, the English page is used.
+     */
+    private String getHelpFileName(String baseName) {
+        String lang = "";
+        try {
+            Locale locale = ConfigurationCompat.getLocales(getResources().getConfiguration()).get(0);
+            if (locale != null)
+                lang = locale.getLanguage();
+        } catch (Exception e) {
+            lang = "";
+        }
+        if (lang.isEmpty() || lang.equals("en"))
+            return baseName + ".html";
+
+        String localized = baseName + "_" + lang + ".html";
+        try {
+            String[] files = getAssets().list("help");
+            if (files != null && Arrays.asList(files).contains(localized))
+                return localized;
+        } catch (IOException e) {
+            // cannot list the assets: use the English page
+        }
+        return baseName + ".html";
     }
 
     private class WebViewClient extends android.webkit.WebViewClient {

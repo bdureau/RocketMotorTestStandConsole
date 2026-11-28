@@ -1,0 +1,465 @@
+<resources>
+    <string name="app_name">Rocket Motor Test Stand</string>
+    <string name="version">2.0.4</string>
+
+    <!-- Menu -->
+    <string name="help">Hilfe</string>
+    <string name="about">Über</string>
+    <string name="action_settings">Anwendungseinstellungen</string>
+    <string name="bluetooth_device">Bluetooth-Gerät</string>
+
+    <!-- Screen Test stand config-->
+    <string name="teststand_config">Prüfstand-Konfiguration</string>
+    <string name="upload">Hochladen</string>
+    <string name="dismiss_config">Schließen</string>
+    <!-- TestStandConfigActivity Spinners -->
+    <string name="liftoff_config">Abheben</string>
+    <string name="altitude_config">Schub</string>
+
+    <!-- Config tab1 tooltips -->
+    <string name="txtViewBaudRate_tooltip">Baudrate des Prüfstands wählen. Vorsicht: die Verbindung könnte danach nicht mehr möglich sein</string>
+    <string name="txtViewTestStandResolution_tooltip">Auflösung des Prüfstands wählen.</string>
+    <string name="txtViewEEpromSize_tooltip">EEPROM-Größe des Prüfstands je nach verwendetem EEPROM wählen</string>
+
+    <string name="EndRecordTime_tooltip">Aufzeichnungsdauer eingeben</string>
+
+    <string name="txtViewBatteryType_tooltip">Verwendeten Akkutyp eingeben, damit er nicht zu stark entladen wird</string>
+    <string name="txtViewSensorType_tooltip">"Verwendeten Sensortyp eingeben "</string>
+    <string name="txtTestStandUnit_tooltip">Wählen Sie die Schubeinheit, mit der Sie vertraut sind</string>
+
+
+    <!-- Config tab2 -->
+    <string name="altimeter_config_tab2">Prüfstand-Konfiguration</string>
+    <string name="baudRate">Baudrate</string>
+    <string name="testStandResolution">Prüfstand-Auflösung</string>
+    <string name="eepromSize">EEPROM-Größe</string>
+    <string name="RecordingTimeOut">Aufzeichnungs-Timeout (in s)</string>
+
+    <string name="BatteryType">Akkutyp</string>
+    <string name="config_unknown">unbekannt</string>
+    <string name="config_on">Ein</string>
+    <string name="config_off">Aus</string>
+    <!-- Config tab3 -->
+    <string name="teststand_config_tab3">Prüfstand-Konfiguration</string>
+    <string name="teststand_name">Name des Prüfstands</string>
+    <string name="units">Einheiten</string>
+
+    <string name="unit_kg">Kg</string>
+    <string name="unit_pound">Pfund</string>
+    <string name="unit_newtons">Newton</string>
+    <!-- Main Screen -->
+    <string name="teststand_settings">Einstellungen</string>
+    <string name="read_thrustCurves">Schub-\nkurven</string>
+    <string name="reset_settings">Einstellungen\nzurücksetzen</string>
+    <string name="disconnect">Trennen</string>
+    <string name="connect">Verbinden</string>
+    <string name="telemetry">Telemetrie</string>
+    <string name="flash">Flashen</string>
+
+    <!--connection screen -->
+    <string name="select_device_to_use">Zu verwendendes Gerät wählen</string>
+    <string name="show_paired_devices">Gekoppelte Geräte anzeigen</string>
+
+    <!-- Thrust curve graph-->
+    <string name="thrust_time">Schub / Zeit</string>
+    <string name="close">Schließen</string>
+    <!-- Reset screen -->
+    <string name="dismiss_reset">Schließen</string>
+    <string name="clear_thrustCurves">Schubkurven löschen</string>
+    <string name="reset_msg1">Sie sind dabei, alle Schubkurven zu löschen. Sind Sie sicher?</string>
+    <string name="reset_msg2">Sie sind dabei, die Konfiguration des Prüfstands zurückzusetzen. Sind Sie sicher?</string>
+    <string name="reset_msg3">Sie sind dabei, die letzte Schubkurve zu löschen. Sind Sie sicher?</string>
+    <string name="Yes">Ja</string>
+    <string name="No">Nein</string>
+    <!-- bluetooth messages -->
+    <string name="BT_msg1">Bluetooth-Gerät nicht verfügbar</string>
+    <string name="BT_msg2">Keine gekoppelten Bluetooth-Geräte gefunden.</string>
+
+    <!-- main screen msg-->
+    <string name="MS_msg1">Verbindung wird hergestellt...</string>
+    <string name="MS_msg2">Bitte warten!!!</string>
+    <string name="MS_msg3">Verbindung fehlgeschlagen. Ist es ein SPP-Bluetooth-Gerät? Erneut versuchen.</string>
+    <string name="MS_msg4">Verbunden.</string>
+
+    <string name="those_functions_will_reset_the_teststand">Diese Funktionen setzen den Prüfstand zurück</string>
+    <string name="restore_teststand_config">Prüfstand-Konfiguration wiederherstellen</string>
+
+    <!--Flight list screen -->
+    <string name="ThrustCurves_list">Liste der Schubkurven</string>
+    <string name="title_activity_thrustCurve_list">Liste der Schubkurven</string>
+    <string name="dismiss_thrustCurve_list">Schließen</string>
+
+    <!-- About screen -->
+    <string name="about_screen">Über</string>
+    <string name="teststand_version">Version des Raketenprüfstands</string>
+    <string name="dismiss_about">Schließen</string>
+
+    <!-- Messages -->
+    <!-- TestStandConfigActivity -->
+
+    <string name="msg3">Konfiguration erfolgreich hochgeladen</string>
+    <string name="msg4">Hochladen der Konfiguration fehlgeschlagen</string>
+    <string name="msg5">Prüfstand-Konfiguration wird abgerufen...</string>
+    <string name="msg6">Bitte warten!!!</string>
+    <string name="msg7">Schubkurven werden abgerufen...</string>
+    <string name="msg8">Bitte warten!!!</string>
+    <string name="msg9">Sie haben die Baudrate geändert, der Prüfstand kann sich danach eventuell nicht mehr verbinden. Sind Sie sicher?</string>
+
+
+    <!-- Thrust Curve views screen -->
+    <string name="Kg_fview">Kg</string>
+    <string name="Pounds_fview">Pfund</string>
+    <string name="Newtons_fview">Newton</string>
+    <string name="Thrust_time">Schub / Zeit</string>
+    <string name="Time_fv">Zeit (ms)</string>
+    <string name="Thrust">Schub</string>
+    <string name="dismiss_thrustCurve_list_view">Schließen</string>
+    <!-- Application preference screen-->
+    <string name="titre_application_pref">Anwendungseinstellungen</string>
+
+
+    <!-- Config-->
+    <string name="save_config">Speichern</string>
+    <string name="dismiss_app_config">Schließen</string>
+    <string name="application_langage_config">Sprache der Anwendung</string>
+    <string name="graph_color_config">Diagrammfarbe</string>
+    <string name="application_units_config">Schubeinheit</string>
+    <string name="graph_back_color_config">Diagrammhintergrund</string>
+    <string name="default_config">Standard</string>
+    <string name="font_size">Schriftgröße</string>
+    <string name="title_activity_settings">Einstellungen</string>
+    <string name="baud_rate">Baudrate</string>
+    <string name="connection_type">Verbindungsart</string>
+    <string name="graphiclib_type">"Grafikbibliothek "</string>
+
+    <string name="FullUSBSupport">Volle USB-Unterstützung</string>
+    <string name="color_black">SCHWARZ</string>
+    <string name="color_white">WEISS</string>
+    <string name="color_magenta">MAGENTA</string>
+    <string name="color_blue">BLAU</string>
+    <string name="color_yellow">GELB</string>
+    <string name="color_green">GRÜN</string>
+    <string name="color_gray">GRAU</string>
+    <string name="color_cyan">CYAN</string>
+    <string name="color_dkgray">DUNKELGRAU</string>
+    <string name="color_ltgray">HELLGRAU</string>
+    <string name="color_red">ROT</string>
+
+    <string name="phone_english">Englisch</string>
+    <string name="phone_french">Französisch</string>
+    <string name="phone_language">Sprache des Telefons</string>
+    <string name="config_unit_kg">Kg</string>
+    <string name="config_unit_pounds">Pfund</string>
+    <string name="config_unit_newtons">Newton</string>
+
+    <string name="general_config">Allgemein</string>
+    <string name="telemetry_config">Telemetrie-Konfiguration</string>
+
+    <!-- Telemetry -->
+    <string name="stop_telemetry">Telemetrie stoppen</string>
+    <string name="start_telemetry">Telemetrie starten</string>
+    <string name="current_phase">Aktuelle Phase</string>
+    <string name="thrust">Schub</string>
+    <string name="event_time">Ereigniszeit</string>
+
+     <string name="current_thrust">Aktueller Schub</string>
+     <string name="dis">trennen</string>
+
+     <!-- Status -->
+    <string name="title_activity_teststand_status">Prüfstand-Status</string>
+    <string name="teststand_status">Prüfstand-Status</string>
+    <string name="teststand_status_disabled">Deaktiviert</string>
+    <string name="teststand_status_current_thrust">Aktueller Schub</string>
+    <string name="teststand_status_battery_voltage">Akkuspannung</string>
+    <string name="teststand_status_link_type">Verbindungsart</string>
+    <string name="teststand_status_bluetooth">Bluetooth</string>
+    <string name="status">Status</string>
+
+
+    <string name="disabled">Deaktiviert</string>
+
+
+    <!-- flash firmware -->
+    <string name="msg10">Firmware wird geflasht...</string>
+    <string name="msg11">Bitte warten!!!</string>
+    <string name="msg12">"Hochladen: "</string>
+    <string name="msg13">Öffnen nicht möglich</string>
+    <string name="msg14">Hochladen: Start \n</string>
+    <string name="msg15">Hochladen: Fehlgeschlagen\n</string>
+    <string name="msg16">Hochladen: Erfolgreich\n</string>
+    <string name="msg17">Hochladen abgebrochen\n</string>
+    <string name="msg18">"Fehler: "</string>
+    <string name="msg19">"Wiederherstellungs-Firmware wird geflasht...: "</string>
+    <string name="firmware_cancel">Abbrechen</string>
+    <string name="firmware_dismiss">Schließen</string>
+    <string name="recover_firmware">Firmware wiederherstellen</string>
+    <string name="flash_firmware">Firmware flashen</string>
+    <string name="select_altimeter_model">Wählen Sie Ihr Prüfstandmodell:</string>
+    <string name="after_complete_upload">Nach Abschluss des Hochladens können Sie die eigentliche Firmware flashen</string>
+    <string name="detect_firmware">Firmware erkennen</string>
+    <string name="msg_detect_firmware">Firmware wird erkannt!!!</string>
+
+    <!--- other -->
+    <string name="flight_list_cancel">Abbrechen</string>
+    <string name="flight_retrieval_canceled">Das Abrufen der Schubkurve wurde vom Benutzer abgebrochen</string>
+    <string name="flight_have_been_recorded">Es wurden keine Schubkurven aufgezeichnet</string>
+    <string name="main_screen_actity">Abbrechen</string>
+
+    <string name="thrustcurve">Schubkurve</string>
+    <string name="title_activity_flight_view_tab">FlightViewTabActivity</string>
+    <string name="tab_text_1">Tab 1</string>
+    <string name="tab_text_2">Tab 2</string>
+    <string name="thrustcurve_info">Schubkurven-Info</string>
+
+    <!---<string name="max_velocity">Max Velocity</string>-->
+
+    <string name="recording_duration">Aufzeichnungsdauer</string>
+    <string name="thrust_duration">Brenndauer</string>
+    <string name="max_thrust">Maximaler Schub</string>
+    <string name="average_thrust">Mittlerer Schub</string>
+    <string name="total_impulse">Gesamtimpuls</string>
+    <string name="motor_class">Motorklasse</string>
+
+    <string name="curve_nbr">Schubkurve Nr.</string>
+    <string name="nbr_of_sample">Messpunkte</string>
+    <string name="select_curve">Kurve wählen</string>
+    <string name="fv_ok">OK</string>
+    <string name="fv_cancel">Abbrechen</string>
+
+
+    <!--units -->
+    <!--<string name="unit_meters">meters</string>-->
+    <string name="unit_time">Zeit (ms)</string>
+
+
+    <!--curves name -->
+    <string name="curve_thrust">Schub</string>
+
+    <string name="thrustcurve_name">Schubkurve</string>
+
+
+    <string name="select_bluetooth_device">Bluetooth-Gerät wählen</string>
+    <string name="telemetry_screen">Telemetrie</string>
+    <string name="status_screen">Status</string>
+
+
+    <string name="calibrate_tabconfig">Kalibrieren</string>
+
+    <string name="calibration_weight">Kalibriergewicht (kg)</string>
+    <string name="calibration_offset">Kalibrier-Offset</string>
+    <string name="calibration_factor">Kalibrierfaktor</string>
+    <string name="export_to_csv">Als CSV exportieren</string>
+    <string name="export_to_eng">Als ENG exportieren</string>
+    <string name="n_secs">N/s</string>
+
+    <!--telemetry module config -->
+    <string name="m3DR_load_cfg">Konfiguration des 3DR-Moduls wird geladen</string>
+    <string name="m3DR_retrieving_cfg">Konfiguration wird abgerufen</string>
+    <string name="m3DR_no_errors">Kein Fehler beim Speichern\n AT&amp;W wird ausgeführt</string>
+    <string name="m3DR_we_have_errors">Es ist ein Fehler aufgetreten\n nicht gespeichert\n Bitte erneut versuchen</string>
+    <string name="m3DR_saving_cancelled">Speichern wurde abgebrochen</string>
+    <string name="m3DR_run_command">"Befehl wird ausgeführt "</string>
+    <string name="m3DR_cancel_retrieve">Abruf wird abgebrochen</string>
+    <string name="m3DR_run_at0">Befehl AT0 wird ausgeführt, um den AT-Modus zu verlassen</string>
+    <string name="m3DR_run_save">Speicherbefehle werden ausgeführt</string>
+    <string name="m3DR_save_cfg">Konfiguration wird gespeichert</string>
+    <string name="m3DR_Cancel">Abbrechen</string>
+    <string name="m3DR_attempt_con">Verbindungsversuch mit dem 3DR-Modul</string>
+    <string name="m3DR_attempt_con2">Verbindungsversuch mit:</string>
+    <string name="m3DR_connect_ok">Verbindung erfolgreich mit:</string>
+    <string name="m3DR_failed_con">Verbindung fehlgeschlagen.\n Bitte USB abziehen und wieder einstecken\n Die Anwendung neu starten\n Dann erneut versuchen</string>
+    <string name="m3DR_connecting">Verbindung wird hergestellt</string>
+    <string name="configure_telemetry_module">Telemetriemodul konfigurieren</string>
+    <string name="m3DR_version">Version:</string>
+    <string name="rssi">RSSI:</string>
+    <string name="format">Format:</string>
+    <string name="baud">Baud</string>
+    <string name="air_speed">Funk-Datenrate</string>
+    <string name="net_id">Netz-ID</string>
+    <string name="tx_power">Sendeleistung</string>
+    <string name="ecc">ECC</string>
+    <string name="op_resend">Op Resend</string>
+    <string name="rts_cts">RTS CTS</string>
+    <string name="mavlink">Mavlink</string>
+    <string name="lbt_rssi">LBT RSSI</string>
+    <string name="min_freq">Min. Freq.</string>
+    <string name="max_freq">Max. Freq.</string>
+    <string name="nbr_of_channels">Anzahl Kanäle</string>
+    <string name="duty_cycle">Tastverhältnis</string>
+    <string name="max_win_ms">Max. Fenster (ms)</string>
+    <string name="retrieve_config">Konf. lesen</string>
+    <string name="m3DR_save_config">Konf. speichern</string>
+    <string name="flash_firmware_msg">Firmware flashen</string>
+    <string name="flash_firmware_long_msg">Hiermit können Sie die Firmware Ihres Prüfstands flashen, damit sie mit dieser Anwendung kompatibel ist. Sie benötigen ein TTL-Kabel und einen Adapter, um die Prüfstandplatine mit Ihrem Telefon zu verbinden. Bitte lesen Sie die Online-Hilfe</string>
+    <string name="flash_firmware_ok">OK</string>
+    <string name="firmware_ver_detected">"Erkannte Firmware-Version: "</string>
+    <string name="firmware_file_not_found">"Datei nicht gefunden: "</string>
+    <string name="firmware_starting">Start ...</string>
+    <string name="dr_config_msg">Hiermit können Sie ein 3DR-Telemetriemodul konfigurieren. Sie benötigen ein TTL-Kabel und einen Adapter, um das 3DR-Modul mit Ihrem Telefon zu verbinden. Bitte lesen Sie die Online-Hilfe</string>
+    <string name="delete_last_thrust_curve">Letzte Schubkurve löschen</string>
+    <string name="telemetry_thrust">Schub</string>
+    <string name="tel_telemetry">Telemetrie</string>
+    <string name="retrieving_thrust_curve">Schubkurve wird abgerufen:</string>
+    <string name="DR_module_config">Konfiguration des 3DR-Moduls</string>
+    <string name="_3dr_settings">3DR-Einstellungen...</string>
+    <string name="bt_settings">BT-Einstellungen...</string>
+    <string name="configure_bluetooth_module">Bluetooth-Modul konfigurieren</string>
+    <string name="module">Modul:</string>
+    <string name="bt_baud_rate">Baudrate:</string>
+    <string name="pin">PIN:</string>
+    <string name="bt_info_msg">Hiermit können Sie ein Bluetooth-Modul konfigurieren. Sie benötigen ein TTL-Kabel und einen Adapter, um das Bluetooth-Modul mit Ihrem Telefon zu verbinden. Bitte lesen Sie die Online-Hilfe</string>
+    <string name="bt_info_title">Konfiguration des Bluetooth-Moduls</string>
+    <string name="bt_info_ok">OK</string>
+    <string name="loading_bt_config_msg">Konfiguration des Bluetooth-Moduls wird geladen</string>
+    <string name="module_name">Modulname:</string>
+    <string name="unsuported_firmware_msg">Nicht unterstützte Firmware</string>
+    <string name="flash_advice_msg">Die Firmware-Version ist eventuell nicht kompatibel, bitte flashen Sie Ihre Platine</string>
+    <string name="test_start">Start</string>
+    <string name="test_stop">Stopp</string>
+    <string name="test_your_connection">Verbindung testen</string>
+    <string name="nbr_packets_sent">Gesendete Pakete:</string>
+    <string name="nbr_packets_received">Empfangene Pakete:</string>
+    <string name="nbr_received_ok">Korrekt empfangen:</string>
+    <string name="nbr_packets_not_ok">Fehlerhafte Pakete:</string>
+    <string name="percentage_of_errors">Fehlerquote:</string>
+    <string name="msg_test_connection">Hiermit können Sie die Zuverlässigkeit der Verbindung testen</string>
+    <string name="msg_test_connection_title">Info</string>
+    <string name="test_connection">Verbindung testen</string>
+    <string name="file_saved_msg1">Die folgende Datei wurde gespeichert:</string>
+    <string name="file_saved_msg2">\nVergessen Sie nicht, sie zu bearbeiten, um Gehäusedaten, Gewicht und Hersteller einzutragen</string>
+    <string name="failed_to_create_eng">ENG-Datei konnte nicht erstellt werden</string>
+    <string name="failed_to_create_csv">CSV-Datei konnte nicht erstellt werden</string>
+    <string name="not_saved_msg">Die folgende Datei wurde gespeichert:</string>
+    <string name="not_saved_title">Info</string>
+    <string name="not_saved_ok">OK</string>
+    <string name="saving_cancelled_msg">Speichern wurde abgebrochen</string>
+    <string name="module_name_cannot_be_empty">Der Modulname darf nicht leer sein\n</string>
+    <string name="pin_cannot_be_empty">Die Modul-PIN darf nicht leer sein\n</string>
+    <string name="attempting_coonecteing_to_bt_msg">Verbindungsversuch mit dem Bluetooth-Modul</string>
+    <string name="unit_newton">Newton</string>
+    <string name="calibration_msg">Kalibrierung...</string>
+    <string name="calibration_title">Kalibrierung</string>
+    <string name="cancel_calibration">Abbrechen</string>
+    <string name="curve_pressure">Druck CH1</string>
+    <string name="max_pressure">Max. Druck CH1</string>
+    <string name="export_to_csv_full">Vollständiger CSV-Export</string>
+    <string name="sensor_type">Sensortyp CH1</string>
+    <string name="zoom">Zoom</string>
+    <string name="map">Karte</string>
+    <string name="recording">Aufzeichnung</string>
+    <string name="tare">Tara</string>
+    <string name="flash_firmware_but">Firmware flashen</string>
+    <string name="test_stand">Prüfstand</string>
+    <string name="test_stand_stm32">Prüfstand STM32</string>
+    <string name="test_stand_stm32v2">Prüfstand STM32V2</string>
+    <string name="pressure_units">Druckeinheit</string>
+
+    <!-- Lora module-->
+    <string name="lora_configure_module_title">Lora-Modul konfigurieren</string>
+    <string name="lora_module_channel">Kanal:</string>
+    <string name="lora_module_trans_mode">Übertragungsmodus:</string>
+    <string name="lora_module_address">Adresse:</string>
+    <string name="lora_module_channel_rssi">Kanal-RSSI</string>
+    <string name="lora_module_key">Schlüssel:</string>
+    <string name="lora_module_parity">Parität</string>
+    <string name="lora_module_wor_cycle">WOR-Zyklus</string>
+    <string name="lora_module_lbt">LBT:</string>
+    <string name="lora_module_air_rate">Funk-Datenrate:</string>
+    <string name="lora_module_power">Leistung:</string>
+    <string name="lora_module_packet_rssi">Paket-RSSI:</string>
+    <string name="lora_module_packet_size">Paketgröße:</string>
+    <string name="lora_module_config_msg">Hiermit können Sie Lora-Telemetriemodule konfigurieren</string>
+    <string name="lora_module_config_msg_title">Konfiguration des Lora-Telemetriemoduls</string>
+    <string name="lora_module_config_button_ok">OK</string>
+    <string name="lora_module_loading_config_msg">Konfiguration des Lora-Moduls wird geladen</string>
+    <string name="lora_module_channel_msg">Der Modulkanal darf nicht leer sein</string>
+    <string name="lora_module_invalid_channel">Ungültiger Kanal</string>
+    <string name="lora_module_channel_value_msg">Der Kanal muss zwischen 0 und 83 liegen</string>
+    <string name="lora_module_address_empty_msg">Die Moduladresse darf nicht leer sein</string>
+    <string name="lora_module_address_range">Die Adresse muss zwischen 0 und 65535 liegen</string>
+    <string name="lora_module_address_invalid">Ungültige Adresse</string>
+    <string name="lora_module_updating_address_msg">Moduladresse wird aktualisiert</string>
+    <string name="lora_module_updating_msg2">Serielle Geschwindigkeit, Parität und Funk-Datenrate werden aktualisiert</string>
+    <string name="lora_module_updating_msg3">Paket, RSSI-Rauschen und Sendeleistung werden aktualisiert</string>
+    <string name="lora_module_updating_msg4">Kanal wird aktualisiert</string>
+    <string name="lora_module_updating_msg5">RSSI-Byte, Übertragungsmodus, LBT und WOR-Zyklus werden aktualisiert</string>
+    <string name="lora_module_updating_msg6">Schlüssel wird aktualisiert</string>
+    <string name="lora_module_connecting_msg">Verbindungsversuch mit dem Lora-Modul</string>
+    <string name="pressure_unit_psi">PSI</string>
+    <string name="pressure_unit_bar">BAR</string>
+    <string name="pressure_unit_kpascal">Kpascal</string>
+    <string name="calibration_weight_message">Das Kalibriergewicht muss größer als null sein</string>
+    <string name="calibration_weight_warning">Warnung</string>
+    <string name="calibration_weight_ok">OK</string>
+    <string name="allow_manual_recording">Manuelle Aufzeichnung erlauben</string>
+    <string name="current_pressure_ch1">Aktueller Druck CH1:</string>
+    <string name="firmware">Firmware:</string>
+    <string name="flash_speed_baud">Flash-Geschwindigkeit (Baud):</string>
+    <string name="firmware_info">Firmware-Info</string>
+    <string name="current_pressure_telemetry">Aktueller Druck</string>
+    <string name="current_pressure_telemetry2">Aktueller Druck</string>
+    <string name="telemetry_type">Telemetrie-Typ</string>
+    <string name="share_eng">ENG teilen</string>
+    <string name="share_zip">ZIP teilen</string>
+    <string name="share">Teilen</string>
+    <string name="lora_settings">Lora-Einstellungen...</string>
+    <string name="share_thrust_curve">Teilen</string>
+
+    <string name="credit_goes_to_philippe_huguenin_bergenat_n_for_all_the_testing">Dank an Philippe Huguenin-Bergenat \n für alle Tests</string>
+    <string name="remove_any_weight_and_click_ok">Entfernen Sie jedes Gewicht und klicken Sie auf OK</string>
+    <string name="put_your_calibration_weight_and_click_ok">Legen Sie das Kalibriergewicht auf und klicken Sie auf OK</string>
+    <string name="chip_has_not_been_init">Chip wurde initialisiert:</string>
+    <string name="the_following_firmwares_are_available">Die folgenden Firmwares sind verfügbar:</string>
+    <string name="loading_stm32_firmware">STM32-Firmware wird geladen\n</string>
+    <string name="loading_esp32_firmware">ESP32-Firmware wird geladen\n</string>
+    <string name="file_not_found">"Datei nicht gefunden: "</string>
+    <string name="starting">Start ...</string>
+    <string name="chip_has_not_been_initiated">Chip wurde nicht initialisiert:</string>
+    <string name="changing_baudrate_to_921600">Baudrate wird auf 921600 geändert</string>
+    <string name="flashing_file_1_0xe000">Datei 1 wird geflasht 0xe000</string>
+    <string name="flashing_file_2_0x1000">Datei 2 wird geflasht 0x1000</string>
+    <string name="flashing_file_3_0x10000">Datei 3 wird geflasht 0x10000</string>
+    <string name="flashing_file_4_0x8000">Datei 4 wird geflasht 0x8000</string>
+    <string name="chip_is_esp32">Chip ist ein ESP32\n</string>
+    <string name="done">"fertig "</string>
+    <string name="perm_not_granted">BERECHTIGUNG NICHT ERTEILT</string>
+    <string name="connection_via_usb_ok">USB-Verbindung OK</string>
+    <string name="do_you_want_to_connect_to_module">"Möchten Sie sich mit dem Modul verbinden "</string>
+    <string name="no">Nein</string>
+    <string name="pressure_ch1">Druck (CH1):</string>
+    <string name="pressure_ch2">Druck (CH2):</string>
+    <string name="ch2_sensor_type">Sensortyp CH2</string>
+    <string name="current_pressure_ch2">Aktueller Druck CH2:</string>
+    <string name="curve_pressure_ch2">Druck CH2</string>
+    <string name="max_pressure_ch2">Max. Druck CH2</string>
+    <string name="telemetry_thrust_time">Schub/Zeit</string>
+    <string name="telemetry_pressure">Druck</string>
+    <string name="telemetry_time">Zeit</string>
+    <string name="config_lora_32_module">Lora-E32-Modul konfigurieren</string>
+    <string name="config_lora_e220_module">Lora-E220-Modul konfigurieren</string>
+    <string name="config_bluetooth_module">Bluetooth-Modul konfigurieren</string>
+    <string name="config_3dr_module">3DR-Modul konfigurieren</string>
+    <!-- Strings added for the RASP .eng export dialog and the file exports -->
+    <string name="eng_dialog_title">Motordaten für die .eng-Datei</string>
+    <string name="eng_diameter">Motordurchmesser (mm)</string>
+    <string name="eng_length">Motorlänge (mm)</string>
+    <string name="eng_delays">Verzögerungen (z. B. 4-6-8, P = verschlossen)</string>
+    <string name="eng_propellant_mass">Treibstoffmasse (g)</string>
+    <string name="eng_total_mass">Gesamtmasse des Motors (g)</string>
+    <string name="eng_manufacturer">Hersteller</string>
+    <string name="eng_invalid_values">Bitte geben Sie Durchmesser, Länge und Massen größer als 0 ein, wobei die Gesamtmasse mindestens der Treibstoffmasse entsprechen muss</string>
+    <string name="export_failed">Die Datei konnte nicht gespeichert werden</string>
+    <string name="files_saved">Dateien gespeichert in Download/RocketMotorTestStand:</string>
+    <string name="no_burn_detected">In dieser Kurve wurde kein Abbrand erkannt (der Schub fällt nie unter 5 % seines Maximums zurück)</string>
+    <!-- Activity labels that used to be hard coded in the manifest -->
+    <string name="flash_firmware_title">Firmware flashen</string>
+    <!-- Unsaved changes and default settings warnings -->
+    <string name="unsaved_changes_title">Nicht gespeicherte Änderungen</string>
+    <string name="unsaved_changes_msg">Ihre Änderungen wurden nicht gespeichert. Möchten Sie sie vor dem Verlassen speichern?</string>
+    <string name="unsaved_changes_save">Speichern</string>
+    <string name="unsaved_changes_discard">Ohne Speichern verlassen</string>
+    <string name="dialog_cancel">Abbrechen</string>
+    <string name="restore_default_title">Standardeinstellungen wiederherstellen</string>
+    <string name="restore_default_msg">Alle Einstellungen dieses Bildschirms werden durch ihre Standardwerte ersetzt. Ihre aktuellen Einstellungen gehen beim Speichern verloren. Möchten Sie fortfahren?</string>
+    <string name="restore_default_ok">Wiederherstellen</string>
+</resources>

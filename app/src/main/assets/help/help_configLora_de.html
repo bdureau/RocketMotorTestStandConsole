@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfiguration des eByte-LoRa-E220-Moduls</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Konfiguration des eByte-LoRa-E220-Moduls</h1>
+
+<p>Für Telemetrie über große Entfernungen müssen Sie Ihr Bluetooth-Modul durch ein Telemetriemodul mit großer Reichweite wie das LoRa E220 ersetzen.</p>
+
+<h3>Erfolgreich getestete Module</h3>
+<ul>
+    <li>E220-400T30D</li>
+    <li>E220-400T30S</li>
+    <li>E220-900T30D</li>
+    <li>E220-900T30S</li>
+    <li>E220-400T22D</li>
+    <li>E220-900T22S</li>
+</ul>
+
+<p>
+    <img src="file:///android_asset/help/images/E220-900T22S.jpg" alt="LoRa-E220-SMD-Modul"/>
+    <img src="file:///android_asset/help/images/E220-900T30D.jpg" alt="LoRa-E220-DIP-Modul"/>
+</p>
+
+<div class="info-box">
+    <strong>Stromversorgung:</strong> Der Akku Ihres Android-Geräts muss stark genug sein, um das LoRa-Modul zu versorgen. Verwenden Sie bei einem leistungsstarken Modul einen externen Akku.
+</div>
+
+<h2>Benötigte Hardware</h2>
+<ul>
+    <li>Ein USB-TTL-Seriell-Adapterkabel.<br/><img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="TTL-Kabel"/></li>
+    <li>Ein USB-Adapter (USB-C oder Micro-USB je nach Android-Gerät).<br/><img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="USB-Adapter"/></li>
+    <li>Ein JST-Adapter und passende JST-Kabel.</li>
+</ul>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; WICHTIG: JUMPER</div>
+    <div>Um in den Konfigurationsmodus zu gelangen, müssen Sie <strong>beide Jumper</strong> stecken. Entfernen Sie vor dem Einsatz <strong>beide Jumper</strong>, um den Konfigurationsmodus zu verlassen.</div>
+</div>
+
+<h2>Baudrate abstimmen</h2>
+<p>Das Modul muss so konfiguriert werden, dass es mit Ihrer Platine funktioniert. Diese Module sind meist auf 57600 Baud voreingestellt, Ihre Platine arbeitet standardmäßig jedoch mit 38400 Baud. Achten Sie daher auf die richtige Geschwindigkeit.</p>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; VORSICHT</div>
+    <div>Ziehen Sie das Modul nicht ab und trennen Sie das Kabel nicht, während Sie die folgenden Schritte ausführen.</div>
+</div>
+
+<h2>Vorgehensweise</h2>
+<ol>
+    <li class="step-item"><strong>Hardware vorbereiten:</strong> Stecken Sie beide Jumper auf das Modul. Verbinden Sie das Modul über ein OTG-Kabel oder einen USB-Adapter mit Ihrem Android-Gerät.</li>
+    <li class="step-item"><strong>Konfiguration lesen:</strong> Tippen Sie auf <strong>[Konf. lesen]</strong>. Die Anwendung verbindet sich mit 9600 Baud mit dem Modul und lädt dann dessen aktuelle Konfiguration.</li>
+    <li class="step-item"><strong>Konfiguration speichern:</strong> Ändern Sie die gewünschten Parameter. Wählen Sie eine mit Ihrer Platine kompatible Baudrate (standardmäßig 38400 Baud). Die Kanäle müssen bei Sender und Empfänger identisch sein. Wenn Sie einen Schlüssel festlegen, muss er bei beiden gleich sein. Tippen Sie auf <strong>[Konf. speichern]</strong>, um die Konfiguration zu schreiben. Bei einem Fehler wird das Speichern abgebrochen.</li>
+    <li class="step-item"><strong>Normalbetrieb:</strong> Ziehen Sie das Modul ab und <strong>entfernen Sie beide Jumper</strong>, bevor Sie es einbauen.</li>
+</ol>
+
+<div class="info-box">
+    <strong>Modulpaar:</strong> LoRa-Module werden paarweise geliefert; wiederholen Sie denselben Vorgang für jedes Modul.<br/>
+    <em>Hinweis: LoRa-Telemetriemodule funktionieren derzeit nicht mit ESP32-Platinen.</em>
+</div>
+
+<!-- unsaved-changes-note -->
+<div class="info-box">
+    <strong>Nicht gespeicherte Änderungen:</strong> Wenn Sie die aus dem Modul gelesene Konfiguration ändern und dann ohne Speichern auf <strong>[Schließen]</strong> oder die Zurück-Taste drücken, fragt die Anwendung, ob Sie Ihre Änderungen zuerst speichern möchten. Wählen Sie <strong>[Speichern]</strong>, um sie in das Modul zu schreiben, <strong>[Ohne Speichern verlassen]</strong>, um sie zu verwerfen, oder <strong>[Abbrechen]</strong>, um auf dem Bildschirm zu bleiben.
+</div>
+
+</body>
+</html>

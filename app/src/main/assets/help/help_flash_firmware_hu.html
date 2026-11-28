@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firmware írása</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Firmware írása</h1>
+
+<p>Először válassza ki a firmware-t. Ez attól függ, melyik próbapad panelt szeretné felírni.</p>
+<p>Ezután döntse el, hogy közvetlenül az üzemi firmware-t írja fel, vagy előbb helyreállító firmware-t használ.</p>
+
+<div class="info-box">
+    <strong>Helyreállító firmware:</strong> akkor használja, ha a panel konfigurációja megsérült, és a próbapad már nem tud csatlakozni. Utána újra fel kell írnia az üzemi firmware-t.
+</div>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; VIGYÁZAT</div>
+    <div>Rossz firmware felírása esetén a próbapad egyáltalán nem vagy nem megfelelően fog működni.</div>
+</div>
+
+<h2>Szükséges eszközök</h2>
+<p>A próbapad felírásához USB–TTL kábelre és OTG-adapterre (USB-C vagy Micro-USB) van szükség az Android-eszközhöz.</p>
+
+<h2>Támogatott próbapadok</h2>
+<p>Hasonlítsa össze figyelmesen a panelt az alábbi képekkel:</p>
+
+<div class="hardware-item"><p>&bull; <strong>ATMega328 próbapad (prototípus)</strong> (nagy változat)</p></div>
+<div class="hardware-item"><p>&bull; <strong>STM32 próbapad V1</strong></p><p><img src="file:///android_asset/help/images/testStandV1-small.jpg" alt="STM32 próbapad V1"/></p></div>
+<div class="hardware-item"><p>&bull; <strong>STM32 próbapad V2</strong></p><p><img src="file:///android_asset/help/images/testStandV2-small-1.jpg" alt="STM32 próbapad V2"/></p></div>
+<div class="hardware-item"><p>&bull; <strong>ESP32 próbapad V3</strong></p><p><img src="file:///android_asset/help/images/testStandESP32-small.jpg" alt="ESP32 próbapad"/></p></div>
+
+<h2>Útmutató paneltípus szerint</h2>
+<p>A csatlakoztatott firmware automatikus felismerésével is próbálkozhat (<strong>[Firmware felismerése]</strong>).</p>
+
+<h3>1. ATMega328 alapú próbapad</h3>
+<ul>
+    <li>Csatlakoztassa az USB-kábelt.</li>
+    <li>Válassza ki a megfelelő firmware-t, vagy ismertesse fel.</li>
+    <li>Nyomja meg és engedje fel a próbapad <strong>reset</strong> gombját, majd nyomja meg a <strong>[Firmware írása]</strong> gombot.</li>
+</ul>
+<p><img src="file:///android_asset/help/images/alti-reset.jpg" alt="ATMega328 reset gomb"/></p>
+
+<h3>2. STM32 alapú próbapad</h3>
+<ul>
+    <li>Csatlakoztassa az USB-kábelt.</li>
+    <li>Válassza ki a megfelelő firmware-t, vagy ismertesse fel.</li>
+    <li>Tegye a <strong>BOOT0</strong> jumpert jobbra (programozó állás):</li>
+</ul>
+<p><img src="file:///android_asset/help/images/stm32-prog2-small.jpg" alt="STM32 BOOT0 jobbra"/></p>
+<ul>
+    <li>Nyomja meg a panel <strong>reset</strong> gombját.</li>
+    <li>Nyomja meg a <strong>[Firmware írása]</strong> gombot.</li>
+    <li>A betöltés után tegye vissza a <strong>BOOT0</strong> jumpert balra (normál üzem):</li>
+</ul>
+<p><img src="file:///android_asset/help/images/stm32-prog1-small.jpg" alt="STM32 BOOT0 balra"/></p>
+<ul>
+    <li>Nyomja meg a <strong>reset</strong> gombot a próbapad normál módú újraindításához.</li>
+</ul>
+
+<h3>3. ESP32 alapú próbapad</h3>
+<ul>
+    <li>Csatlakoztassa az USB-kábelt.</li>
+    <li>Válassza ki a megfelelő firmware-t, vagy ismertesse fel.</li>
+    <li>Tartsa lenyomva a felső kapcsolót:</li>
+</ul>
+<p><img src="file:///android_asset/help/images/testStandESP32-top-switch.jpg" alt="ESP32 felső kapcsoló"/></p>
+<ul>
+    <li>Nyomja meg és engedje fel az alsó kapcsolót, miközben a felsőt továbbra is lenyomva tartja:</li>
+</ul>
+<p><img src="file:///android_asset/help/images/testStandESP32-bottom-switch.jpg" alt="ESP32 alsó kapcsoló"/></p>
+<ul>
+    <li>Engedje fel a felső kapcsolót.</li>
+    <li>Nyomja meg a <strong>[Firmware írása]</strong> gombot.</li>
+</ul>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; FONTOS MEGJEGYZÉS</div>
+    <div>Írás közben soha ne bontsa a kábelt. A firmware megsérülne, és teljesen újra kellene írni.</div>
+</div>
+
+</body>
+</html>

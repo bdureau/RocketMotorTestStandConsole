@@ -6,13 +6,11 @@ package com.rocketmotorteststand;
  **/
 
 import android.app.AlertDialog;
-import android.content.Context;
 import android.content.DialogInterface;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -174,7 +172,7 @@ public class ResetSettingsActivity extends AppCompatActivity {
         //open help screen
         if (id == R.id.action_help) {
             Intent i = new Intent(ResetSettingsActivity.this, HelpActivity.class);
-            i.putExtra("help_file", "help_telemetry");
+            i.putExtra("help_file", "help_reset_settings");
             startActivity(i);
             return true;
         }

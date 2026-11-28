@@ -1,11 +1,11 @@
 package com.rocketmotorteststand.Flash;
 
-/**
+/*
  * @description: This is used to flash the altimeter firmware from the Android device using an OTG cable
  * so that the store Android application is compatible with altimeter. This works with the
  * ATMega328 based altimeters as well as the STM32 based altimeters
  * @author: boris.dureau@neuf.fr
- **/
+ */
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
@@ -13,11 +13,11 @@ import android.content.Intent;
 import android.os.AsyncTask;
 import android.os.Handler;
 
+import androidx.annotation.WorkerThread;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
 
-//import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -26,7 +26,6 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 
 import android.widget.ImageView;
-//import android.widget.RadioButton;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -47,7 +46,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
 import java.io.InputStream;
-//import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 
 import static com.physicaloid.misc.Misc.toHexStr;
@@ -360,7 +358,7 @@ public class FlashFirmware extends AppCompatActivity {
         }
     }
 
-    private class DetectAsyc extends AsyncTask<Void, Void, Void>  // UI thread
+    private class DetectAsyc extends AsyncTask<Void, Void, String>
     {
 
         @Override
@@ -380,41 +378,43 @@ public class FlashFirmware extends AppCompatActivity {
         }
 
         @Override
-        protected Void doInBackground(Void... voids) {
-
-            String version = "";
-
+        protected String doInBackground(Void... voids) {
+            // Worker thread: only talk to the board here, no UI access
             FirmwareInfo firm = new FirmwareInfo(mPhysicaloid);
             firm.open(38400);
-            version = firm.getFirmwarVersion();
-
-            tvAppend(tvRead, getString(R.string.firmware_ver_detected) + version + "\n");
-
-            if (version.equals("TestStand")) {
-                spinnerFirmware.setSelection(0);
-            }
-            if (version.equals("TestStandSTM32")) {
-                spinnerFirmware.setSelection(1);
-            }
-            if (version.equals("TestStandSTM32V2")) {
-                spinnerFirmware.setSelection(2);
-            }
-            if (version.equals("TestStandSTM32V3")) {
-                spinnerFirmware.setSelection(3);
-            }
-            return null;
+            return firm.getFirmwarVersion();
         }
 
         @Override
-        protected void onPostExecute(Void result) //after the doInBackground, it checks if everything went fine
+        protected void onPostExecute(String version) // UI thread: safe to update the views
         {
+            if (version == null)
+                version = "";
+            tvRead.append(getString(R.string.firmware_ver_detected) + version + "\n");
+
+            switch (version) {
+                case "TestStand":
+                    spinnerFirmware.setSelection(0);
+                    break;
+                case "TestStandSTM32":
+                    spinnerFirmware.setSelection(1);
+                    break;
+                case "TestStandSTM32V2":
+                    spinnerFirmware.setSelection(2);
+                    break;
+                case "TestStandSTM32V3":
+                    spinnerFirmware.setSelection(3);
+                    break;
+            }
             alert.dismiss();
         }
     }
 
 
-    private class UploadSTM32Asyc extends AsyncTask<Void, Void, Void>  // UI thread
+    private class UploadSTM32Asyc extends AsyncTask<Void, Void, Void>
     {
+        private String selectedFirmware;
+        private int baudRate;
 
         @Override
         protected void onPreExecute() {
@@ -430,19 +430,23 @@ public class FlashFirmware extends AppCompatActivity {
                     });
             alert = builder.create();
             alert.show();
+
+            // Read the UI on the UI thread, before starting the background work
+            selectedFirmware = itemsFirmwares[(int) spinnerFirmware.getSelectedItemId()];
+            baudRate = Integer.parseInt(itemsBaudRate[(int) dropdownBaudRate.getSelectedItemId()]);
         }
 
         @Override
         protected Void doInBackground(Void... voids) {
             if (!recorverFirmware) {
-                if (itemsFirmwares[(int) spinnerFirmware.getSelectedItemId()].equals("TestStandSTM32"))
-                    uploadSTM32(ASSET_FILE_NAME_TESTSTANDSTM32, mUploadSTM32Callback);
-                else if (itemsFirmwares[(int) spinnerFirmware.getSelectedItemId()].equals("TestStandSTM32V2"))
-                    uploadSTM32(ASSET_FILE_NAME_TESTSTANDSTM32V2, mUploadSTM32Callback);
-                else if (itemsFirmwares[(int) spinnerFirmware.getSelectedItemId()].equals("TestStandSTM32V3"))
-                    uploadSTM32(ASSET_FILE_NAME_TESTSTANDSTM32V3, mUploadSTM32Callback);
+                if (selectedFirmware.equals("TestStandSTM32"))
+                    uploadSTM32(ASSET_FILE_NAME_TESTSTANDSTM32, baudRate, mUploadSTM32Callback);
+                else if (selectedFirmware.equals("TestStandSTM32V2"))
+                    uploadSTM32(ASSET_FILE_NAME_TESTSTANDSTM32V2, baudRate, mUploadSTM32Callback);
+                else if (selectedFirmware.equals("TestStandSTM32V3"))
+                    uploadSTM32(ASSET_FILE_NAME_TESTSTANDSTM32V3, baudRate, mUploadSTM32Callback);
             } else {
-                uploadSTM32(ASSET_FILE_RESET_TESTSTANDSTM32, mUploadSTM32Callback);
+                uploadSTM32(ASSET_FILE_RESET_TESTSTANDSTM32, baudRate, mUploadSTM32Callback);
             }
             return null;
         }
@@ -454,7 +458,8 @@ public class FlashFirmware extends AppCompatActivity {
         }
     }
 
-    public void uploadSTM32(String fileName, UploadSTM32CallBack UpCallback) {
+    @WorkerThread
+    public void uploadSTM32(String fileName, int baudRate, UploadSTM32CallBack UpCallback) {
         boolean failed = false;
         InputStream is = null;
 
@@ -473,7 +478,7 @@ public class FlashFirmware extends AppCompatActivity {
 
         cmd = new CommandInterface(UpCallback, mPhysicaloid);
 
-        cmd.open(Integer.parseInt(itemsBaudRate[(int) this.dropdownBaudRate.getSelectedItemId()]));
+        cmd.open(baudRate);
         int ret = cmd.initChip();
         if (ret == 1)
             dialogAppend("Chip has been initiated:" + ret);
@@ -540,8 +545,9 @@ public class FlashFirmware extends AppCompatActivity {
 
         return byteArrayOutputStream.toByteArray();
     }
-    private class UploadESP32Asyc extends AsyncTask<Void, Void, Void>  // UI thread
+    private class UploadESP32Asyc extends AsyncTask<Void, Void, Void>
     {
+        private String selectedFirmware;
 
         @Override
         protected void onPreExecute() {
@@ -557,23 +563,26 @@ public class FlashFirmware extends AppCompatActivity {
                     });
             alert = builder.create();
             alert.show();
+
+            // Read the UI on the UI thread, before starting the background work
+            selectedFirmware = itemsFirmwares[(int) spinnerFirmware.getSelectedItemId()];
         }
 
         @Override
         protected Void doInBackground(Void... voids) {
-            String firmwareFileName[] = new String[4];
+            String[] firmwareFileName = new String[4];
             if (!recorverFirmware) {
-                if (itemsFirmwares[(int) spinnerFirmware.getSelectedItemId()].equals("TestStandESP32")) {
+                if (selectedFirmware.equals("TestStandESP32")) {
                     firmwareFileName[0] = ASSET_FILE_NAME_TESTSTANDESP32_FILE1;
                     firmwareFileName[1] = ASSET_FILE_NAME_TESTSTANDESP32_FILE2;
                     firmwareFileName[2] = ASSET_FILE_NAME_TESTSTANDESP32_FILE3;
                     firmwareFileName[3] = ASSET_FILE_NAME_TESTSTANDESP32_FILE4;
-                } else if (itemsFirmwares[(int) spinnerFirmware.getSelectedItemId()].equals("TestStandESP32V3")) {
+                } else if (selectedFirmware.equals("TestStandESP32V3")) {
                     firmwareFileName[0] = ASSET_FILE_NAME_TESTSTANDESP32V3_FILE1;
                     firmwareFileName[1] = ASSET_FILE_NAME_TESTSTANDESP32V3_FILE2;
                     firmwareFileName[2] = ASSET_FILE_NAME_TESTSTANDESP32V3_FILE3;
                     firmwareFileName[3] = ASSET_FILE_NAME_TESTSTANDESP32V3_FILE4;
-                } else if (itemsFirmwares[(int) spinnerFirmware.getSelectedItemId()].equals("TestStandESP32V4")) {
+                } else if (selectedFirmware.equals("TestStandESP32V4")) {
                     firmwareFileName[0] = ASSET_FILE_NAME_TESTSTANDESP32V4_FILE1;
                     firmwareFileName[1] = ASSET_FILE_NAME_TESTSTANDESP32V4_FILE2;
                     firmwareFileName[2] = ASSET_FILE_NAME_TESTSTANDESP32V4_FILE3;
@@ -599,7 +608,8 @@ public class FlashFirmware extends AppCompatActivity {
         }
     }
 
-    public void uploadESP32(String fileName[], UploadSTM32CallBack UpCallback) {
+    @WorkerThread
+    public void uploadESP32(String[] fileName, UploadSTM32CallBack UpCallback) {
         boolean failed = false;
         InputStream file1 = null;
         InputStream file2 = null;

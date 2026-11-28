@@ -58,7 +58,6 @@ import com.rocketmotorteststand.connection.TestConnection;
 import com.rocketmotorteststand.Telemetry.TestStandStatusTabActivity;
 import com.rocketmotorteststand.Telemetry.TestStandTelemetryTabActivity;
 
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -726,4 +725,4 @@ public class MainScreenActivity extends AppCompatActivity {
             return false;
         }
     }
-}
+}

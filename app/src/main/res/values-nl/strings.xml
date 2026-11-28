@@ -1,0 +1,465 @@
+<resources>
+    <string name="app_name">Rocket Motor Test Stand</string>
+    <string name="version">2.0.4</string>
+
+    <!-- Menu -->
+    <string name="help">Help</string>
+    <string name="about">Over</string>
+    <string name="action_settings">Applicatie-instellingen</string>
+    <string name="bluetooth_device">Bluetooth-apparaat</string>
+
+    <!-- Screen Test stand config-->
+    <string name="teststand_config">Config. testbank</string>
+    <string name="upload">Uploaden</string>
+    <string name="dismiss_config">Sluiten</string>
+    <!-- TestStandConfigActivity Spinners -->
+    <string name="liftoff_config">Lancering</string>
+    <string name="altitude_config">Stuwkracht</string>
+
+    <!-- Config tab1 tooltips -->
+    <string name="txtViewBaudRate_tooltip">Kies de baudrate van de testbank. Let op: communicatie is daarna misschien niet meer mogelijk</string>
+    <string name="txtViewTestStandResolution_tooltip">Kies de resolutie van de testbank.</string>
+    <string name="txtViewEEpromSize_tooltip">Kies de EEPROM-grootte van de testbank afhankelijk van de gebruikte EEPROM</string>
+
+    <string name="EndRecordTime_tooltip">Voer de opnameduur in</string>
+
+    <string name="txtViewBatteryType_tooltip">Voer het gebruikte batterijtype in, zodat deze niet te diep ontladen wordt</string>
+    <string name="txtViewSensorType_tooltip">"Voer het gebruikte sensortype in "</string>
+    <string name="txtTestStandUnit_tooltip">Kies de stuwkrachteenheid die u gewend bent</string>
+
+
+    <!-- Config tab2 -->
+    <string name="altimeter_config_tab2">Config. testbank</string>
+    <string name="baudRate">Baudrate</string>
+    <string name="testStandResolution">Resolutie testbank</string>
+    <string name="eepromSize">EEPROM-grootte</string>
+    <string name="RecordingTimeOut">Opname-timeout (in s)</string>
+
+    <string name="BatteryType">Batterijtype</string>
+    <string name="config_unknown">onbekend</string>
+    <string name="config_on">Aan</string>
+    <string name="config_off">Uit</string>
+    <!-- Config tab3 -->
+    <string name="teststand_config_tab3">Config. testbank</string>
+    <string name="teststand_name">Naam testbank</string>
+    <string name="units">Eenheden</string>
+
+    <string name="unit_kg">Kg</string>
+    <string name="unit_pound">Pond</string>
+    <string name="unit_newtons">Newton</string>
+    <!-- Main Screen -->
+    <string name="teststand_settings">Instellingen</string>
+    <string name="read_thrustCurves">Stuwkracht-\ncurves</string>
+    <string name="reset_settings">Instellingen\nresetten</string>
+    <string name="disconnect">Verbreken</string>
+    <string name="connect">Verbinden</string>
+    <string name="telemetry">Telemetrie</string>
+    <string name="flash">Flashen</string>
+
+    <!--connection screen -->
+    <string name="select_device_to_use">Kies het te gebruiken apparaat</string>
+    <string name="show_paired_devices">Gekoppelde apparaten tonen</string>
+
+    <!-- Thrust curve graph-->
+    <string name="thrust_time">Stuwkracht / Tijd</string>
+    <string name="close">Sluiten</string>
+    <!-- Reset screen -->
+    <string name="dismiss_reset">Sluiten</string>
+    <string name="clear_thrustCurves">Stuwkrachtcurves wissen</string>
+    <string name="reset_msg1">U staat op het punt alle stuwkrachtcurves te wissen. Weet u het zeker?</string>
+    <string name="reset_msg2">U staat op het punt de configuratie van de testbank te resetten. Weet u het zeker?</string>
+    <string name="reset_msg3">U staat op het punt de laatste stuwkrachtcurve te wissen. Weet u het zeker?</string>
+    <string name="Yes">Ja</string>
+    <string name="No">Nee</string>
+    <!-- bluetooth messages -->
+    <string name="BT_msg1">Bluetooth-apparaat niet beschikbaar</string>
+    <string name="BT_msg2">Geen gekoppelde Bluetooth-apparaten gevonden.</string>
+
+    <!-- main screen msg-->
+    <string name="MS_msg1">Verbinden...</string>
+    <string name="MS_msg2">Even geduld!!!</string>
+    <string name="MS_msg3">Verbinding mislukt. Is het een SPP-Bluetooth? Probeer het opnieuw.</string>
+    <string name="MS_msg4">Verbonden.</string>
+
+    <string name="those_functions_will_reset_the_teststand">Deze functies resetten de testbank</string>
+    <string name="restore_teststand_config">Config. testbank herstellen</string>
+
+    <!--Flight list screen -->
+    <string name="ThrustCurves_list">Lijst stuwkrachtcurves</string>
+    <string name="title_activity_thrustCurve_list">Lijst stuwkrachtcurves</string>
+    <string name="dismiss_thrustCurve_list">Sluiten</string>
+
+    <!-- About screen -->
+    <string name="about_screen">Over</string>
+    <string name="teststand_version">Versie raket-testbank</string>
+    <string name="dismiss_about">Sluiten</string>
+
+    <!-- Messages -->
+    <!-- TestStandConfigActivity -->
+
+    <string name="msg3">Configuratie succesvol geüpload</string>
+    <string name="msg4">Uploaden van de configuratie mislukt</string>
+    <string name="msg5">Configuratie van de testbank ophalen...</string>
+    <string name="msg6">Even geduld!!!</string>
+    <string name="msg7">Stuwkrachtcurves ophalen...</string>
+    <string name="msg8">Even geduld!!!</string>
+    <string name="msg9">U hebt de baudrate gewijzigd, de testbank kan daarna mogelijk geen verbinding meer maken. Weet u het zeker?</string>
+
+
+    <!-- Thrust Curve views screen -->
+    <string name="Kg_fview">Kg</string>
+    <string name="Pounds_fview">Pond</string>
+    <string name="Newtons_fview">Newton</string>
+    <string name="Thrust_time">Stuwkracht / Tijd</string>
+    <string name="Time_fv">Tijd (ms)</string>
+    <string name="Thrust">Stuwkracht</string>
+    <string name="dismiss_thrustCurve_list_view">Sluiten</string>
+    <!-- Application preference screen-->
+    <string name="titre_application_pref">Applicatievoorkeuren</string>
+
+
+    <!-- Config-->
+    <string name="save_config">Opslaan</string>
+    <string name="dismiss_app_config">Sluiten</string>
+    <string name="application_langage_config">Taal van de applicatie</string>
+    <string name="graph_color_config">Grafiekkleur</string>
+    <string name="application_units_config">Stuwkrachteenheid</string>
+    <string name="graph_back_color_config">Grafiekachtergrond</string>
+    <string name="default_config">Standaard</string>
+    <string name="font_size">Lettergrootte</string>
+    <string name="title_activity_settings">Instellingen</string>
+    <string name="baud_rate">Baudrate</string>
+    <string name="connection_type">Verbindingstype</string>
+    <string name="graphiclib_type">"Grafische bibliotheek "</string>
+
+    <string name="FullUSBSupport">Volledige USB-ondersteuning</string>
+    <string name="color_black">ZWART</string>
+    <string name="color_white">WIT</string>
+    <string name="color_magenta">MAGENTA</string>
+    <string name="color_blue">BLAUW</string>
+    <string name="color_yellow">GEEL</string>
+    <string name="color_green">GROEN</string>
+    <string name="color_gray">GRIJS</string>
+    <string name="color_cyan">CYAAN</string>
+    <string name="color_dkgray">DONKERGRIJS</string>
+    <string name="color_ltgray">LICHTGRIJS</string>
+    <string name="color_red">ROOD</string>
+
+    <string name="phone_english">Engels</string>
+    <string name="phone_french">Frans</string>
+    <string name="phone_language">Taal van de telefoon</string>
+    <string name="config_unit_kg">Kg</string>
+    <string name="config_unit_pounds">Pond</string>
+    <string name="config_unit_newtons">Newton</string>
+
+    <string name="general_config">Algemeen</string>
+    <string name="telemetry_config">Telemetrieconfig.</string>
+
+    <!-- Telemetry -->
+    <string name="stop_telemetry">Telemetrie stoppen</string>
+    <string name="start_telemetry">Telemetrie starten</string>
+    <string name="current_phase">Huidige fase</string>
+    <string name="thrust">Stuwkracht</string>
+    <string name="event_time">Tijdstip gebeurtenis</string>
+
+     <string name="current_thrust">Huidige stuwkracht</string>
+     <string name="dis">verbreken</string>
+
+     <!-- Status -->
+    <string name="title_activity_teststand_status">Status testbank</string>
+    <string name="teststand_status">Status testbank</string>
+    <string name="teststand_status_disabled">Uitgeschakeld</string>
+    <string name="teststand_status_current_thrust">Huidige stuwkracht</string>
+    <string name="teststand_status_battery_voltage">Batterijspanning</string>
+    <string name="teststand_status_link_type">Verbindingstype</string>
+    <string name="teststand_status_bluetooth">Bluetooth</string>
+    <string name="status">Status</string>
+
+
+    <string name="disabled">Uitgeschakeld</string>
+
+
+    <!-- flash firmware -->
+    <string name="msg10">Firmware flashen...</string>
+    <string name="msg11">Even geduld!!!</string>
+    <string name="msg12">"Upload: "</string>
+    <string name="msg13">Kan niet openen</string>
+    <string name="msg14">Upload: start \n</string>
+    <string name="msg15">Upload: mislukt\n</string>
+    <string name="msg16">Upload: geslaagd\n</string>
+    <string name="msg17">Upload geannuleerd\n</string>
+    <string name="msg18">"Fout: "</string>
+    <string name="msg19">"Herstelfirmware flashen...: "</string>
+    <string name="firmware_cancel">Annuleren</string>
+    <string name="firmware_dismiss">Sluiten</string>
+    <string name="recover_firmware">Firmware herstellen</string>
+    <string name="flash_firmware">Firmware flashen</string>
+    <string name="select_altimeter_model">Kies uw testbankmodel:</string>
+    <string name="after_complete_upload">Na de upload kunt u de echte firmware flashen</string>
+    <string name="detect_firmware">Firmware detecteren</string>
+    <string name="msg_detect_firmware">Poging om de firmware te detecteren!!!</string>
+
+    <!--- other -->
+    <string name="flight_list_cancel">Annuleren</string>
+    <string name="flight_retrieval_canceled">Het ophalen van de stuwkrachtcurve is door de gebruiker geannuleerd</string>
+    <string name="flight_have_been_recorded">Er zijn geen stuwkrachtcurves opgenomen</string>
+    <string name="main_screen_actity">Annuleren</string>
+
+    <string name="thrustcurve">Stuwkrachtcurve</string>
+    <string name="title_activity_flight_view_tab">FlightViewTabActivity</string>
+    <string name="tab_text_1">Tab 1</string>
+    <string name="tab_text_2">Tab 2</string>
+    <string name="thrustcurve_info">Info stuwkrachtcurve</string>
+
+    <!---<string name="max_velocity">Max Velocity</string>-->
+
+    <string name="recording_duration">Opnameduur</string>
+    <string name="thrust_duration">Brandduur</string>
+    <string name="max_thrust">Max. stuwkracht</string>
+    <string name="average_thrust">Gemiddelde stuwkracht</string>
+    <string name="total_impulse">Totale impuls</string>
+    <string name="motor_class">Motorklasse</string>
+
+    <string name="curve_nbr">Stuwkrachtcurve nr.</string>
+    <string name="nbr_of_sample">Meetpunten</string>
+    <string name="select_curve">Curve kiezen</string>
+    <string name="fv_ok">OK</string>
+    <string name="fv_cancel">Annuleren</string>
+
+
+    <!--units -->
+    <!--<string name="unit_meters">meters</string>-->
+    <string name="unit_time">tijd (ms)</string>
+
+
+    <!--curves name -->
+    <string name="curve_thrust">stuwkracht</string>
+
+    <string name="thrustcurve_name">Stuwkrachtcurve</string>
+
+
+    <string name="select_bluetooth_device">Bluetooth-apparaat kiezen</string>
+    <string name="telemetry_screen">Telemetrie</string>
+    <string name="status_screen">Status</string>
+
+
+    <string name="calibrate_tabconfig">Kalibreren</string>
+
+    <string name="calibration_weight">Kalibratiegewicht (kg)</string>
+    <string name="calibration_offset">Kalibratie-offset</string>
+    <string name="calibration_factor">Kalibratiefactor</string>
+    <string name="export_to_csv">Exporteren naar CSV</string>
+    <string name="export_to_eng">Exporteren naar ENG</string>
+    <string name="n_secs">N/s</string>
+
+    <!--telemetry module config -->
+    <string name="m3DR_load_cfg">Configuratie 3DR-module laden</string>
+    <string name="m3DR_retrieving_cfg">Configuratie ophalen</string>
+    <string name="m3DR_no_errors">Geen fout bij het opslaan\n AT&amp;W wordt uitgevoerd</string>
+    <string name="m3DR_we_have_errors">Er is een fout opgetreden\n niet opgeslagen\n Probeer het opnieuw</string>
+    <string name="m3DR_saving_cancelled">Opslaan is geannuleerd</string>
+    <string name="m3DR_run_command">"Opdracht uitvoeren "</string>
+    <string name="m3DR_cancel_retrieve">Ophalen annuleren</string>
+    <string name="m3DR_run_at0">Opdracht AT0 uitvoeren om de AT-modus te verlaten</string>
+    <string name="m3DR_run_save">Opslagopdrachten uitvoeren</string>
+    <string name="m3DR_save_cfg">Configuratie opslaan</string>
+    <string name="m3DR_Cancel">Annuleren</string>
+    <string name="m3DR_attempt_con">Poging om verbinding te maken met de 3DR-module</string>
+    <string name="m3DR_attempt_con2">Verbindingspoging op:</string>
+    <string name="m3DR_connect_ok">Verbinding geslaagd op:</string>
+    <string name="m3DR_failed_con">Verbinding mislukt.\n Koppel de USB los en weer aan\n Herstart de applicatie\n Probeer het dan opnieuw</string>
+    <string name="m3DR_connecting">Verbinden</string>
+    <string name="configure_telemetry_module">Telemetriemodule configureren</string>
+    <string name="m3DR_version">Versie:</string>
+    <string name="rssi">RSSI:</string>
+    <string name="format">Formaat:</string>
+    <string name="baud">Baud</string>
+    <string name="air_speed">Radiosnelheid</string>
+    <string name="net_id">Netwerk-ID</string>
+    <string name="tx_power">Zendvermogen</string>
+    <string name="ecc">ECC</string>
+    <string name="op_resend">Op Resend</string>
+    <string name="rts_cts">RTS CTS</string>
+    <string name="mavlink">Mavlink</string>
+    <string name="lbt_rssi">LBT RSSI</string>
+    <string name="min_freq">Min. freq.</string>
+    <string name="max_freq">Max. freq.</string>
+    <string name="nbr_of_channels">Aantal kanalen</string>
+    <string name="duty_cycle">Duty cycle</string>
+    <string name="max_win_ms">Max. venster (ms)</string>
+    <string name="retrieve_config">Cfg lezen</string>
+    <string name="m3DR_save_config">Cfg opslaan</string>
+    <string name="flash_firmware_msg">Firmware flashen</string>
+    <string name="flash_firmware_long_msg">Hiermee kunt u de firmware van uw testbank flashen zodat deze compatibel is met deze applicatie. U hebt een TTL-kabel en een adapter nodig om de testbankprint met uw telefoon te verbinden. Raadpleeg de online help</string>
+    <string name="flash_firmware_ok">OK</string>
+    <string name="firmware_ver_detected">"Gedetecteerde firmwareversie: "</string>
+    <string name="firmware_file_not_found">"bestand niet gevonden: "</string>
+    <string name="firmware_starting">Starten ...</string>
+    <string name="dr_config_msg">Hiermee kunt u een 3DR-telemetriemodule configureren. U hebt een TTL-kabel en een adapter nodig om de 3DR-module met uw telefoon te verbinden. Raadpleeg de online help</string>
+    <string name="delete_last_thrust_curve">Laatste stuwkrachtcurve wissen</string>
+    <string name="telemetry_thrust">Stuwkracht</string>
+    <string name="tel_telemetry">Telemetrie</string>
+    <string name="retrieving_thrust_curve">Stuwkrachtcurve ophalen:</string>
+    <string name="DR_module_config">Configuratie 3DR-module</string>
+    <string name="_3dr_settings">3DR-instellingen...</string>
+    <string name="bt_settings">BT-instellingen...</string>
+    <string name="configure_bluetooth_module">Bluetooth-module configureren</string>
+    <string name="module">Module:</string>
+    <string name="bt_baud_rate">Baudrate:</string>
+    <string name="pin">PIN:</string>
+    <string name="bt_info_msg">Hiermee kunt u een Bluetooth-module configureren. U hebt een TTL-kabel en een adapter nodig om de Bluetooth-module met uw telefoon te verbinden. Raadpleeg de online help</string>
+    <string name="bt_info_title">Configuratie Bluetooth-module</string>
+    <string name="bt_info_ok">OK</string>
+    <string name="loading_bt_config_msg">Configuratie Bluetooth-module laden</string>
+    <string name="module_name">Modulenaam:</string>
+    <string name="unsuported_firmware_msg">Niet-ondersteunde firmware</string>
+    <string name="flash_advice_msg">De firmwareversie is mogelijk niet compatibel, overweeg uw print te flashen</string>
+    <string name="test_start">Start</string>
+    <string name="test_stop">Stop</string>
+    <string name="test_your_connection">Test uw verbinding</string>
+    <string name="nbr_packets_sent">Verzonden pakketten:</string>
+    <string name="nbr_packets_received">Ontvangen pakketten:</string>
+    <string name="nbr_received_ok">Correct ontvangen:</string>
+    <string name="nbr_packets_not_ok">Foute pakketten:</string>
+    <string name="percentage_of_errors">Foutpercentage:</string>
+    <string name="msg_test_connection">Hiermee kunt u de betrouwbaarheid van de verbinding testen</string>
+    <string name="msg_test_connection_title">Info</string>
+    <string name="test_connection">Verbinding testen</string>
+    <string name="file_saved_msg1">Het volgende bestand is opgeslagen:</string>
+    <string name="file_saved_msg2">\nVergeet niet het te bewerken om de behuizingsgegevens, het gewicht en de fabrikant in te vullen</string>
+    <string name="failed_to_create_eng">Kan eng-bestand niet maken</string>
+    <string name="failed_to_create_csv">Kan csv-bestand niet maken</string>
+    <string name="not_saved_msg">Het volgende bestand is opgeslagen:</string>
+    <string name="not_saved_title">Info</string>
+    <string name="not_saved_ok">OK</string>
+    <string name="saving_cancelled_msg">Opslaan is geannuleerd</string>
+    <string name="module_name_cannot_be_empty">De modulenaam mag niet leeg zijn\n</string>
+    <string name="pin_cannot_be_empty">De module-PIN mag niet leeg zijn\n</string>
+    <string name="attempting_coonecteing_to_bt_msg">Poging om verbinding te maken met de Bluetooth-module</string>
+    <string name="unit_newton">Newton</string>
+    <string name="calibration_msg">Kalibratie...</string>
+    <string name="calibration_title">Kalibratie</string>
+    <string name="cancel_calibration">Annuleren</string>
+    <string name="curve_pressure">Druk CH1</string>
+    <string name="max_pressure">Max. druk CH1</string>
+    <string name="export_to_csv_full">Volledige CSV-export</string>
+    <string name="sensor_type">Sensortype CH1</string>
+    <string name="zoom">Zoom</string>
+    <string name="map">Kaart</string>
+    <string name="recording">Opname</string>
+    <string name="tare">Tarra</string>
+    <string name="flash_firmware_but">Firmware flashen</string>
+    <string name="test_stand">Testbank</string>
+    <string name="test_stand_stm32">Testbank STM32</string>
+    <string name="test_stand_stm32v2">Testbank STM32V2</string>
+    <string name="pressure_units">Drukeenheid</string>
+
+    <!-- Lora module-->
+    <string name="lora_configure_module_title">Lora-module configureren</string>
+    <string name="lora_module_channel">Kanaal:</string>
+    <string name="lora_module_trans_mode">Zendmodus:</string>
+    <string name="lora_module_address">Adres:</string>
+    <string name="lora_module_channel_rssi">Kanaal-RSSI</string>
+    <string name="lora_module_key">Sleutel:</string>
+    <string name="lora_module_parity">Pariteit</string>
+    <string name="lora_module_wor_cycle">WOR-cyclus</string>
+    <string name="lora_module_lbt">LBT:</string>
+    <string name="lora_module_air_rate">Radiosnelheid:</string>
+    <string name="lora_module_power">Vermogen:</string>
+    <string name="lora_module_packet_rssi">Pakket-RSSI:</string>
+    <string name="lora_module_packet_size">Pakketgrootte:</string>
+    <string name="lora_module_config_msg">Hiermee kunt u Lora-telemetriemodules configureren</string>
+    <string name="lora_module_config_msg_title">Configuratie Lora-telemetriemodule</string>
+    <string name="lora_module_config_button_ok">OK</string>
+    <string name="lora_module_loading_config_msg">Configuratie Lora-module laden</string>
+    <string name="lora_module_channel_msg">Het modulekanaal mag niet leeg zijn</string>
+    <string name="lora_module_invalid_channel">Ongeldig kanaal</string>
+    <string name="lora_module_channel_value_msg">Het kanaal moet tussen 0 en 83 liggen</string>
+    <string name="lora_module_address_empty_msg">Het moduleadres mag niet leeg zijn</string>
+    <string name="lora_module_address_range">Het adres moet tussen 0 en 65535 liggen</string>
+    <string name="lora_module_address_invalid">Ongeldig adres</string>
+    <string name="lora_module_updating_address_msg">Moduleadres bijwerken</string>
+    <string name="lora_module_updating_msg2">Seriële snelheid, pariteit en radiosnelheid bijwerken</string>
+    <string name="lora_module_updating_msg3">Pakket, RSSI-ruis en zendvermogen bijwerken</string>
+    <string name="lora_module_updating_msg4">Kanaal bijwerken</string>
+    <string name="lora_module_updating_msg5">RSSI-byte, zendmodus, LBT en WOR-cyclus bijwerken</string>
+    <string name="lora_module_updating_msg6">Sleutel bijwerken</string>
+    <string name="lora_module_connecting_msg">Poging om verbinding te maken met de Lora-module</string>
+    <string name="pressure_unit_psi">PSI</string>
+    <string name="pressure_unit_bar">BAR</string>
+    <string name="pressure_unit_kpascal">Kpascal</string>
+    <string name="calibration_weight_message">Het kalibratiegewicht moet groter dan nul zijn</string>
+    <string name="calibration_weight_warning">Waarschuwing</string>
+    <string name="calibration_weight_ok">OK</string>
+    <string name="allow_manual_recording">Handmatige opname toestaan</string>
+    <string name="current_pressure_ch1">Huidige druk CH1:</string>
+    <string name="firmware">Firmware:</string>
+    <string name="flash_speed_baud">Flashsnelheid (baud):</string>
+    <string name="firmware_info">Firmware-info</string>
+    <string name="current_pressure_telemetry">Huidige druk</string>
+    <string name="current_pressure_telemetry2">Huidige druk</string>
+    <string name="telemetry_type">Telemetrietype</string>
+    <string name="share_eng">Eng delen</string>
+    <string name="share_zip">Zip delen</string>
+    <string name="share">Delen</string>
+    <string name="lora_settings">Lora-instellingen...</string>
+    <string name="share_thrust_curve">Delen</string>
+
+    <string name="credit_goes_to_philippe_huguenin_bergenat_n_for_all_the_testing">Met dank aan Philippe Huguenin-Bergenat \n voor alle tests</string>
+    <string name="remove_any_weight_and_click_ok">Verwijder elk gewicht en klik op OK</string>
+    <string name="put_your_calibration_weight_and_click_ok">Plaats uw kalibratiegewicht en klik op OK</string>
+    <string name="chip_has_not_been_init">Chip is geïnitialiseerd:</string>
+    <string name="the_following_firmwares_are_available">De volgende firmwares zijn beschikbaar:</string>
+    <string name="loading_stm32_firmware">STM32-firmware laden\n</string>
+    <string name="loading_esp32_firmware">ESP32-firmware laden\n</string>
+    <string name="file_not_found">"bestand niet gevonden: "</string>
+    <string name="starting">Starten ...</string>
+    <string name="chip_has_not_been_initiated">Chip is niet geïnitialiseerd:</string>
+    <string name="changing_baudrate_to_921600">Baudrate wijzigen naar 921600</string>
+    <string name="flashing_file_1_0xe000">Bestand 1 flashen 0xe000</string>
+    <string name="flashing_file_2_0x1000">Bestand 2 flashen 0x1000</string>
+    <string name="flashing_file_3_0x10000">Bestand 3 flashen 0x10000</string>
+    <string name="flashing_file_4_0x8000">Bestand 4 flashen 0x8000</string>
+    <string name="chip_is_esp32">Chip is een ESP32\n</string>
+    <string name="done">"klaar "</string>
+    <string name="perm_not_granted">TOESTEMMING NIET VERLEEND</string>
+    <string name="connection_via_usb_ok">USB-verbinding OK</string>
+    <string name="do_you_want_to_connect_to_module">"Wilt u verbinding maken met module "</string>
+    <string name="no">Nee</string>
+    <string name="pressure_ch1">Druk (CH1):</string>
+    <string name="pressure_ch2">Druk (CH2):</string>
+    <string name="ch2_sensor_type">Sensortype CH2</string>
+    <string name="current_pressure_ch2">Huidige druk CH2:</string>
+    <string name="curve_pressure_ch2">Druk CH2</string>
+    <string name="max_pressure_ch2">Max. druk CH2</string>
+    <string name="telemetry_thrust_time">Stuwkracht/Tijd</string>
+    <string name="telemetry_pressure">Druk</string>
+    <string name="telemetry_time">Tijd</string>
+    <string name="config_lora_32_module">Lora E32-module configureren</string>
+    <string name="config_lora_e220_module">Lora E220-module configureren</string>
+    <string name="config_bluetooth_module">Bluetooth-module configureren</string>
+    <string name="config_3dr_module">3DR-module configureren</string>
+    <!-- Strings added for the RASP .eng export dialog and the file exports -->
+    <string name="eng_dialog_title">Motorgegevens voor het .eng-bestand</string>
+    <string name="eng_diameter">Motordiameter (mm)</string>
+    <string name="eng_length">Motorlengte (mm)</string>
+    <string name="eng_delays">Vertragingen (bijv. 4-6-8, P = afgesloten)</string>
+    <string name="eng_propellant_mass">Massa stuwstof (g)</string>
+    <string name="eng_total_mass">Totale motormassa (g)</string>
+    <string name="eng_manufacturer">Fabrikant</string>
+    <string name="eng_invalid_values">Voer een diameter, een lengte en massa\'s groter dan 0 in, met een totale massa groter dan of gelijk aan de massa van de stuwstof</string>
+    <string name="export_failed">Het bestand kon niet worden opgeslagen</string>
+    <string name="files_saved">Bestanden opgeslagen in Download/RocketMotorTestStand:</string>
+    <string name="no_burn_detected">Geen verbranding gedetecteerd in deze curve (de stuwkracht zakt nooit onder 5% van het maximum)</string>
+    <!-- Activity labels that used to be hard coded in the manifest -->
+    <string name="flash_firmware_title">Firmware flashen</string>
+    <!-- Unsaved changes and default settings warnings -->
+    <string name="unsaved_changes_title">Niet-opgeslagen wijzigingen</string>
+    <string name="unsaved_changes_msg">Uw wijzigingen zijn niet opgeslagen. Wilt u ze opslaan voordat u afsluit?</string>
+    <string name="unsaved_changes_save">Opslaan</string>
+    <string name="unsaved_changes_discard">Afsluiten zonder opslaan</string>
+    <string name="dialog_cancel">Annuleren</string>
+    <string name="restore_default_title">Standaardinstellingen herstellen</string>
+    <string name="restore_default_msg">Alle instellingen van dit scherm worden vervangen door hun standaardwaarden. Uw huidige instellingen gaan verloren bij het opslaan. Wilt u doorgaan?</string>
+    <string name="restore_default_ok">Herstellen</string>
+</resources>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Bluetooth modul beállítása</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>A Bluetooth modul beállítása</h1>
+
+<p>Ahhoz, hogy a Bluetooth modul összekösse a próbapadot a telefonnal, először be kell állítani, hogy a próbapad paneljével azonos sebességgel működjön.</p>
+
+<p>Ezzel az eszközzel kompatibilis modulokat állíthat be, például <strong>HC-05, HC-06 stb.</strong></p>
+
+<p><img src="file:///android_asset/help/images/bluetooth_module.jpg" alt="Bluetooth modul"/></p>
+
+<h2>Szükséges eszközök</h2>
+<ul>
+    <li>USB–TTL soros átalakító kábel.<br/><img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="TTL kábel"/></li>
+    <li>USB-adapter (USB-C vagy Micro-USB az Android-eszköztől függően).<br/><img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="USB-adapter"/></li>
+    <li>JST-adapter és hozzá illő JST-kábelek.</li>
+</ul>
+
+<h2>Az adatsebesség egyeztetése</h2>
+<p>A modult úgy kell beállítani, hogy a panellel működjön. Ezek a modulok általában <strong>9600 baud</strong> sebességre vannak beállítva, a panel viszont alapértelmezés szerint <strong>38400 baud</strong> sebességgel működik, ezért ügyeljen a helyes sebességre.</p>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; VIGYÁZAT</div>
+    <div>A következő lépések közben ne húzza ki a modult, és ne bontsa a kábelt.</div>
+</div>
+
+<h2>Lépések</h2>
+<ol>
+    <li class="step-item"><strong>Csatlakoztatás:</strong> kösse a Bluetooth modult az Android-eszközhöz a TTL-kábellel és az USB-OTG adapterrel.</li>
+    <li class="step-item"><strong>Modultípus kiválasztása:</strong> válassza ki a Bluetooth modul típusát. Ha nem tudja, válassza az alapértelmezettet vagy egy másik kompatibilis profilt. Ha egyik sem működik, küldjön fényképet és típusjelzést a modulról a támogatásnak.</li>
+    <li class="step-item"><strong>Konfiguráció beolvasása:</strong> nyomja meg a <strong>[Konfig. olvasás]</strong> gombot. Az alkalmazás 38400 baud sebességgel próbál csatlakozni. Ha nem sikerül, próbálja újra; különböző szabványos sebességeket próbál, amíg a kapcsolat létre nem jön és a beállítások be nem töltődnek.</li>
+    <li class="step-item"><strong>Konfiguráció mentése:</strong> módosítsa a kívánt paramétereket, például a nevet, a PIN-kódot vagy a sebességet. Válasszon a panellel működő sebességet (általában 38400 baud), és nyomja meg a <strong>[Konfig. mentés]</strong> gombot. Hiba esetén a mentés biztonságosan megszakad.</li>
+</ol>
+
+<div class="info-box">
+    <strong>Megjegyzés:</strong> ismételje meg ezt a folyamatot minden beállítandó Bluetooth modulnál.
+</div>
+
+<!-- unsaved-changes-note -->
+<div class="info-box">
+    <strong>Nem mentett módosítások:</strong> ha módosítja a modulból beolvasott konfigurációt, majd mentés nélkül megnyomja a <strong>[Bezárás]</strong> vagy a Vissza gombot, az alkalmazás megkérdezi, hogy előbb menteni szeretné-e a módosításokat. Válassza a <strong>[Mentés]</strong> gombot a modulba íráshoz, a <strong>[Kilépés mentés nélkül]</strong> gombot az elvetéshez, vagy a <strong>[Mégse]</strong> gombot, hogy a képernyőn maradjon.
+</div>
+
+</body>
+</html>

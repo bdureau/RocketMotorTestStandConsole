@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A próbapad beállítása</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>A próbapad beállítása</h1>
+
+<p>A próbapad konfigurációja 2 oldalra oszlik (lapozzon balra vagy jobbra az oldalváltáshoz). A képernyő megnyitásakor az alkalmazás beolvassa a próbapad memóriájában tárolt konfigurációt.</p>
+
+<div class="info-box">
+    <strong>Kapcsolat:</strong> a képernyő megnyitása előtt a próbapadnak bekapcsolva és csatlakoztatva (Bluetooth vagy USB) kell lennie.
+</div>
+
+<h2>1. oldal</h2>
+<div class="item"><p><strong>Adatsebesség:</strong> a próbapad soros sebessége. Módosításkor megerősítést kér az alkalmazás: a telefonnak ezután ugyanezt a sebességet kell használnia, különben nem tud csatlakozni.</p></div>
+<div class="item"><p><strong>Próbapad felbontás:</strong> a mérések felbontása.</p></div>
+<div class="item"><p><strong>EEPROM méret:</strong> a tolóerő-görbéket tároló memória mérete.</p></div>
+<div class="item"><p><strong>Rögzítési időkorlát:</strong> egy rögzítés maximális hossza másodpercben.</p></div>
+<div class="item"><p><strong>Akkumulátor típusa:</strong> az akkumulátor típusa, amely alapján figyelmeztet a túl alacsony feszültségre.</p></div>
+<div class="item"><p><strong>CH1 / CH2 érzékelő típusa:</strong> a panelre kötött nyomásérzékelők (csak nyomásbemenettel rendelkező paneleken).</p></div>
+<div class="item"><p><strong>Telemetria típusa:</strong> a telemetriaértékek küldési sebessége (Fast, Medium, Slow, Very slow). Nagy hatótávú moduloknál használjon lassabb beállítást.</p></div>
+
+<h2>2. oldal</h2>
+<div class="item"><p><strong>Próbapad neve:</strong> a panel típusa és firmware-verziója.</p></div>
+<div class="item"><p><strong>Mértékegységek:</strong> a próbapad által használt tolóerő-mértékegység.</p></div>
+<div class="item"><p><strong>Bluetooth-név:</strong> az ESP32 panelek beépített Bluetooth-ának neve (1.8-as vagy újabb firmware).</p></div>
+<div class="item"><p><strong>Kalibrációs tényező és eltolás:</strong> az erőmérő cella kalibrálásának eredménye.</p></div>
+
+<h2>Az erőmérő cella kalibrálása</h2>
+<ol>
+    <li class="step-item">Adja meg a <strong>kalibráló súlyt</strong> kg-ban (nullánál nagyobb legyen).</li>
+    <li class="step-item">Nyomja meg a <strong>[Kalibrálás]</strong> gombot, vegyen le minden súlyt a celláról, majd nyomja meg az OK gombot: a próbapad tárázik.</li>
+    <li class="step-item">Helyezze a kalibráló súlyt a cellára, és nyomja meg az OK gombot. A kalibrálás végén megjelenik az új kalibrációs tényező.</li>
+    <li class="step-item">Nyomja meg a <strong>[Feltöltés]</strong> gombot az új kalibráció próbapadba mentéséhez.</li>
+</ol>
+
+<h2>Mentés</h2>
+<p>A <strong>[Feltöltés]</strong> gombbal küldheti el a konfigurációt a próbapadnak. Ha egy érték módosítása után (kalibrációval is) feltöltés nélkül nyomja meg a <strong>[Bezárás]</strong> vagy a Vissza gombot, az alkalmazás megkérdezi, fel szeretné-e tölteni a módosításokat: <strong>[Mentés]</strong>, <strong>[Kilépés mentés nélkül]</strong> vagy <strong>[Mégse]</strong>.</p>
+
+</body>
+</html>

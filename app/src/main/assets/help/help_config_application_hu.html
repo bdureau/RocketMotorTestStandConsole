@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alkalmazás beállításai</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Alkalmazás beállításai</h1>
+
+<p>Ez a képernyő magának az alkalmazásnak a beállításait tartalmazza. Ezek a telefonon tárolódnak, és nem kerülnek a próbapadra.</p>
+
+<h2>Nyelv</h2>
+<div class="item">
+    <p><strong>Alkalmazás nyelve:</strong> alapértelmezés szerint az alkalmazás a telefon nyelvét használja (<em>Telefon nyelve</em>). Kényszeríthet egy elérhető nyelvet: English, Français, Español, Italiano, Nederlands, Русский, Deutsch, Português, Magyar vagy Polski. Minden nyelv a saját nevén jelenik meg, így mindig megtalálja a sajátját. Az új nyelv mentés után azonnal érvényes minden képernyőre és erre az online súgóra is, az alkalmazás újraindítása nélkül.</p>
+</div>
+
+<h2>Megjelenítés</h2>
+<div class="item"><p><strong>Grafikon színe:</strong> a tolóerő-görbék színe.</p></div>
+<div class="item"><p><strong>Grafikon háttérszíne:</strong> a grafikonok háttérszíne. <em>Ügyeljen rá, hogy elüssön a görbe színétől!</em></p></div>
+<div class="item"><p><strong>Betűméret:</strong> a grafikonok szövegének mérete.</p></div>
+<div class="item"><p><strong>Grafikus könyvtár:</strong> a grafikonmotor. Android 8-tól mindig az <strong>MPAndroidChart</strong> könyvtár használatos, ez nem módosítható.</p></div>
+
+<h2>Mértékegységek</h2>
+<div class="item"><p><strong>Tolóerő mértékegysége:</strong> kg, font vagy newton.</p></div>
+<div class="item"><p><strong>Nyomás mértékegysége:</strong> PSI, BAR vagy kPascal (nyomásérzékelős próbapadoknál).</p></div>
+
+<h2>Kapcsolat</h2>
+<div class="item"><p><strong>Kapcsolat típusa:</strong> <strong>Bluetooth</strong>, vagy <strong>USB</strong> kábelhez illetve nagy hatótávú telemetria modulhoz (3DR, LoRa).</p></div>
+<div class="item"><p><strong>Adatsebesség:</strong> USB-sebesség. Meg kell egyeznie a próbapad sebességével (alapértelmezés: 38400 baud).</p></div>
+<div class="item"><p><strong>Kézi rögzítés engedélyezése:</strong> megjeleníti a <strong>[Rögzítés]</strong> gombot az állapotképernyőn, amellyel a telefonról indítható rögzítés.</p></div>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; USB-BEÁLLÍTÁSI FIGYELMEZTETÉS</div>
+    <div><strong>Teljes USB-támogatás:</strong> <strong>csak</strong> akkor kapcsolja be, ha a próbapad közvetlenül USB-kábellel csatlakozik. Nagy hatótávú telemetria moduloknál (LoRa / 3DR) <strong>hagyja kikapcsolva</strong>.</div>
+</div>
+
+<h2>Gombok</h2>
+<div class="item"><p><strong>[Mentés]:</strong> elmenti a beállításokat és azonnal alkalmazza őket.</p></div>
+<div class="item"><p><strong>[Alapértelmezett]:</strong> a képernyő összes beállítását az alapértelmezett értékre cseréli. Előtte egy figyelmeztetés kéri a megerősítést. Az alapértelmezett értékek csak a <strong>[Mentés]</strong> megnyomásakor tárolódnak: ha mentés nélkül lép ki, a korábbi beállítások megmaradnak.</p></div>
+<div class="item"><p><strong>[Bezárás]:</strong> bezárja a képernyőt. Ha mentés nélkül módosított valamit, az alkalmazás megkérdezi, szeretne-e menteni: <strong>[Mentés]</strong>, <strong>[Kilépés mentés nélkül]</strong> vagy <strong>[Mégse]</strong>. Ugyanez a kérdés jelenik meg a Vissza gomb megnyomásakor.</p></div>
+
+</body>
+</html>

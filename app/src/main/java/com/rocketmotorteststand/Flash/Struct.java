@@ -1,7 +1,6 @@
 package com.rocketmotorteststand.Flash;
 
 import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.lang.*;
 import java.nio.ByteOrder;
 import java.util.Arrays;

@@ -1,0 +1,465 @@
+<resources>
+    <string name="app_name">Rocket Motor Test Stand</string>
+    <string name="version">2.0.4</string>
+
+    <!-- Menu -->
+    <string name="help">Справка</string>
+    <string name="about">О программе</string>
+    <string name="action_settings">Настройки приложения</string>
+    <string name="bluetooth_device">Bluetooth-устройство</string>
+
+    <!-- Screen Test stand config-->
+    <string name="teststand_config">Конфиг. стенда</string>
+    <string name="upload">Загрузить</string>
+    <string name="dismiss_config">Закрыть</string>
+    <!-- TestStandConfigActivity Spinners -->
+    <string name="liftoff_config">Старт</string>
+    <string name="altitude_config">Тяга</string>
+
+    <!-- Config tab1 tooltips -->
+    <string name="txtViewBaudRate_tooltip">Выберите скорость обмена стенда. Осторожно: связь может стать невозможной</string>
+    <string name="txtViewTestStandResolution_tooltip">Выберите разрешение стенда.</string>
+    <string name="txtViewEEpromSize_tooltip">Выберите размер EEPROM стенда в зависимости от используемой микросхемы</string>
+
+    <string name="EndRecordTime_tooltip">Введите длительность записи</string>
+
+    <string name="txtViewBatteryType_tooltip">Укажите тип аккумулятора, чтобы не разряжать его слишком сильно</string>
+    <string name="txtViewSensorType_tooltip">"Укажите тип датчика "</string>
+    <string name="txtTestStandUnit_tooltip">Выберите привычные единицы тяги</string>
+
+
+    <!-- Config tab2 -->
+    <string name="altimeter_config_tab2">Конфигурация стенда</string>
+    <string name="baudRate">Скорость обмена</string>
+    <string name="testStandResolution">Разрешение стенда</string>
+    <string name="eepromSize">Размер EEPROM</string>
+    <string name="RecordingTimeOut">Тайм-аут записи (с)</string>
+
+    <string name="BatteryType">Тип аккумулятора</string>
+    <string name="config_unknown">неизвестно</string>
+    <string name="config_on">Вкл</string>
+    <string name="config_off">Выкл</string>
+    <!-- Config tab3 -->
+    <string name="teststand_config_tab3">Конфигурация стенда</string>
+    <string name="teststand_name">Имя стенда</string>
+    <string name="units">Единицы</string>
+
+    <string name="unit_kg">кг</string>
+    <string name="unit_pound">фунты</string>
+    <string name="unit_newtons">Ньютоны</string>
+    <!-- Main Screen -->
+    <string name="teststand_settings">Настройки</string>
+    <string name="read_thrustCurves">Кривые\nтяги</string>
+    <string name="reset_settings">Сброс\nнастроек</string>
+    <string name="disconnect">Отключить</string>
+    <string name="connect">Подключить</string>
+    <string name="telemetry">Телеметрия</string>
+    <string name="flash">Прошивка</string>
+
+    <!--connection screen -->
+    <string name="select_device_to_use">Выберите устройство</string>
+    <string name="show_paired_devices">Показать сопряжённые устройства</string>
+
+    <!-- Thrust curve graph-->
+    <string name="thrust_time">Тяга / Время</string>
+    <string name="close">Закрыть</string>
+    <!-- Reset screen -->
+    <string name="dismiss_reset">Закрыть</string>
+    <string name="clear_thrustCurves">Удалить кривые тяги</string>
+    <string name="reset_msg1">Вы собираетесь удалить все кривые тяги. Вы уверены?</string>
+    <string name="reset_msg2">Вы собираетесь сбросить конфигурацию стенда. Вы уверены?</string>
+    <string name="reset_msg3">Вы собираетесь удалить последнюю кривую тяги. Вы уверены?</string>
+    <string name="Yes">Да</string>
+    <string name="No">Нет</string>
+    <!-- bluetooth messages -->
+    <string name="BT_msg1">Bluetooth-устройство недоступно</string>
+    <string name="BT_msg2">Сопряжённые Bluetooth-устройства не найдены.</string>
+
+    <!-- main screen msg-->
+    <string name="MS_msg1">Подключение...</string>
+    <string name="MS_msg2">Пожалуйста, подождите!!!</string>
+    <string name="MS_msg3">Ошибка подключения. Это Bluetooth SPP? Попробуйте снова.</string>
+    <string name="MS_msg4">Подключено.</string>
+
+    <string name="those_functions_will_reset_the_teststand">Эти функции сбрасывают стенд</string>
+    <string name="restore_teststand_config">Восстановить конфиг. стенда</string>
+
+    <!--Flight list screen -->
+    <string name="ThrustCurves_list">Список кривых тяги</string>
+    <string name="title_activity_thrustCurve_list">Список кривых тяги</string>
+    <string name="dismiss_thrustCurve_list">Закрыть</string>
+
+    <!-- About screen -->
+    <string name="about_screen">О программе</string>
+    <string name="teststand_version">Версия ракетного стенда</string>
+    <string name="dismiss_about">Закрыть</string>
+
+    <!-- Messages -->
+    <!-- TestStandConfigActivity -->
+
+    <string name="msg3">Конфигурация успешно загружена</string>
+    <string name="msg4">Не удалось загрузить конфигурацию</string>
+    <string name="msg5">Чтение конфигурации стенда...</string>
+    <string name="msg6">Пожалуйста, подождите!!!</string>
+    <string name="msg7">Чтение кривых тяги...</string>
+    <string name="msg8">Пожалуйста, подождите!!!</string>
+    <string name="msg9">Вы изменили скорость обмена, стенд может перестать подключаться. Вы уверены?</string>
+
+
+    <!-- Thrust Curve views screen -->
+    <string name="Kg_fview">кг</string>
+    <string name="Pounds_fview">фунты</string>
+    <string name="Newtons_fview">Ньютоны</string>
+    <string name="Thrust_time">Тяга / Время</string>
+    <string name="Time_fv">Время (мс)</string>
+    <string name="Thrust">Тяга</string>
+    <string name="dismiss_thrustCurve_list_view">Закрыть</string>
+    <!-- Application preference screen-->
+    <string name="titre_application_pref">Параметры приложения</string>
+
+
+    <!-- Config-->
+    <string name="save_config">Сохранить</string>
+    <string name="dismiss_app_config">Закрыть</string>
+    <string name="application_langage_config">Язык приложения</string>
+    <string name="graph_color_config">Цвет графика</string>
+    <string name="application_units_config">Единицы тяги</string>
+    <string name="graph_back_color_config">Фон графика</string>
+    <string name="default_config">По умолчанию</string>
+    <string name="font_size">Размер шрифта</string>
+    <string name="title_activity_settings">Настройки</string>
+    <string name="baud_rate">Скорость обмена</string>
+    <string name="connection_type">Тип подключения</string>
+    <string name="graphiclib_type">"Графическая библиотека "</string>
+
+    <string name="FullUSBSupport">Полная поддержка USB</string>
+    <string name="color_black">ЧЁРНЫЙ</string>
+    <string name="color_white">БЕЛЫЙ</string>
+    <string name="color_magenta">ПУРПУРНЫЙ</string>
+    <string name="color_blue">СИНИЙ</string>
+    <string name="color_yellow">ЖЁЛТЫЙ</string>
+    <string name="color_green">ЗЕЛЁНЫЙ</string>
+    <string name="color_gray">СЕРЫЙ</string>
+    <string name="color_cyan">ГОЛУБОЙ</string>
+    <string name="color_dkgray">ТЁМНО-СЕРЫЙ</string>
+    <string name="color_ltgray">СВЕТЛО-СЕРЫЙ</string>
+    <string name="color_red">КРАСНЫЙ</string>
+
+    <string name="phone_english">Английский</string>
+    <string name="phone_french">Французский</string>
+    <string name="phone_language">Язык телефона</string>
+    <string name="config_unit_kg">кг</string>
+    <string name="config_unit_pounds">фунты</string>
+    <string name="config_unit_newtons">Ньютоны</string>
+
+    <string name="general_config">Общие</string>
+    <string name="telemetry_config">Настройка телеметрии</string>
+
+    <!-- Telemetry -->
+    <string name="stop_telemetry">Остановить телеметрию</string>
+    <string name="start_telemetry">Запустить телеметрию</string>
+    <string name="current_phase">Текущая фаза</string>
+    <string name="thrust">Тяга</string>
+    <string name="event_time">Время события</string>
+
+     <string name="current_thrust">Текущая тяга</string>
+     <string name="dis">отключить</string>
+
+     <!-- Status -->
+    <string name="title_activity_teststand_status">Состояние стенда</string>
+    <string name="teststand_status">Состояние стенда</string>
+    <string name="teststand_status_disabled">Отключено</string>
+    <string name="teststand_status_current_thrust">Текущая тяга</string>
+    <string name="teststand_status_battery_voltage">Напряжение аккумулятора</string>
+    <string name="teststand_status_link_type">Тип связи</string>
+    <string name="teststand_status_bluetooth">Bluetooth</string>
+    <string name="status">Состояние</string>
+
+
+    <string name="disabled">Отключено</string>
+
+
+    <!-- flash firmware -->
+    <string name="msg10">Прошивка...</string>
+    <string name="msg11">Пожалуйста, подождите!!!</string>
+    <string name="msg12">"Загрузка: "</string>
+    <string name="msg13">Невозможно открыть</string>
+    <string name="msg14">Загрузка: старт \n</string>
+    <string name="msg15">Загрузка: ошибка\n</string>
+    <string name="msg16">Загрузка: успешно\n</string>
+    <string name="msg17">Загрузка отменена\n</string>
+    <string name="msg18">"Ошибка: "</string>
+    <string name="msg19">"Прошивка восстановительного ПО...: "</string>
+    <string name="firmware_cancel">Отмена</string>
+    <string name="firmware_dismiss">Закрыть</string>
+    <string name="recover_firmware">Восстановить прошивку</string>
+    <string name="flash_firmware">Прошить</string>
+    <string name="select_altimeter_model">Выберите модель стенда:</string>
+    <string name="after_complete_upload">После завершения загрузки можно будет прошить основную прошивку</string>
+    <string name="detect_firmware">Определить прошивку</string>
+    <string name="msg_detect_firmware">Определение прошивки!!!</string>
+
+    <!--- other -->
+    <string name="flight_list_cancel">Отмена</string>
+    <string name="flight_retrieval_canceled">Чтение кривой тяги отменено пользователем</string>
+    <string name="flight_have_been_recorded">Кривые тяги не записаны</string>
+    <string name="main_screen_actity">Отмена</string>
+
+    <string name="thrustcurve">Кривая тяги</string>
+    <string name="title_activity_flight_view_tab">FlightViewTabActivity</string>
+    <string name="tab_text_1">Tab 1</string>
+    <string name="tab_text_2">Tab 2</string>
+    <string name="thrustcurve_info">Информация о кривой</string>
+
+    <!---<string name="max_velocity">Max Velocity</string>-->
+
+    <string name="recording_duration">Длительность записи</string>
+    <string name="thrust_duration">Время работы</string>
+    <string name="max_thrust">Макс. тяга</string>
+    <string name="average_thrust">Средняя тяга</string>
+    <string name="total_impulse">Полный импульс</string>
+    <string name="motor_class">Класс двигателя</string>
+
+    <string name="curve_nbr">Кривая тяги №</string>
+    <string name="nbr_of_sample">Отсчёты</string>
+    <string name="select_curve">Выбрать кривую</string>
+    <string name="fv_ok">OK</string>
+    <string name="fv_cancel">Отмена</string>
+
+
+    <!--units -->
+    <!--<string name="unit_meters">meters</string>-->
+    <string name="unit_time">время (мс)</string>
+
+
+    <!--curves name -->
+    <string name="curve_thrust">тяга</string>
+
+    <string name="thrustcurve_name">Кривая тяги</string>
+
+
+    <string name="select_bluetooth_device">Выберите Bluetooth-устройство</string>
+    <string name="telemetry_screen">Телеметрия</string>
+    <string name="status_screen">Состояние</string>
+
+
+    <string name="calibrate_tabconfig">Калибровка</string>
+
+    <string name="calibration_weight">Калибровочный груз (кг)</string>
+    <string name="calibration_offset">Смещение калибровки</string>
+    <string name="calibration_factor">Коэффициент калибровки</string>
+    <string name="export_to_csv">Экспорт в CSV</string>
+    <string name="export_to_eng">Экспорт в ENG</string>
+    <string name="n_secs">Н/с</string>
+
+    <!--telemetry module config -->
+    <string name="m3DR_load_cfg">Загрузка конфигурации модуля 3DR</string>
+    <string name="m3DR_retrieving_cfg">Чтение конфигурации</string>
+    <string name="m3DR_no_errors">Ошибок сохранения нет\n Выполняется AT&amp;W</string>
+    <string name="m3DR_we_have_errors">Произошла ошибка\n сохранение не выполнено\n Попробуйте снова</string>
+    <string name="m3DR_saving_cancelled">Сохранение отменено</string>
+    <string name="m3DR_run_command">"Выполнение команды "</string>
+    <string name="m3DR_cancel_retrieve">Отмена чтения</string>
+    <string name="m3DR_run_at0">Выполнение команды AT0 для выхода из AT-режима</string>
+    <string name="m3DR_run_save">Выполнение команд сохранения</string>
+    <string name="m3DR_save_cfg">Сохранение конфигурации</string>
+    <string name="m3DR_Cancel">Отмена</string>
+    <string name="m3DR_attempt_con">Подключение к модулю 3DR</string>
+    <string name="m3DR_attempt_con2">Попытка подключения на:</string>
+    <string name="m3DR_connect_ok">Успешное подключение на:</string>
+    <string name="m3DR_failed_con">Не удалось подключиться.\n Отключите и снова подключите USB\n Перезапустите приложение\n Затем повторите попытку</string>
+    <string name="m3DR_connecting">Подключение</string>
+    <string name="configure_telemetry_module">Настройка модуля телеметрии</string>
+    <string name="m3DR_version">Версия:</string>
+    <string name="rssi">RSSI:</string>
+    <string name="format">Формат:</string>
+    <string name="baud">Бод</string>
+    <string name="air_speed">Скорость в эфире</string>
+    <string name="net_id">ID сети</string>
+    <string name="tx_power">Мощность TX</string>
+    <string name="ecc">ECC</string>
+    <string name="op_resend">Op Resend</string>
+    <string name="rts_cts">RTS CTS</string>
+    <string name="mavlink">Mavlink</string>
+    <string name="lbt_rssi">LBT RSSI</string>
+    <string name="min_freq">Мин. частота</string>
+    <string name="max_freq">Макс. частота</string>
+    <string name="nbr_of_channels">Число каналов</string>
+    <string name="duty_cycle">Рабочий цикл</string>
+    <string name="max_win_ms">Макс. окно (мс)</string>
+    <string name="retrieve_config">Читать</string>
+    <string name="m3DR_save_config">Сохранить</string>
+    <string name="flash_firmware_msg">Прошивка</string>
+    <string name="flash_firmware_long_msg">Это позволяет прошить стенд, чтобы он был совместим с этим приложением. Для подключения платы стенда к телефону нужны TTL-кабель и переходник. См. онлайн-справку</string>
+    <string name="flash_firmware_ok">OK</string>
+    <string name="firmware_ver_detected">"Обнаружена версия прошивки: "</string>
+    <string name="firmware_file_not_found">"файл не найден: "</string>
+    <string name="firmware_starting">Запуск ...</string>
+    <string name="dr_config_msg">Это позволяет настроить модуль телеметрии 3DR. Для подключения модуля 3DR к телефону нужны TTL-кабель и переходник. См. онлайн-справку</string>
+    <string name="delete_last_thrust_curve">Удалить последнюю кривую тяги</string>
+    <string name="telemetry_thrust">Тяга</string>
+    <string name="tel_telemetry">Телеметрия</string>
+    <string name="retrieving_thrust_curve">Чтение кривой тяги:</string>
+    <string name="DR_module_config">Настройка модуля 3DR</string>
+    <string name="_3dr_settings">Настройки 3DR...</string>
+    <string name="bt_settings">Настройки BT...</string>
+    <string name="configure_bluetooth_module">Настройка Bluetooth-модуля</string>
+    <string name="module">Модуль:</string>
+    <string name="bt_baud_rate">Скорость:</string>
+    <string name="pin">PIN:</string>
+    <string name="bt_info_msg">Это позволяет настроить Bluetooth-модуль. Для подключения модуля к телефону нужны TTL-кабель и переходник. См. онлайн-справку</string>
+    <string name="bt_info_title">Настройка Bluetooth-модуля</string>
+    <string name="bt_info_ok">OK</string>
+    <string name="loading_bt_config_msg">Загрузка конфигурации Bluetooth-модуля</string>
+    <string name="module_name">Имя модуля:</string>
+    <string name="unsuported_firmware_msg">Неподдерживаемая прошивка</string>
+    <string name="flash_advice_msg">Версия прошивки может быть несовместима, рекомендуется перепрошить плату</string>
+    <string name="test_start">Старт</string>
+    <string name="test_stop">Стоп</string>
+    <string name="test_your_connection">Проверьте соединение</string>
+    <string name="nbr_packets_sent">Отправлено пакетов:</string>
+    <string name="nbr_packets_received">Получено пакетов:</string>
+    <string name="nbr_received_ok">Получено без ошибок:</string>
+    <string name="nbr_packets_not_ok">Пакетов с ошибками:</string>
+    <string name="percentage_of_errors">Процент ошибок:</string>
+    <string name="msg_test_connection">Это позволяет проверить надёжность соединения</string>
+    <string name="msg_test_connection_title">Информация</string>
+    <string name="test_connection">Проверка соединения</string>
+    <string name="file_saved_msg1">Сохранён файл:</string>
+    <string name="file_saved_msg2">\nНе забудьте отредактировать его, указав корпус, массу и производителя</string>
+    <string name="failed_to_create_eng">Не удалось создать файл eng</string>
+    <string name="failed_to_create_csv">Не удалось создать файл csv</string>
+    <string name="not_saved_msg">Сохранён файл:</string>
+    <string name="not_saved_title">Информация</string>
+    <string name="not_saved_ok">OK</string>
+    <string name="saving_cancelled_msg">Сохранение отменено</string>
+    <string name="module_name_cannot_be_empty">Имя модуля не может быть пустым\n</string>
+    <string name="pin_cannot_be_empty">PIN модуля не может быть пустым\n</string>
+    <string name="attempting_coonecteing_to_bt_msg">Подключение к Bluetooth-модулю</string>
+    <string name="unit_newton">Ньютоны</string>
+    <string name="calibration_msg">Калибровка...</string>
+    <string name="calibration_title">Калибровка</string>
+    <string name="cancel_calibration">Отмена</string>
+    <string name="curve_pressure">Давление CH1</string>
+    <string name="max_pressure">Макс. давление CH1</string>
+    <string name="export_to_csv_full">Полный экспорт в CSV</string>
+    <string name="sensor_type">Тип датчика CH1</string>
+    <string name="zoom">Масштаб</string>
+    <string name="map">Карта</string>
+    <string name="recording">Запись</string>
+    <string name="tare">Тарировка</string>
+    <string name="flash_firmware_but">Прошить</string>
+    <string name="test_stand">Стенд</string>
+    <string name="test_stand_stm32">Стенд STM32</string>
+    <string name="test_stand_stm32v2">Стенд STM32V2</string>
+    <string name="pressure_units">Единицы давления</string>
+
+    <!-- Lora module-->
+    <string name="lora_configure_module_title">Настройка модуля Lora</string>
+    <string name="lora_module_channel">Канал:</string>
+    <string name="lora_module_trans_mode">Режим передачи:</string>
+    <string name="lora_module_address">Адрес:</string>
+    <string name="lora_module_channel_rssi">RSSI канала</string>
+    <string name="lora_module_key">Ключ:</string>
+    <string name="lora_module_parity">Чётность</string>
+    <string name="lora_module_wor_cycle">Цикл WOR</string>
+    <string name="lora_module_lbt">LBT:</string>
+    <string name="lora_module_air_rate">Скорость в эфире:</string>
+    <string name="lora_module_power">Мощность:</string>
+    <string name="lora_module_packet_rssi">RSSI пакета:</string>
+    <string name="lora_module_packet_size">Размер пакета:</string>
+    <string name="lora_module_config_msg">Это позволяет настроить модули телеметрии Lora</string>
+    <string name="lora_module_config_msg_title">Настройка модуля телеметрии Lora</string>
+    <string name="lora_module_config_button_ok">OK</string>
+    <string name="lora_module_loading_config_msg">Загрузка конфигурации модуля Lora</string>
+    <string name="lora_module_channel_msg">Канал модуля не может быть пустым</string>
+    <string name="lora_module_invalid_channel">Неверный канал</string>
+    <string name="lora_module_channel_value_msg">Канал должен быть от 0 до 83</string>
+    <string name="lora_module_address_empty_msg">Адрес модуля не может быть пустым</string>
+    <string name="lora_module_address_range">Адрес должен быть от 0 до 65535</string>
+    <string name="lora_module_address_invalid">Неверный адрес</string>
+    <string name="lora_module_updating_address_msg">Обновление адреса модуля</string>
+    <string name="lora_module_updating_msg2">Обновление скорости порта, чётности и скорости в эфире</string>
+    <string name="lora_module_updating_msg3">Обновление пакета, шума RSSI и мощности передачи</string>
+    <string name="lora_module_updating_msg4">Обновление канала</string>
+    <string name="lora_module_updating_msg5">Обновление байта RSSI, режима передачи, LBT и цикла WOR</string>
+    <string name="lora_module_updating_msg6">Обновление ключа</string>
+    <string name="lora_module_connecting_msg">Подключение к модулю Lora</string>
+    <string name="pressure_unit_psi">PSI</string>
+    <string name="pressure_unit_bar">BAR</string>
+    <string name="pressure_unit_kpascal">Kpascal</string>
+    <string name="calibration_weight_message">Калибровочный груз должен быть больше нуля</string>
+    <string name="calibration_weight_warning">Внимание</string>
+    <string name="calibration_weight_ok">OK</string>
+    <string name="allow_manual_recording">Разрешить ручную запись</string>
+    <string name="current_pressure_ch1">Текущее давление CH1:</string>
+    <string name="firmware">Прошивка:</string>
+    <string name="flash_speed_baud">Скорость прошивки (бод):</string>
+    <string name="firmware_info">О прошивке</string>
+    <string name="current_pressure_telemetry">Текущее давление</string>
+    <string name="current_pressure_telemetry2">Текущее давление</string>
+    <string name="telemetry_type">Тип телеметрии</string>
+    <string name="share_eng">Отправить Eng</string>
+    <string name="share_zip">Отправить Zip</string>
+    <string name="share">Поделиться</string>
+    <string name="lora_settings">Настройки Lora...</string>
+    <string name="share_thrust_curve">Поделиться</string>
+
+    <string name="credit_goes_to_philippe_huguenin_bergenat_n_for_all_the_testing">Благодарность Philippe Huguenin-Bergenat \n за всё тестирование</string>
+    <string name="remove_any_weight_and_click_ok">Снимите любой груз и нажмите OK</string>
+    <string name="put_your_calibration_weight_and_click_ok">Положите калибровочный груз и нажмите OK</string>
+    <string name="chip_has_not_been_init">Чип инициализирован:</string>
+    <string name="the_following_firmwares_are_available">Доступны следующие прошивки:</string>
+    <string name="loading_stm32_firmware">Загрузка прошивки STM32\n</string>
+    <string name="loading_esp32_firmware">Загрузка прошивки ESP32\n</string>
+    <string name="file_not_found">"файл не найден: "</string>
+    <string name="starting">Запуск ...</string>
+    <string name="chip_has_not_been_initiated">Чип не инициализирован:</string>
+    <string name="changing_baudrate_to_921600">Смена скорости на 921600</string>
+    <string name="flashing_file_1_0xe000">Прошивка файла 1 0xe000</string>
+    <string name="flashing_file_2_0x1000">Прошивка файла 2 0x1000</string>
+    <string name="flashing_file_3_0x10000">Прошивка файла 3 0x10000</string>
+    <string name="flashing_file_4_0x8000">Прошивка файла 4 0x8000</string>
+    <string name="chip_is_esp32">Чип: ESP32\n</string>
+    <string name="done">"готово "</string>
+    <string name="perm_not_granted">РАЗРЕШЕНИЕ НЕ ПОЛУЧЕНО</string>
+    <string name="connection_via_usb_ok">Подключение по USB OK</string>
+    <string name="do_you_want_to_connect_to_module">"Подключиться к модулю "</string>
+    <string name="no">Нет</string>
+    <string name="pressure_ch1">Давление (CH1):</string>
+    <string name="pressure_ch2">Давление (CH2):</string>
+    <string name="ch2_sensor_type">Тип датчика CH2</string>
+    <string name="current_pressure_ch2">Текущее давление CH2:</string>
+    <string name="curve_pressure_ch2">Давление CH2</string>
+    <string name="max_pressure_ch2">Макс. давление CH2</string>
+    <string name="telemetry_thrust_time">Тяга/Время</string>
+    <string name="telemetry_pressure">Давление</string>
+    <string name="telemetry_time">Время</string>
+    <string name="config_lora_32_module">Настройка модуля Lora E32</string>
+    <string name="config_lora_e220_module">Настройка модуля Lora E220</string>
+    <string name="config_bluetooth_module">Настройка Bluetooth-модуля</string>
+    <string name="config_3dr_module">Настройка модуля 3DR</string>
+    <!-- Strings added for the RASP .eng export dialog and the file exports -->
+    <string name="eng_dialog_title">Данные двигателя для файла .eng</string>
+    <string name="eng_diameter">Диаметр двигателя (мм)</string>
+    <string name="eng_length">Длина двигателя (мм)</string>
+    <string name="eng_delays">Замедления (напр. 4-6-8, P = заглушка)</string>
+    <string name="eng_propellant_mass">Масса топлива (г)</string>
+    <string name="eng_total_mass">Полная масса двигателя (г)</string>
+    <string name="eng_manufacturer">Производитель</string>
+    <string name="eng_invalid_values">Введите диаметр, длину и массы больше 0; полная масса должна быть не меньше массы топлива</string>
+    <string name="export_failed">Не удалось сохранить файл</string>
+    <string name="files_saved">Файлы сохранены в Download/RocketMotorTestStand:</string>
+    <string name="no_burn_detected">В этой кривой горение не обнаружено (тяга ни разу не опускается ниже 5% от максимума)</string>
+    <!-- Activity labels that used to be hard coded in the manifest -->
+    <string name="flash_firmware_title">Прошивка</string>
+    <!-- Unsaved changes and default settings warnings -->
+    <string name="unsaved_changes_title">Несохранённые изменения</string>
+    <string name="unsaved_changes_msg">Ваши изменения не сохранены. Сохранить их перед выходом?</string>
+    <string name="unsaved_changes_save">Сохранить</string>
+    <string name="unsaved_changes_discard">Выйти без сохранения</string>
+    <string name="dialog_cancel">Отмена</string>
+    <string name="restore_default_title">Восстановить настройки по умолчанию</string>
+    <string name="restore_default_msg">Все параметры этого экрана будут заменены значениями по умолчанию. Текущие параметры будут потеряны при сохранении. Продолжить?</string>
+    <string name="restore_default_ok">Восстановить</string>
+</resources>

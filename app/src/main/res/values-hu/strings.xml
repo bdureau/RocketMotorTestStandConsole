@@ -1,0 +1,465 @@
+<resources>
+    <string name="app_name">Rocket Motor Test Stand</string>
+    <string name="version">2.0.4</string>
+
+    <!-- Menu -->
+    <string name="help">Súgó</string>
+    <string name="about">Névjegy</string>
+    <string name="action_settings">Alkalmazás beállításai</string>
+    <string name="bluetooth_device">Bluetooth-eszköz</string>
+
+    <!-- Screen Test stand config-->
+    <string name="teststand_config">Próbapad konfig.</string>
+    <string name="upload">Feltöltés</string>
+    <string name="dismiss_config">Bezárás</string>
+    <!-- TestStandConfigActivity Spinners -->
+    <string name="liftoff_config">Felszállás</string>
+    <string name="altitude_config">Tolóerő</string>
+
+    <!-- Config tab1 tooltips -->
+    <string name="txtViewBaudRate_tooltip">Válassza ki a próbapad adatátviteli sebességét. Vigyázat: utána előfordulhat, hogy nem tud kommunikálni</string>
+    <string name="txtViewTestStandResolution_tooltip">Válassza ki a próbapad felbontását.</string>
+    <string name="txtViewEEpromSize_tooltip">Válassza ki a próbapad EEPROM-méretét a használt EEPROM szerint</string>
+
+    <string name="EndRecordTime_tooltip">Adja meg a rögzítés időtartamát</string>
+
+    <string name="txtViewBatteryType_tooltip">Adja meg a használt akkumulátor típusát, hogy ne merüljön le túlságosan</string>
+    <string name="txtViewSensorType_tooltip">"Adja meg a használt érzékelő típusát "</string>
+    <string name="txtTestStandUnit_tooltip">Válassza ki az Ön által megszokott tolóerő-mértékegységet</string>
+
+
+    <!-- Config tab2 -->
+    <string name="altimeter_config_tab2">Próbapad konfiguráció</string>
+    <string name="baudRate">Adatsebesség</string>
+    <string name="testStandResolution">Próbapad felbontás</string>
+    <string name="eepromSize">EEPROM méret</string>
+    <string name="RecordingTimeOut">Rögzítési időkorlát (mp)</string>
+
+    <string name="BatteryType">Akkumulátor típusa</string>
+    <string name="config_unknown">ismeretlen</string>
+    <string name="config_on">Be</string>
+    <string name="config_off">Ki</string>
+    <!-- Config tab3 -->
+    <string name="teststand_config_tab3">Próbapad konfiguráció</string>
+    <string name="teststand_name">Próbapad neve</string>
+    <string name="units">Mértékegységek</string>
+
+    <string name="unit_kg">Kg</string>
+    <string name="unit_pound">Font</string>
+    <string name="unit_newtons">Newton</string>
+    <!-- Main Screen -->
+    <string name="teststand_settings">Beállítások</string>
+    <string name="read_thrustCurves">Tolóerő-\ngörbék</string>
+    <string name="reset_settings">Beállítások\nvisszaállítása</string>
+    <string name="disconnect">Bontás</string>
+    <string name="connect">Csatlakozás</string>
+    <string name="telemetry">Telemetria</string>
+    <string name="flash">Flash</string>
+
+    <!--connection screen -->
+    <string name="select_device_to_use">Válassza ki a használni kívánt eszközt</string>
+    <string name="show_paired_devices">Párosított eszközök</string>
+
+    <!-- Thrust curve graph-->
+    <string name="thrust_time">Tolóerő / Idő</string>
+    <string name="close">Bezárás</string>
+    <!-- Reset screen -->
+    <string name="dismiss_reset">Bezárás</string>
+    <string name="clear_thrustCurves">Tolóerő-görbék törlése</string>
+    <string name="reset_msg1">Az összes tolóerő-görbe törlésére készül. Biztosan folytatja?</string>
+    <string name="reset_msg2">A próbapad konfigurációjának visszaállítására készül. Biztosan folytatja?</string>
+    <string name="reset_msg3">Az utolsó tolóerő-görbe törlésére készül. Biztosan folytatja?</string>
+    <string name="Yes">Igen</string>
+    <string name="No">Nem</string>
+    <!-- bluetooth messages -->
+    <string name="BT_msg1">Bluetooth-eszköz nem érhető el</string>
+    <string name="BT_msg2">Nem található párosított Bluetooth-eszköz.</string>
+
+    <!-- main screen msg-->
+    <string name="MS_msg1">Csatlakozás...</string>
+    <string name="MS_msg2">Kérem, várjon!!!</string>
+    <string name="MS_msg3">A csatlakozás sikertelen. SPP Bluetooth-eszköz? Próbálja újra.</string>
+    <string name="MS_msg4">Csatlakozva.</string>
+
+    <string name="those_functions_will_reset_the_teststand">Ezek a funkciók visszaállítják a próbapadot</string>
+    <string name="restore_teststand_config">Próbapad konfig. visszaállítása</string>
+
+    <!--Flight list screen -->
+    <string name="ThrustCurves_list">Tolóerő-görbék listája</string>
+    <string name="title_activity_thrustCurve_list">Tolóerő-görbék listája</string>
+    <string name="dismiss_thrustCurve_list">Bezárás</string>
+
+    <!-- About screen -->
+    <string name="about_screen">Névjegy</string>
+    <string name="teststand_version">Rakéta-próbapad verzió</string>
+    <string name="dismiss_about">Bezárás</string>
+
+    <!-- Messages -->
+    <!-- TestStandConfigActivity -->
+
+    <string name="msg3">A konfiguráció feltöltése sikeres</string>
+    <string name="msg4">A konfiguráció feltöltése sikertelen</string>
+    <string name="msg5">Próbapad konfiguráció lekérése...</string>
+    <string name="msg6">Kérem, várjon!!!</string>
+    <string name="msg7">Tolóerő-görbék lekérése...</string>
+    <string name="msg8">Kérem, várjon!!!</string>
+    <string name="msg9">Megváltoztatta az adatsebességet, utána előfordulhat, hogy a próbapad nem tud csatlakozni. Biztos benne?</string>
+
+
+    <!-- Thrust Curve views screen -->
+    <string name="Kg_fview">Kg</string>
+    <string name="Pounds_fview">Font</string>
+    <string name="Newtons_fview">Newton</string>
+    <string name="Thrust_time">Tolóerő / Idő</string>
+    <string name="Time_fv">Idő (ms)</string>
+    <string name="Thrust">Tolóerő</string>
+    <string name="dismiss_thrustCurve_list_view">Bezárás</string>
+    <!-- Application preference screen-->
+    <string name="titre_application_pref">Alkalmazás beállításai</string>
+
+
+    <!-- Config-->
+    <string name="save_config">Mentés</string>
+    <string name="dismiss_app_config">Bezárás</string>
+    <string name="application_langage_config">Alkalmazás nyelve</string>
+    <string name="graph_color_config">Grafikon színe</string>
+    <string name="application_units_config">Tolóerő mértékegysége</string>
+    <string name="graph_back_color_config">Grafikon háttérszíne</string>
+    <string name="default_config">Alapértelmezett</string>
+    <string name="font_size">Betűméret</string>
+    <string name="title_activity_settings">Beállítások</string>
+    <string name="baud_rate">Adatsebesség</string>
+    <string name="connection_type">Kapcsolat típusa</string>
+    <string name="graphiclib_type">"Grafikus könyvtár "</string>
+
+    <string name="FullUSBSupport">Teljes USB-támogatás</string>
+    <string name="color_black">FEKETE</string>
+    <string name="color_white">FEHÉR</string>
+    <string name="color_magenta">BÍBOR</string>
+    <string name="color_blue">KÉK</string>
+    <string name="color_yellow">SÁRGA</string>
+    <string name="color_green">ZÖLD</string>
+    <string name="color_gray">SZÜRKE</string>
+    <string name="color_cyan">CIÁN</string>
+    <string name="color_dkgray">SÖTÉTSZÜRKE</string>
+    <string name="color_ltgray">VILÁGOSSZÜRKE</string>
+    <string name="color_red">PIROS</string>
+
+    <string name="phone_english">Angol</string>
+    <string name="phone_french">Francia</string>
+    <string name="phone_language">Telefon nyelve</string>
+    <string name="config_unit_kg">Kg</string>
+    <string name="config_unit_pounds">Font</string>
+    <string name="config_unit_newtons">Newton</string>
+
+    <string name="general_config">Általános</string>
+    <string name="telemetry_config">Telemetria konfig.</string>
+
+    <!-- Telemetry -->
+    <string name="stop_telemetry">Telemetria leállítása</string>
+    <string name="start_telemetry">Telemetria indítása</string>
+    <string name="current_phase">Aktuális fázis</string>
+    <string name="thrust">Tolóerő</string>
+    <string name="event_time">Esemény ideje</string>
+
+     <string name="current_thrust">Aktuális tolóerő</string>
+     <string name="dis">bontás</string>
+
+     <!-- Status -->
+    <string name="title_activity_teststand_status">Próbapad állapota</string>
+    <string name="teststand_status">Próbapad állapota</string>
+    <string name="teststand_status_disabled">Letiltva</string>
+    <string name="teststand_status_current_thrust">Aktuális tolóerő</string>
+    <string name="teststand_status_battery_voltage">Akkumulátor feszültség</string>
+    <string name="teststand_status_link_type">Kapcsolat típusa</string>
+    <string name="teststand_status_bluetooth">Bluetooth</string>
+    <string name="status">Állapot</string>
+
+
+    <string name="disabled">Letiltva</string>
+
+
+    <!-- flash firmware -->
+    <string name="msg10">Firmware írása...</string>
+    <string name="msg11">Kérem, várjon!!!</string>
+    <string name="msg12">"Feltöltés: "</string>
+    <string name="msg13">Nem nyitható meg</string>
+    <string name="msg14">Feltöltés: indítás \n</string>
+    <string name="msg15">Feltöltés: sikertelen\n</string>
+    <string name="msg16">Feltöltés: sikeres\n</string>
+    <string name="msg17">Feltöltés megszakítva\n</string>
+    <string name="msg18">"Hiba: "</string>
+    <string name="msg19">"Helyreállító firmware írása...: "</string>
+    <string name="firmware_cancel">Mégse</string>
+    <string name="firmware_dismiss">Bezárás</string>
+    <string name="recover_firmware">Firmware helyreállítása</string>
+    <string name="flash_firmware">Firmware írása</string>
+    <string name="select_altimeter_model">Válassza ki a próbapad típusát:</string>
+    <string name="after_complete_upload">A feltöltés befejezése után felírhatja a valódi firmware-t</string>
+    <string name="detect_firmware">Firmware felismerése</string>
+    <string name="msg_detect_firmware">Firmware felismerése folyamatban!!!</string>
+
+    <!--- other -->
+    <string name="flight_list_cancel">Mégse</string>
+    <string name="flight_retrieval_canceled">A tolóerő-görbe lekérését a felhasználó megszakította</string>
+    <string name="flight_have_been_recorded">Nincs rögzített tolóerő-görbe</string>
+    <string name="main_screen_actity">Mégse</string>
+
+    <string name="thrustcurve">Tolóerő-görbe</string>
+    <string name="title_activity_flight_view_tab">FlightViewTabActivity</string>
+    <string name="tab_text_1">Tab 1</string>
+    <string name="tab_text_2">Tab 2</string>
+    <string name="thrustcurve_info">Tolóerő-görbe adatai</string>
+
+    <!---<string name="max_velocity">Max Velocity</string>-->
+
+    <string name="recording_duration">Rögzítés időtartama</string>
+    <string name="thrust_duration">Égési idő</string>
+    <string name="max_thrust">Max. tolóerő</string>
+    <string name="average_thrust">Átlagos tolóerő</string>
+    <string name="total_impulse">Teljes impulzus</string>
+    <string name="motor_class">Motorosztály</string>
+
+    <string name="curve_nbr">Tolóerő-görbe sz.</string>
+    <string name="nbr_of_sample">Minták</string>
+    <string name="select_curve">Görbe kiválasztása</string>
+    <string name="fv_ok">OK</string>
+    <string name="fv_cancel">Mégse</string>
+
+
+    <!--units -->
+    <!--<string name="unit_meters">meters</string>-->
+    <string name="unit_time">idő (ms)</string>
+
+
+    <!--curves name -->
+    <string name="curve_thrust">tolóerő</string>
+
+    <string name="thrustcurve_name">Tolóerő-görbe</string>
+
+
+    <string name="select_bluetooth_device">Bluetooth-eszköz kiválasztása</string>
+    <string name="telemetry_screen">Telemetria</string>
+    <string name="status_screen">Állapot</string>
+
+
+    <string name="calibrate_tabconfig">Kalibrálás</string>
+
+    <string name="calibration_weight">Kalibráló súly (kg)</string>
+    <string name="calibration_offset">Kalibrációs eltolás</string>
+    <string name="calibration_factor">Kalibrációs tényező</string>
+    <string name="export_to_csv">Exportálás CSV-be</string>
+    <string name="export_to_eng">Exportálás ENG-be</string>
+    <string name="n_secs">N/s</string>
+
+    <!--telemetry module config -->
+    <string name="m3DR_load_cfg">A 3DR modul konfigurációjának betöltése</string>
+    <string name="m3DR_retrieving_cfg">Konfiguráció lekérése</string>
+    <string name="m3DR_no_errors">Nincs hiba a mentéskor\n AT&amp;W futtatása</string>
+    <string name="m3DR_we_have_errors">Hiba történt\n nincs mentés\n Próbálja újra</string>
+    <string name="m3DR_saving_cancelled">A mentés megszakítva</string>
+    <string name="m3DR_run_command">"Parancs futtatása "</string>
+    <string name="m3DR_cancel_retrieve">Lekérés megszakítása</string>
+    <string name="m3DR_run_at0">AT0 parancs futtatása az AT módból való kilépéshez</string>
+    <string name="m3DR_run_save">Mentési parancsok futtatása</string>
+    <string name="m3DR_save_cfg">Konfiguráció mentése</string>
+    <string name="m3DR_Cancel">Mégse</string>
+    <string name="m3DR_attempt_con">Csatlakozás a 3DR modulhoz</string>
+    <string name="m3DR_attempt_con2">Csatlakozási kísérlet:</string>
+    <string name="m3DR_connect_ok">Sikeres csatlakozás:</string>
+    <string name="m3DR_failed_con">A csatlakozás sikertelen.\n Húzza ki, majd dugja vissza az USB-t\n Indítsa újra az alkalmazást\n Majd próbálja újra</string>
+    <string name="m3DR_connecting">Csatlakozás</string>
+    <string name="configure_telemetry_module">Telemetria modul beállítása</string>
+    <string name="m3DR_version">Verzió:</string>
+    <string name="rssi">RSSI:</string>
+    <string name="format">Formátum:</string>
+    <string name="baud">Baud</string>
+    <string name="air_speed">Rádiós sebesség</string>
+    <string name="net_id">Hálózat ID</string>
+    <string name="tx_power">Adóteljesítmény</string>
+    <string name="ecc">ECC</string>
+    <string name="op_resend">Op Resend</string>
+    <string name="rts_cts">RTS CTS</string>
+    <string name="mavlink">Mavlink</string>
+    <string name="lbt_rssi">LBT RSSI</string>
+    <string name="min_freq">Min. frekv.</string>
+    <string name="max_freq">Max. frekv.</string>
+    <string name="nbr_of_channels">Csatornák száma</string>
+    <string name="duty_cycle">Kitöltési tényező</string>
+    <string name="max_win_ms">Max. ablak (ms)</string>
+    <string name="retrieve_config">Konfig. olvasás</string>
+    <string name="m3DR_save_config">Konfig. mentés</string>
+    <string name="flash_firmware_msg">Firmware írása</string>
+    <string name="flash_firmware_long_msg">Ezzel felírhatja a próbapad firmware-ét, hogy kompatibilis legyen ezzel az alkalmazással. A próbapad panel telefonhoz csatlakoztatásához TTL-kábel és adapter szükséges. Kérjük, olvassa el az online súgót</string>
+    <string name="flash_firmware_ok">OK</string>
+    <string name="firmware_ver_detected">"Felismert firmware-verzió: "</string>
+    <string name="firmware_file_not_found">"a fájl nem található: "</string>
+    <string name="firmware_starting">Indítás ...</string>
+    <string name="dr_config_msg">Ezzel beállíthat egy 3DR telemetria modult. A 3DR modul telefonhoz csatlakoztatásához TTL-kábel és adapter szükséges. Kérjük, olvassa el az online súgót</string>
+    <string name="delete_last_thrust_curve">Utolsó tolóerő-görbe törlése</string>
+    <string name="telemetry_thrust">Tolóerő</string>
+    <string name="tel_telemetry">Telemetria</string>
+    <string name="retrieving_thrust_curve">Tolóerő-görbe lekérése:</string>
+    <string name="DR_module_config">3DR modul konfigurációja</string>
+    <string name="_3dr_settings">3DR beállítások...</string>
+    <string name="bt_settings">BT beállítások...</string>
+    <string name="configure_bluetooth_module">Bluetooth modul beállítása</string>
+    <string name="module">Modul:</string>
+    <string name="bt_baud_rate">Adatsebesség:</string>
+    <string name="pin">PIN:</string>
+    <string name="bt_info_msg">Ezzel beállíthat egy Bluetooth modult. A Bluetooth modul telefonhoz csatlakoztatásához TTL-kábel és adapter szükséges. Kérjük, olvassa el az online súgót</string>
+    <string name="bt_info_title">Bluetooth modul konfigurációja</string>
+    <string name="bt_info_ok">OK</string>
+    <string name="loading_bt_config_msg">A Bluetooth modul konfigurációjának betöltése</string>
+    <string name="module_name">Modul neve:</string>
+    <string name="unsuported_firmware_msg">Nem támogatott firmware</string>
+    <string name="flash_advice_msg">A firmware verziója nem kompatibilis lehet, fontolja meg a panel újraírását</string>
+    <string name="test_start">Indítás</string>
+    <string name="test_stop">Leállítás</string>
+    <string name="test_your_connection">Kapcsolat tesztelése</string>
+    <string name="nbr_packets_sent">Elküldött csomagok:</string>
+    <string name="nbr_packets_received">Fogadott csomagok:</string>
+    <string name="nbr_received_ok">Hibátlanul fogadott:</string>
+    <string name="nbr_packets_not_ok">Hibás csomagok:</string>
+    <string name="percentage_of_errors">Hibaarány:</string>
+    <string name="msg_test_connection">Ezzel tesztelheti a kapcsolat megbízhatóságát</string>
+    <string name="msg_test_connection_title">Információ</string>
+    <string name="test_connection">Kapcsolat tesztelése</string>
+    <string name="file_saved_msg1">A következő fájl mentve:</string>
+    <string name="file_saved_msg2">\nNe felejtse el szerkeszteni a ház adatainak, a tömegnek és a gyártónak a megadásához</string>
+    <string name="failed_to_create_eng">Az eng fájl létrehozása sikertelen</string>
+    <string name="failed_to_create_csv">A csv fájl létrehozása sikertelen</string>
+    <string name="not_saved_msg">A következő fájl mentve:</string>
+    <string name="not_saved_title">Információ</string>
+    <string name="not_saved_ok">OK</string>
+    <string name="saving_cancelled_msg">A mentés megszakítva</string>
+    <string name="module_name_cannot_be_empty">A modul neve nem lehet üres\n</string>
+    <string name="pin_cannot_be_empty">A modul PIN-kódja nem lehet üres\n</string>
+    <string name="attempting_coonecteing_to_bt_msg">Csatlakozás a Bluetooth modulhoz</string>
+    <string name="unit_newton">Newton</string>
+    <string name="calibration_msg">Kalibrálás...</string>
+    <string name="calibration_title">Kalibrálás</string>
+    <string name="cancel_calibration">Mégse</string>
+    <string name="curve_pressure">Nyomás CH1</string>
+    <string name="max_pressure">Max. nyomás CH1</string>
+    <string name="export_to_csv_full">Teljes CSV export</string>
+    <string name="sensor_type">CH1 érzékelő típusa</string>
+    <string name="zoom">Nagyítás</string>
+    <string name="map">Térkép</string>
+    <string name="recording">Rögzítés</string>
+    <string name="tare">Tára</string>
+    <string name="flash_firmware_but">Firmware írása</string>
+    <string name="test_stand">Próbapad</string>
+    <string name="test_stand_stm32">Próbapad STM32</string>
+    <string name="test_stand_stm32v2">Próbapad STM32V2</string>
+    <string name="pressure_units">Nyomás mértékegysége</string>
+
+    <!-- Lora module-->
+    <string name="lora_configure_module_title">Lora modul beállítása</string>
+    <string name="lora_module_channel">Csatorna:</string>
+    <string name="lora_module_trans_mode">Átviteli mód:</string>
+    <string name="lora_module_address">Cím:</string>
+    <string name="lora_module_channel_rssi">Csatorna RSSI</string>
+    <string name="lora_module_key">Kulcs:</string>
+    <string name="lora_module_parity">Paritás</string>
+    <string name="lora_module_wor_cycle">WOR ciklus</string>
+    <string name="lora_module_lbt">LBT:</string>
+    <string name="lora_module_air_rate">Rádiós sebesség:</string>
+    <string name="lora_module_power">Teljesítmény:</string>
+    <string name="lora_module_packet_rssi">Csomag RSSI:</string>
+    <string name="lora_module_packet_size">Csomagméret:</string>
+    <string name="lora_module_config_msg">Ezzel beállíthatja a Lora telemetria modulokat</string>
+    <string name="lora_module_config_msg_title">Lora telemetria modul konfigurációja</string>
+    <string name="lora_module_config_button_ok">OK</string>
+    <string name="lora_module_loading_config_msg">A Lora modul konfigurációjának betöltése</string>
+    <string name="lora_module_channel_msg">A modul csatornája nem lehet üres</string>
+    <string name="lora_module_invalid_channel">Érvénytelen csatorna</string>
+    <string name="lora_module_channel_value_msg">A csatornának 0 és 83 között kell lennie</string>
+    <string name="lora_module_address_empty_msg">A modul címe nem lehet üres</string>
+    <string name="lora_module_address_range">A címnek 0 és 65535 között kell lennie</string>
+    <string name="lora_module_address_invalid">Érvénytelen cím</string>
+    <string name="lora_module_updating_address_msg">A modul címének frissítése</string>
+    <string name="lora_module_updating_msg2">Soros sebesség, paritás és rádiós sebesség frissítése</string>
+    <string name="lora_module_updating_msg3">Csomag, RSSI-zaj és adóteljesítmény frissítése</string>
+    <string name="lora_module_updating_msg4">Csatorna frissítése</string>
+    <string name="lora_module_updating_msg5">RSSI bájt, átviteli mód, LBT és WOR ciklus frissítése</string>
+    <string name="lora_module_updating_msg6">Kulcs frissítése</string>
+    <string name="lora_module_connecting_msg">Csatlakozás a Lora modulhoz</string>
+    <string name="pressure_unit_psi">PSI</string>
+    <string name="pressure_unit_bar">BAR</string>
+    <string name="pressure_unit_kpascal">Kpascal</string>
+    <string name="calibration_weight_message">A kalibráló súlynak nullánál nagyobbnak kell lennie</string>
+    <string name="calibration_weight_warning">Figyelmeztetés</string>
+    <string name="calibration_weight_ok">OK</string>
+    <string name="allow_manual_recording">Kézi rögzítés engedélyezése</string>
+    <string name="current_pressure_ch1">Aktuális nyomás CH1:</string>
+    <string name="firmware">Firmware:</string>
+    <string name="flash_speed_baud">Írási sebesség (baud):</string>
+    <string name="firmware_info">Firmware adatai</string>
+    <string name="current_pressure_telemetry">Aktuális nyomás</string>
+    <string name="current_pressure_telemetry2">Aktuális nyomás</string>
+    <string name="telemetry_type">Telemetria típusa</string>
+    <string name="share_eng">Eng megosztása</string>
+    <string name="share_zip">Zip megosztása</string>
+    <string name="share">Megosztás</string>
+    <string name="lora_settings">Lora beállítások...</string>
+    <string name="share_thrust_curve">Megosztás</string>
+
+    <string name="credit_goes_to_philippe_huguenin_bergenat_n_for_all_the_testing">Köszönet Philippe Huguenin-Bergenat-nak \n a sok tesztelésért</string>
+    <string name="remove_any_weight_and_click_ok">Vegyen le minden súlyt, majd nyomja meg az OK gombot</string>
+    <string name="put_your_calibration_weight_and_click_ok">Helyezze fel a kalibráló súlyt, majd nyomja meg az OK gombot</string>
+    <string name="chip_has_not_been_init">A chip inicializálva:</string>
+    <string name="the_following_firmwares_are_available">A következő firmware-ek érhetők el:</string>
+    <string name="loading_stm32_firmware">STM32 firmware betöltése\n</string>
+    <string name="loading_esp32_firmware">ESP32 firmware betöltése\n</string>
+    <string name="file_not_found">"a fájl nem található: "</string>
+    <string name="starting">Indítás ...</string>
+    <string name="chip_has_not_been_initiated">A chip nincs inicializálva:</string>
+    <string name="changing_baudrate_to_921600">Adatsebesség módosítása 921600-ra</string>
+    <string name="flashing_file_1_0xe000">1. fájl írása 0xe000</string>
+    <string name="flashing_file_2_0x1000">2. fájl írása 0x1000</string>
+    <string name="flashing_file_3_0x10000">3. fájl írása 0x10000</string>
+    <string name="flashing_file_4_0x8000">4. fájl írása 0x8000</string>
+    <string name="chip_is_esp32">A chip ESP32\n</string>
+    <string name="done">"kész "</string>
+    <string name="perm_not_granted">ENGEDÉLY MEGTAGADVA</string>
+    <string name="connection_via_usb_ok">USB-kapcsolat OK</string>
+    <string name="do_you_want_to_connect_to_module">"Csatlakozik a modulhoz? "</string>
+    <string name="no">Nem</string>
+    <string name="pressure_ch1">Nyomás (CH1):</string>
+    <string name="pressure_ch2">Nyomás (CH2):</string>
+    <string name="ch2_sensor_type">CH2 érzékelő típusa</string>
+    <string name="current_pressure_ch2">Aktuális nyomás CH2:</string>
+    <string name="curve_pressure_ch2">Nyomás CH2</string>
+    <string name="max_pressure_ch2">Max. nyomás CH2</string>
+    <string name="telemetry_thrust_time">Tolóerő/Idő</string>
+    <string name="telemetry_pressure">Nyomás</string>
+    <string name="telemetry_time">Idő</string>
+    <string name="config_lora_32_module">Lora E32 modul beállítása</string>
+    <string name="config_lora_e220_module">Lora E220 modul beállítása</string>
+    <string name="config_bluetooth_module">Bluetooth modul beállítása</string>
+    <string name="config_3dr_module">3DR modul beállítása</string>
+    <!-- Strings added for the RASP .eng export dialog and the file exports -->
+    <string name="eng_dialog_title">Motoradatok az .eng fájlhoz</string>
+    <string name="eng_diameter">Motor átmérője (mm)</string>
+    <string name="eng_length">Motor hossza (mm)</string>
+    <string name="eng_delays">Késleltetések (pl. 4-6-8, P = lezárt)</string>
+    <string name="eng_propellant_mass">Hajtóanyag tömege (g)</string>
+    <string name="eng_total_mass">Motor teljes tömege (g)</string>
+    <string name="eng_manufacturer">Gyártó</string>
+    <string name="eng_invalid_values">Adjon meg 0-nál nagyobb átmérőt, hosszt és tömegeket; a teljes tömeg legyen legalább akkora, mint a hajtóanyag tömege</string>
+    <string name="export_failed">A fájlt nem sikerült menteni</string>
+    <string name="files_saved">Fájlok mentve ide: Download/RocketMotorTestStand:</string>
+    <string name="no_burn_detected">Ebben a görbében nem észlelhető égés (a tolóerő soha nem esik a maximum 5%-a alá)</string>
+    <!-- Activity labels that used to be hard coded in the manifest -->
+    <string name="flash_firmware_title">Firmware írása</string>
+    <!-- Unsaved changes and default settings warnings -->
+    <string name="unsaved_changes_title">Nem mentett módosítások</string>
+    <string name="unsaved_changes_msg">A módosítások nincsenek mentve. Szeretné menteni őket kilépés előtt?</string>
+    <string name="unsaved_changes_save">Mentés</string>
+    <string name="unsaved_changes_discard">Kilépés mentés nélkül</string>
+    <string name="dialog_cancel">Mégse</string>
+    <string name="restore_default_title">Alapértelmezett beállítások visszaállítása</string>
+    <string name="restore_default_msg">A képernyő összes beállítása az alapértelmezett értékre áll vissza. A jelenlegi beállítások a mentéskor elvesznek. Folytatja?</string>
+    <string name="restore_default_ok">Visszaállítás</string>
+</resources>

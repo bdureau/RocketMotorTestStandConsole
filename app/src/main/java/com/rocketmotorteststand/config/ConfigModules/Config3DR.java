@@ -5,10 +5,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 
 import android.app.AlertDialog;
-import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
@@ -31,9 +29,13 @@ import com.rocketmotorteststand.R;
 
 import com.physicaloid.lib.Physicaloid;
 import com.rocketmotorteststand.ShareHandler;
+import com.rocketmotorteststand.UnsavedChangesHelper;
 
 
-public class Config3DR extends AppCompatActivity {
+public class Config3DR extends AppCompatActivity implements UnsavedChangesHelper.Screen {
+
+    // values shown after the configuration was read from the module (null = not read yet)
+    private String savedState = null;
 
     Physicaloid mPhysicaloid;
 
@@ -61,6 +63,8 @@ public class Config3DR extends AppCompatActivity {
         myBT = (ConsoleApplication) getApplication();
 
         setContentView(R.layout.activity_config3_dr);
+        // Back button: ask to save the changes made to the module configuration
+        UnsavedChangesHelper.install(this, this);
 
         txtVersion = (TextView) findViewById(R.id.textversionentry);
         txtRSSI = (TextView) findViewById(R.id.textRSSIentry);
@@ -287,6 +291,30 @@ public class Config3DR extends AppCompatActivity {
     }
 
     public void onClickDismiss(View v) {
+        // ask to save the changes before leaving
+        UnsavedChangesHelper.requestExit(this, this);
+    }
+
+    /** @return the values of every configuration field of the screen */
+    private String getScreenState() {
+        return UnsavedChangesHelper.snapshot(findViewById(android.R.id.content));
+    }
+
+    @Override
+    public boolean hasUnsavedChanges() {
+        // The configuration can only be changed (and saved) once it has been read
+        return btSaveConfig.isEnabled() && savedState != null
+                && !savedState.equals(getScreenState());
+    }
+
+    @Override
+    public void saveChanges() {
+        if (btSaveConfig.isEnabled())
+            onClickSaveConfig(btSaveConfig);
+    }
+
+    @Override
+    public void exitScreen() {
         close();
         finish();
     }
@@ -732,6 +760,8 @@ public class Config3DR extends AppCompatActivity {
             if(!cancelled & error == 0) {
                 EnableUI();
                 btSaveConfig.setEnabled(true);
+                // configuration read: the values of the screen are now the saved ones
+                savedState = getScreenState();
             }
         }
     }
@@ -1487,7 +1517,8 @@ public class Config3DR extends AppCompatActivity {
         mHandler.post(new Runnable() {
             @Override
             public void run() {
-                checkBoxRTSCTS.setSelected(findex);
+                // setChecked (setSelected did not tick the box, so RTS/CTS was reset on save)
+                checkBoxRTSCTS.setChecked(findex);
             }
         });
     }

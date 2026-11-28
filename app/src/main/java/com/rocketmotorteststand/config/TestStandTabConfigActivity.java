@@ -1,9 +1,9 @@
 package com.rocketmotorteststand.config;
-/**
+/*
  * @description: Retrieve test stand configuration and show it in tabs
  * The user can then load it back to the test stand
  * @author: boris.dureau@neuf.fr
- **/
+ */
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
@@ -48,11 +48,12 @@ import java.util.List;
 
 //tooltip library
 import com.rocketmotorteststand.ShareHandler;
+import com.rocketmotorteststand.UnsavedChangesHelper;
 import com.rocketmotorteststand.config.TestStandConfig.TestStandConfigTab1Fragment;
 import com.rocketmotorteststand.config.TestStandConfig.TestStandConfigTab2Fragment;
 
 
-public class TestStandTabConfigActivity extends AppCompatActivity {
+public class TestStandTabConfigActivity extends AppCompatActivity implements UnsavedChangesHelper.Screen {
     private static final String TAG = "TestStandTabConfigActivity";
 
     private ViewPager mViewPager;
@@ -180,9 +181,12 @@ public class TestStandTabConfigActivity extends AppCompatActivity {
         btnDismiss.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                finish();      //exit the application configuration activity
+                //exit the configuration screen, after asking to upload the changes
+                UnsavedChangesHelper.requestExit(TestStandTabConfigActivity.this, TestStandTabConfigActivity.this);
             }
         });
+        // Back button: ask to upload the changes
+        UnsavedChangesHelper.install(this, this);
 
         btnUpload = (Button) findViewById(R.id.butUpload);
         btnUpload.setOnClickListener(new View.OnClickListener() {
@@ -226,6 +230,24 @@ public class TestStandTabConfigActivity extends AppCompatActivity {
                 });
             }
         });
+    }
+
+    @Override
+    public boolean hasUnsavedChanges() {
+        return (configPage2 != null && configPage2.hasUnsavedChanges())
+                || (configPage3 != null && configPage3.hasUnsavedChanges());
+    }
+
+    @Override
+    public void saveChanges() {
+        // same as the Upload button
+        if (btnUpload.isEnabled() && configPage2 != null && configPage3 != null)
+            sendConfig();
+    }
+
+    @Override
+    public void exitScreen() {
+        finish();
     }
 
     @Override

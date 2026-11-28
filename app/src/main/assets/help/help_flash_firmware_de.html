@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firmware flashen</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Firmware flashen</h1>
+
+<p>Wählen Sie zuerst die Firmware. Sie hängt von der Prüfstandplatine ab, die Sie flashen möchten.</p>
+<p>Entscheiden Sie dann, ob Sie direkt die Betriebsfirmware flashen oder zuerst eine Wiederherstellungs-Firmware verwenden.</p>
+
+<div class="info-box">
+    <strong>Wiederherstellungs-Firmware:</strong> Verwenden Sie sie, wenn die Konfiguration der Platine beschädigt ist und sich der Prüfstand nicht mehr verbinden kann. Danach müssen Sie die Betriebsfirmware erneut flashen.
+</div>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; VORSICHT</div>
+    <div>Wird die falsche Firmware geflasht, funktioniert der Prüfstand gar nicht oder nicht wie erwartet.</div>
+</div>
+
+<h2>Benötigte Hardware</h2>
+<p>Zum Flashen benötigen Sie ein USB-TTL-Kabel und einen OTG-Adapter (USB-C oder Micro-USB) für Ihr Android-Gerät.</p>
+
+<h2>Unterstützte Prüfstände</h2>
+<p>Vergleichen Sie Ihre Platine sorgfältig mit den folgenden Bildern:</p>
+
+<div class="hardware-item"><p>&bull; <strong>ATMega328-Prüfstand (Prototyp)</strong> (große Version)</p></div>
+<div class="hardware-item"><p>&bull; <strong>STM32-Prüfstand V1</strong></p><p><img src="file:///android_asset/help/images/testStandV1-small.jpg" alt="STM32-Prüfstand V1"/></p></div>
+<div class="hardware-item"><p>&bull; <strong>STM32-Prüfstand V2</strong></p><p><img src="file:///android_asset/help/images/testStandV2-small-1.jpg" alt="STM32-Prüfstand V2"/></p></div>
+<div class="hardware-item"><p>&bull; <strong>ESP32-Prüfstand V3</strong></p><p><img src="file:///android_asset/help/images/testStandESP32-small.jpg" alt="ESP32-Prüfstand"/></p></div>
+
+<h2>Anleitung je nach Platine</h2>
+<p>Sie können auch versuchen, die angeschlossene Firmware automatisch zu erkennen (<strong>[Firmware erkennen]</strong>).</p>
+
+<h3>1. Prüfstand mit ATMega328</h3>
+<ul>
+    <li>Schließen Sie das USB-Kabel an.</li>
+    <li>Wählen Sie die richtige Firmware oder lassen Sie sie erkennen.</li>
+    <li>Drücken Sie kurz die <strong>Reset</strong>-Taste des Prüfstands und tippen Sie dann auf <strong>[Firmware flashen]</strong>.</li>
+</ul>
+<p><img src="file:///android_asset/help/images/alti-reset.jpg" alt="Reset-Taste ATMega328"/></p>
+
+<h3>2. Prüfstand mit STM32</h3>
+<ul>
+    <li>Schließen Sie das USB-Kabel an.</li>
+    <li>Wählen Sie die richtige Firmware oder lassen Sie sie erkennen.</li>
+    <li>Setzen Sie den <strong>BOOT0</strong>-Jumper nach rechts (Programmierstellung):</li>
+</ul>
+<p><img src="file:///android_asset/help/images/stm32-prog2-small.jpg" alt="STM32 BOOT0 rechts"/></p>
+<ul>
+    <li>Drücken Sie die <strong>Reset</strong>-Taste der Platine.</li>
+    <li>Tippen Sie auf <strong>[Firmware flashen]</strong>.</li>
+    <li>Setzen Sie nach dem Laden den <strong>BOOT0</strong>-Jumper wieder nach links (Normalbetrieb):</li>
+</ul>
+<p><img src="file:///android_asset/help/images/stm32-prog1-small.jpg" alt="STM32 BOOT0 links"/></p>
+<ul>
+    <li>Drücken Sie die <strong>Reset</strong>-Taste, um den Prüfstand im Normalbetrieb neu zu starten.</li>
+</ul>
+
+<h3>3. Prüfstand mit ESP32</h3>
+<ul>
+    <li>Schließen Sie das USB-Kabel an.</li>
+    <li>Wählen Sie die richtige Firmware oder lassen Sie sie erkennen.</li>
+    <li>Halten Sie den oberen Schalter gedrückt:</li>
+</ul>
+<p><img src="file:///android_asset/help/images/testStandESP32-top-switch.jpg" alt="ESP32 oberer Schalter"/></p>
+<ul>
+    <li>Drücken Sie kurz den unteren Schalter, während Sie den oberen weiter gedrückt halten:</li>
+</ul>
+<p><img src="file:///android_asset/help/images/testStandESP32-bottom-switch.jpg" alt="ESP32 unterer Schalter"/></p>
+<ul>
+    <li>Lassen Sie den oberen Schalter los.</li>
+    <li>Tippen Sie auf <strong>[Firmware flashen]</strong>.</li>
+</ul>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; WICHTIGER HINWEIS</div>
+    <div>Trennen Sie das Kabel niemals während des Flashens. Die Firmware würde beschädigt und müsste komplett neu geflasht werden.</div>
+</div>
+
+</body>
+</html>

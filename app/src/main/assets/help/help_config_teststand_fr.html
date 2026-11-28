@@ -1,53 +1,60 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurer le banc de test</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
         .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
         .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
         .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .param-item { margin-bottom: 12px; }
-        .param-item strong { color: #0277BD; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
         ul, ol { padding-left: 20px; }
     </style>
 </head>
 <body>
 
-<h1>Configuration du banc de test</h1>
+<h1>Configurer le banc de test</h1>
 
-<p>La configuration du banc de test est répartie sur 2 écrans. Lorsque vous ouvrez chaque écran, vous êtes connecté au banc de test et consultez la configuration stockée dans sa mémoire embarquée.</p>
+<p>La configuration du banc de test est répartie sur 2 pages (faites glisser vers la gauche ou la droite pour changer de page). À l'ouverture de l'écran, l'application lit la configuration enregistrée dans la mémoire du banc.</p>
 
 <div class="info-box">
-    <strong>État de la liaison :</strong> Assurez-vous que le banc de test est sous tension et appairé en Bluetooth ou USB avant de modifier les réglages.
+    <strong>Connexion :</strong> le banc doit être allumé et connecté (Bluetooth ou USB) avant d'ouvrir cet écran.
 </div>
 
-<h2>Configuration du banc de test (Page 1)</h2>
-<div class="param-item">
-    <p><strong>Baud Rate :</strong> Permet de changer la vitesse de communication du banc de test (redémarrage de la carte nécessaire).</p>
-</div>
-<div class="param-item">
-    <p><strong>Résolution du banc de test :</strong> Fréquence d'échantillonnage et précision des mesures (nombre de mesures par seconde).</p>
-</div>
-<div class="param-item">
-    <p><strong>Capacité EEPROM :</strong> Permet de définir la taille de la mémoire EEPROM disponible sur la carte.</p>
-</div>
-<div class="param-item">
-    <p><strong>Durée d'enregistrement :</strong> Permet de définir la durée maximale d'enregistrement d'une courbe en secondes.</p>
-</div>
-<div class="param-item">
-    <p><strong>Type de batterie :</strong> Définit le type d'accumulateur utilisé pour avertir lorsque la tension d'alimentation chute.</p>
-</div>
+<h2>Page 1</h2>
+<div class="item"><p><strong>Vitesse (baud) :</strong> vitesse série du banc. Si vous la modifiez, une confirmation est demandée : le téléphone devra ensuite utiliser la même vitesse, sinon il ne pourra plus se connecter.</p></div>
+<div class="item"><p><strong>Résolution du banc :</strong> résolution des mesures.</p></div>
+<div class="item"><p><strong>Taille EEPROM :</strong> taille de la mémoire qui stocke les courbes de poussée.</p></div>
+<div class="item"><p><strong>Durée max d'enregistrement :</strong> durée maximale d'un enregistrement, en secondes.</p></div>
+<div class="item"><p><strong>Type de batterie :</strong> type de batterie, utilisé pour vous avertir quand la tension est trop basse.</p></div>
+<div class="item"><p><strong>Type de capteur CH1 / CH2 :</strong> capteurs de pression branchés sur la carte (uniquement sur les cartes qui ont des entrées de pression).</p></div>
+<div class="item"><p><strong>Type de télémétrie :</strong> vitesse d'envoi des valeurs de télémétrie (Fast, Medium, Slow, Very slow). Utilisez une vitesse plus lente avec les modules longue portée.</p></div>
 
-<h2>Configuration du banc de test (Page 2)</h2>
-<ul>
-    <li><strong>Informations du firmware :</strong> Récupère et affiche la version du logiciel embarqué et le type de matériel.</li>
-    <li><strong>Unités du banc de test :</strong> Permet de choisir les unités de mesure (métriques ou impériales).</li>
-    <li><strong>Calibration du capteur :</strong> Permet d'étalonner la jauge de contrainte / capteur d'effort à l'aide d'une masse connue.</li>
-</ul>
+<h2>Page 2</h2>
+<div class="item"><p><strong>Nom du banc :</strong> modèle et version du firmware de la carte.</p></div>
+<div class="item"><p><strong>Unités :</strong> unité de poussée utilisée par le banc.</p></div>
+<div class="item"><p><strong>Nom Bluetooth :</strong> nom du Bluetooth intégré des cartes ESP32 (firmware 1.8 ou plus récent).</p></div>
+<div class="item"><p><strong>Facteur et décalage de calibration :</strong> résultat de la calibration du capteur de force.</p></div>
+
+<h2>Calibrer le capteur de force</h2>
+<ol>
+    <li class="step-item">Saisissez le <strong>poids de calibration</strong> en kg (il doit être supérieur à zéro).</li>
+    <li class="step-item">Appuyez sur <strong>[Calibration]</strong>, retirez tout poids du capteur et appuyez sur OK : le banc fait la tare.</li>
+    <li class="step-item">Posez le poids de calibration sur le capteur et appuyez sur OK. Le nouveau facteur de calibration s'affiche à la fin de la calibration.</li>
+    <li class="step-item">Appuyez sur <strong>[Enreg]</strong> pour enregistrer la nouvelle calibration dans le banc.</li>
+</ol>
+
+<h2>Sauvegarde</h2>
+<p>Appuyez sur <strong>[Enreg]</strong> pour envoyer la configuration au banc. Si vous appuyez sur <strong>[Fermer]</strong> ou sur Retour après avoir modifié une valeur (y compris par une calibration) sans l'envoyer, l'application vous demande si vous voulez envoyer vos modifications : <strong>[Sauvegarder]</strong>, <strong>[Quitter sans sauvegarder]</strong> ou <strong>[Annuler]</strong>.</p>
 
 </body>
 </html>

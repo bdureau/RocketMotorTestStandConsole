@@ -1,13 +1,13 @@
 package com.rocketmotorteststand;
 
-/**
+/*
  * @description: Single source of truth describing what each test stand board model can measure
  * and configure. Every screen used to repeat long chains of
  * name.equals("TestStandESP32V3") || ... checks, and the TestStandESP32V4 board had been
  * forgotten in many of them. All those checks now go through this class, so adding a new
  * board only requires updating the lists below.
  * @author: boris.dureau@neuf.fr
- **/
+ */
 public final class BoardCapabilities {
 
     /** Index of the thrust series inside a thrust curve XYSeriesCollection. */

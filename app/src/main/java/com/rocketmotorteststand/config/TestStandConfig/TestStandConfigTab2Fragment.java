@@ -46,6 +46,26 @@ public class TestStandConfigTab2Fragment extends Fragment {
         return ViewCreated;
     }
 
+    // values shown when the screen was opened (= the configuration read from the board)
+    private String savedState = null;
+
+    /**
+     * @return a string describing the values of this tab. The calibration weight is not
+     * part of the configuration; the calibration factor and offset are, as a calibration
+     * changes them and they must then be uploaded.
+     */
+    private String getState() {
+        return dropdownUnits.getSelectedItemPosition() + "|"
+                + CalibrationFactor.getText().toString() + "|"
+                + CurrentOffset.getText().toString() + "|"
+                + bluetoothName.getText().toString();
+    }
+
+    /** @return true if a value has been changed since the configuration was read */
+    public boolean hasUnsavedChanges() {
+        return ViewCreated && savedState != null && !savedState.equals(getState());
+    }
+
 
     public void setTestStandName(String altiName) {
         this.testStandName.setText(altiName);
@@ -159,6 +179,7 @@ public class TestStandConfigTab2Fragment extends Fragment {
             bluetoothName.setVisibility(View.INVISIBLE);
         }
         ViewCreated = true;
+        savedState = getState();
         return view;
     }
 

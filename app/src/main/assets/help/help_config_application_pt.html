@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Definições da aplicação</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Definições da aplicação</h1>
+
+<p>Este ecrã contém as definições da própria aplicação. São guardadas no telefone e não são enviadas para a bancada de testes.</p>
+
+<h2>Idioma</h2>
+<div class="item">
+    <p><strong>Idioma da aplicação:</strong> por predefinição a aplicação usa o idioma do telefone (<em>Idioma do telefone</em>). Pode forçar um dos idiomas disponíveis: English, Français, Español, Italiano, Nederlands, Русский, Deutsch, Português, Magyar ou Polski. Cada idioma aparece com o seu próprio nome para que encontre sempre o seu. O novo idioma é aplicado a todos os ecrãs e a esta ajuda online assim que guardar, sem reiniciar a aplicação.</p>
+</div>
+
+<h2>Apresentação</h2>
+<div class="item"><p><strong>Cor do gráfico:</strong> cor das curvas de impulso.</p></div>
+<div class="item"><p><strong>Fundo do gráfico:</strong> cor de fundo dos gráficos. <em>Garanta que contrasta com a cor da curva!</em></p></div>
+<div class="item"><p><strong>Tamanho da letra:</strong> tamanho do texto dos gráficos.</p></div>
+<div class="item"><p><strong>Biblioteca gráfica:</strong> motor dos gráficos. A partir do Android 8 é sempre usada a biblioteca <strong>MPAndroidChart</strong>, que não pode ser alterada.</p></div>
+
+<h2>Unidades</h2>
+<div class="item"><p><strong>Unidade de impulso:</strong> kg, libras ou newtons.</p></div>
+<div class="item"><p><strong>Unidade de pressão:</strong> PSI, BAR ou kPascal (bancadas com sensores de pressão).</p></div>
+
+<h2>Ligação</h2>
+<div class="item"><p><strong>Tipo de ligação:</strong> <strong>Bluetooth</strong>, ou <strong>USB</strong> para um cabo ou um módulo de telemetria de longo alcance (3DR, LoRa).</p></div>
+<div class="item"><p><strong>Velocidade (baud):</strong> velocidade USB. Deve ser igual à da bancada (38400 baud por predefinição).</p></div>
+<div class="item"><p><strong>Permitir gravação manual:</strong> mostra o botão <strong>[Gravação]</strong> no ecrã de estado para iniciar uma gravação a partir do telefone.</p></div>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; AVISO DE CONFIGURAÇÃO USB</div>
+    <div><strong>Suporte USB completo:</strong> ative-o <strong>apenas</strong> quando a bancada estiver ligada diretamente por cabo USB. <strong>Mantenha-o desativado</strong> com módulos de telemetria de longo alcance (LoRa / 3DR).</div>
+</div>
+
+<h2>Botões</h2>
+<div class="item"><p><strong>[Guardar]:</strong> guarda as definições e aplica-as de imediato.</p></div>
+<div class="item"><p><strong>[Predefinição]:</strong> substitui todas as definições do ecrã pelo seu valor predefinido. Primeiro, um aviso pede-lhe confirmação. Os valores predefinidos só são guardados quando carrega em <strong>[Guardar]</strong>: se sair sem guardar, as definições anteriores são mantidas.</p></div>
+<div class="item"><p><strong>[Fechar]:</strong> fecha o ecrã. Se alterou algo sem guardar, a aplicação pergunta se pretende guardar: <strong>[Guardar]</strong>, <strong>[Sair sem guardar]</strong> ou <strong>[Cancelar]</strong>. A mesma pergunta é feita com o botão Voltar.</p></div>
+
+</body>
+</html>

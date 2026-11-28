@@ -1,59 +1,60 @@
 <!DOCTYPE html>
-<html>
+<html lang="it">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impostazioni dell'applicazione</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
         .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
         .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
         .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .setting-item { margin-bottom: 12px; }
-        .setting-item strong { color: #0277BD; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
         ul, ol { padding-left: 20px; }
     </style>
 </head>
 <body>
 
-<h1>Configurazione dell'applicazione Test Stand</h1>
+<h1>Impostazioni dell'applicazione</h1>
 
-<p>Tutte le impostazioni di configurazione sono raggruppate in un'unica schermata.</p>
+<p>Questa schermata contiene le impostazioni dell'applicazione stessa. Sono memorizzate sul telefono e non vengono inviate al banco prova.</p>
 
-<h2>Impostazioni Generali</h2>
-<div class="setting-item">
-    <p><strong>Lingua dell'applicazione:</strong> Mostra la lingua attiva (attualmente impostata automaticamente in base alla lingua del dispositivo).</p>
+<h2>Lingua</h2>
+<div class="item">
+    <p><strong>Lingua dell'applicazione:</strong> per impostazione predefinita l'applicazione usa la lingua del telefono (<em>Lingua del telefono</em>). Puoi forzare una delle lingue disponibili: English, Français, Español, Italiano, Nederlands, Русский, Deutsch, Português, Magyar o Polski. Ogni lingua è indicata con il proprio nome, così trovi sempre la tua. La nuova lingua viene applicata a tutte le schermate e a questo aiuto in linea appena salvi, senza riavviare l'applicazione.</p>
 </div>
-<div class="setting-item">
-    <p><strong>Colore del grafico:</strong> Imposta il colore della traccia delle curve di spinta del motore.</p>
-</div>
-<div class="setting-item">
-    <p><strong>Unità dell'applicazione:</strong> Consente di passare dal sistema metrico (Newton, grammi) al sistema imperiale (lbf, once).</p>
-</div>
-<div class="setting-item">
-    <p><strong>Colore di sfondo del grafico:</strong> Imposta il colore di sfondo della visualizzazione grafica. <em>Assicurarsi che sia ben contrastante con il colore della linea del grafico!</em></p>
-</div>
-<div class="setting-item">
-    <p><strong>Dimensione del carattere:</strong> Regola la dimensione del testo visualizzato sui grafici e nella console.</p>
-</div>
-<div class="setting-item">
-    <p><strong>Baud Rate:</strong> Velocità di comunicazione per il cavo USB (deve corrispondere esattamente alla velocità del banco di prova, di norma 38400 baud).</p>
-</div>
-<div class="setting-item">
-    <p><strong>Tipo di connessione:</strong> Seleziona tra <strong>Bluetooth</strong> (corto raggio) o <strong>USB</strong> (cavo diretto o moduli radio per telemetria a lungo raggio).</p>
-</div>
-<div class="setting-item">
-    <p><strong>Libreria grafica:</strong> Consente di selezionare il motore di rendering. <em>Attenzione: su Android 8 e versioni successive, è obbligatorio utilizzare la libreria <strong>MPAndroidChart</strong> per evitare il blocco improvviso dell'applicazione.</em></p>
-</div>
+
+<h2>Visualizzazione</h2>
+<div class="item"><p><strong>Colore grafico:</strong> colore delle curve di spinta.</p></div>
+<div class="item"><p><strong>Sfondo grafico:</strong> colore di sfondo dei grafici. <em>Verifica che sia in contrasto con il colore della curva!</em></p></div>
+<div class="item"><p><strong>Dimensione carattere:</strong> dimensione del testo dei grafici.</p></div>
+<div class="item"><p><strong>Libreria grafica:</strong> motore dei grafici. Da Android 8 viene sempre usata la libreria <strong>MPAndroidChart</strong> e non può essere cambiata.</p></div>
+
+<h2>Unità</h2>
+<div class="item"><p><strong>Unità di spinta:</strong> kg, libbre o newton.</p></div>
+<div class="item"><p><strong>Unità di pressione:</strong> PSI, BAR o kPascal (banchi con sensori di pressione).</p></div>
+
+<h2>Connessione</h2>
+<div class="item"><p><strong>Tipo di connessione:</strong> <strong>Bluetooth</strong>, oppure <strong>USB</strong> per un cavo o un modulo di telemetria a lungo raggio (3DR, LoRa).</p></div>
+<div class="item"><p><strong>Baud rate:</strong> velocità USB. Deve essere uguale a quella del banco prova (38400 baud per impostazione predefinita).</p></div>
+<div class="item"><p><strong>Consenti registrazione manuale:</strong> mostra il pulsante <strong>[Registrazione]</strong> nella schermata di stato per avviare una registrazione dal telefono.</p></div>
 
 <div class="warning-box">
-    <div class="warning-title">&#9888; AVVISO CONFIGURAZIONE USB</div>
-    <div><strong>Supporto USB completo:</strong> Attivare <strong>solo</strong> in presenza di connessione diretta con cavo USB. <strong>Mantenere disattivato</strong> se si utilizzano moduli radio a lunga portata (LoRa o 3DR) per evitare di danneggiare la memoria di configurazione del banco di prova.</div>
+    <div class="warning-title">&#9888; ATTENZIONE CONFIGURAZIONE USB</div>
+    <div><strong>Supporto USB completo:</strong> attivalo <strong>solo</strong> quando il banco è collegato direttamente con un cavo USB. <strong>Lascialo disattivato</strong> con i moduli di telemetria a lungo raggio (LoRa / 3DR).</div>
 </div>
 
-<h2>Salvataggio delle modifiche</h2>
-<p>Al termine delle modifiche, toccare <strong>[Salva]</strong> per confermare i parametri. È inoltre possibile uscire senza salvare o ripristinare i valori predefiniti di fabbrica.</p>
+<h2>Pulsanti</h2>
+<div class="item"><p><strong>[Salva]:</strong> memorizza le impostazioni e le applica subito.</p></div>
+<div class="item"><p><strong>[Predefinito]:</strong> sostituisce tutte le impostazioni della schermata con il valore predefinito. Prima un avviso ti chiede di confermare. I valori predefiniti vengono memorizzati solo quando premi <strong>[Salva]</strong>: se esci senza salvare, le impostazioni precedenti vengono mantenute.</p></div>
+<div class="item"><p><strong>[Chiudi]:</strong> chiude la schermata. Se hai cambiato qualcosa senza salvare, l'applicazione ti chiede se vuoi salvare: <strong>[Salva]</strong>, <strong>[Esci senza salvare]</strong> o <strong>[Annulla]</strong>. La stessa domanda viene posta con il tasto Indietro.</p></div>
 
 </body>
 </html>

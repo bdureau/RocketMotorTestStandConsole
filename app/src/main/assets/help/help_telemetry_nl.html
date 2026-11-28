@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemetrie en status</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Telemetrie en status</h1>
+
+<h2>Telemetrie</h2>
+<p>Het telemetriescherm toont en tekent in realtime de waarden die de testbank verstuurt terwijl een motor brandt: stuwkracht en, op printen met druksensoren, de druk van kanaal 1 en kanaal 2. De waarden worden omgezet naar de eenheden die in de applicatie-instellingen zijn gekozen.</p>
+<ul>
+    <li><strong>[Telemetrie starten]</strong> start de ontvangst van de waarden.</li>
+    <li><strong>[Telemetrie stoppen]</strong> stopt deze.</li>
+</ul>
+
+<h2>Status</h2>
+<p>Het statusscherm toont de toestand van de testbank: huidige stuwkracht, huidige drukken, batterijspanning, verbindingstype en geheugengebruik. Zo kunt u vóór een test controleren of de krachtopnemer en de sensoren goed werken.</p>
+<p>Als <em>Handmatige opname toestaan</em> in de applicatie-instellingen is ingeschakeld, start de knop <strong>[Opname]</strong> een opname vanaf de telefoon.</p>
+
+<div class="info-box">
+    <strong>Telemetrie met groot bereik:</strong> kies met een 3DR- of LoRa-module een trager <em>telemetrietype</em> in de configuratie van de testbank en controleer de verbinding met het scherm <em>Verbinding testen</em> vóór de ontsteking.
+</div>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; VEILIGHEID</div>
+    <div>Blijf altijd op veilige afstand van de testbank terwijl een motor brandt. Ga er nooit naartoe om naar de telefoon te kijken.</div>
+</div>
+
+</body>
+</html>

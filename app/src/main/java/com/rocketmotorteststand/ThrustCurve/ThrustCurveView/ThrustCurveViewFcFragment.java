@@ -3,7 +3,6 @@ package com.rocketmotorteststand.ThrustCurve.ThrustCurveView;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,7 +10,6 @@ import android.view.ViewGroup;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.github.mikephil.charting.data.Entry;
 import com.rocketmotorteststand.BoardCapabilities;
 import com.rocketmotorteststand.ConsoleApplication;
 import com.rocketmotorteststand.R;
@@ -29,7 +27,6 @@ import org.afree.data.xy.XYSeriesCollection;
 import org.afree.graphics.SolidColor;
 import org.afree.graphics.geom.Font;
 
-import java.util.ArrayList;
 
 /**
  * @description: Thrust curve chart tab drawn with the AFreeChart library (used on Android

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfiguracja stanowiska</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Konfiguracja stanowiska</h1>
+
+<p>Konfiguracja stanowiska jest podzielona na 2 strony (przesuń w lewo lub w prawo, aby zmienić stronę). Po otwarciu ekranu aplikacja odczytuje konfigurację zapisaną w pamięci stanowiska.</p>
+
+<div class="info-box">
+    <strong>Połączenie:</strong> przed otwarciem tego ekranu stanowisko musi być włączone i połączone (Bluetooth lub USB).
+</div>
+
+<h2>Strona 1</h2>
+<div class="item"><p><strong>Prędkość transmisji:</strong> prędkość portu szeregowego stanowiska. Przy zmianie wymagane jest potwierdzenie: telefon musi potem używać tej samej prędkości, w przeciwnym razie nie będzie mógł się połączyć.</p></div>
+<div class="item"><p><strong>Rozdzielczość stanowiska:</strong> rozdzielczość pomiarów.</p></div>
+<div class="item"><p><strong>Rozmiar EEPROM:</strong> rozmiar pamięci przechowującej krzywe ciągu.</p></div>
+<div class="item"><p><strong>Limit czasu rejestracji:</strong> maksymalny czas rejestracji w sekundach.</p></div>
+<div class="item"><p><strong>Typ akumulatora:</strong> typ akumulatora, służy do ostrzegania o zbyt niskim napięciu.</p></div>
+<div class="item"><p><strong>Typ czujnika CH1 / CH2:</strong> czujniki ciśnienia podłączone do płytki (tylko na płytkach z wejściami ciśnienia).</p></div>
+<div class="item"><p><strong>Typ telemetrii:</strong> częstotliwość wysyłania danych telemetrii (Fast, Medium, Slow, Very slow). Przy modułach dalekiego zasięgu używaj wolniejszego trybu.</p></div>
+
+<h2>Strona 2</h2>
+<div class="item"><p><strong>Nazwa stanowiska:</strong> model i wersja firmware płytki.</p></div>
+<div class="item"><p><strong>Jednostki:</strong> jednostka ciągu używana przez stanowisko.</p></div>
+<div class="item"><p><strong>Nazwa Bluetooth:</strong> nazwa wbudowanego Bluetooth płytek ESP32 (firmware 1.8 lub nowszy).</p></div>
+<div class="item"><p><strong>Współczynnik i przesunięcie kalibracji:</strong> wynik kalibracji tensometru.</p></div>
+
+<h2>Kalibracja tensometru</h2>
+<ol>
+    <li class="step-item">Wprowadź <strong>masę kalibracyjną</strong> w kg (musi być większa od zera).</li>
+    <li class="step-item">Naciśnij <strong>[Kalibruj]</strong>, zdejmij wszelkie obciążenie z tensometru i naciśnij OK: stanowisko wykonuje tarowanie.</li>
+    <li class="step-item">Połóż masę kalibracyjną na tensometrze i naciśnij OK. Po zakończeniu kalibracji wyświetli się nowy współczynnik.</li>
+    <li class="step-item">Naciśnij <strong>[Wyślij]</strong>, aby zapisać nową kalibrację w stanowisku.</li>
+</ol>
+
+<h2>Zapisywanie</h2>
+<p>Naciśnij <strong>[Wyślij]</strong>, aby wysłać konfigurację do stanowiska. Jeśli po zmianie wartości (także przez kalibrację) naciśniesz <strong>[Zamknij]</strong> lub Wstecz bez wysłania, aplikacja zapyta, czy wysłać zmiany: <strong>[Zapisz]</strong>, <strong>[Wyjdź bez zapisywania]</strong> lub <strong>[Anuluj]</strong>.</p>
+
+</body>
+</html>

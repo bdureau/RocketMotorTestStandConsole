@@ -153,7 +153,7 @@
 
     <string name="phone_english">anglais</string>
     <string name="phone_french">français</string>
-    <string name="phone_language">langue du téléphone</string>
+    <string name="phone_language">Langue du téléphone</string>
     <string name="config_unit_kg">Kg</string>
     <string name="config_unit_pounds">Livres</string>
     <string name="config_unit_newtons">Newtons</string>
@@ -462,4 +462,13 @@
     <string name="files_saved">Fichiers enregistrés dans Download/RocketMotorTestStand :</string>
     <string name="no_burn_detected">Aucune combustion détectée dans cette courbe (la poussée ne redescend jamais sous 5% de son maximum)</string>
     <string name="flash_firmware_title">Mise à jour du firmware</string>
-</resources>
+    <!-- Unsaved changes and default settings warnings -->
+    <string name="unsaved_changes_title">Modifications non sauvegardées</string>
+    <string name="unsaved_changes_msg">Vos modifications n\'ont pas été sauvegardées. Voulez-vous les sauvegarder avant de quitter ?</string>
+    <string name="unsaved_changes_save">Sauvegarder</string>
+    <string name="unsaved_changes_discard">Quitter sans sauvegarder</string>
+    <string name="dialog_cancel">Annuler</string>
+    <string name="restore_default_title">Restaurer la configuration par défaut</string>
+    <string name="restore_default_msg">Tous les paramètres de cet écran vont être remplacés par leurs valeurs par défaut. Vos paramètres actuels seront perdus lors de la sauvegarde. Voulez-vous continuer ?</string>
+    <string name="restore_default_ok">Restaurer</string>
+</resources>

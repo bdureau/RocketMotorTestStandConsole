@@ -1,59 +1,84 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Settings</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
         .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
         .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
         .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .setting-item { margin-bottom: 12px; }
-        .setting-item strong { color: #0277BD; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
         ul, ol { padding-left: 20px; }
     </style>
 </head>
 <body>
 
-<h1>Configure Test Stand Application</h1>
+<h1>Application Settings</h1>
 
-<p>The configuration settings are grouped into a single accessible screen.</p>
+<p>This screen contains the settings of the application itself. They are stored on your phone and are not sent to the test stand.</p>
 
-<h2>General Settings</h2>
-<div class="setting-item">
-    <p><strong>Application Language:</strong> Displays current language setting (currently follows the Android system language automatically).</p>
+<h2>Language</h2>
+<div class="item">
+    <p><strong>Application Language:</strong> by default the application uses the language of your phone (<em>Phone language</em>). You can force one of the available languages: English, Français, Español, Italiano, Nederlands, Русский, Deutsch, Português, Magyar or Polski. Each language is shown with its own name so you can always find yours. The new language is applied to every screen and to this online help as soon as you save, without restarting the application.</p>
 </div>
-<div class="setting-item">
-    <p><strong>Graph Color:</strong> Defines the stroke color used to plot motor thrust curves.</p>
+
+<h2>Display</h2>
+<div class="item">
+    <p><strong>Graph Color:</strong> color of the thrust curves.</p>
 </div>
-<div class="setting-item">
-    <p><strong>Application Units:</strong> Toggles measurement units between Metric (Newtons, grams) and Imperial (lbf, ounces).</p>
+<div class="item">
+    <p><strong>Graph Background Color:</strong> background color of the graphs. <em>Make sure it contrasts with the curve color!</em></p>
 </div>
-<div class="setting-item">
-    <p><strong>Graph Background Color:</strong> Sets the background color of the chart view. <em>Ensure it contrasts sufficiently with the plot curve color!</em></p>
+<div class="item">
+    <p><strong>Font Size:</strong> size of the text of the graphs.</p>
 </div>
-<div class="setting-item">
-    <p><strong>Font Size:</strong> Adjusts text size across graphs and console displays for optimal readability.</p>
+<div class="item">
+    <p><strong>Graphics Library:</strong> graph engine. From Android 8 the <strong>MPAndroidChart</strong> library is always used and cannot be changed.</p>
 </div>
-<div class="setting-item">
-    <p><strong>Baud Rate:</strong> Sets the serial communication speed for direct USB OTG cable connections (must match the test stand board speed, typically 38400 baud).</p>
+
+<h2>Units</h2>
+<div class="item">
+    <p><strong>Thrust Units:</strong> kg, pounds or newtons.</p>
 </div>
-<div class="setting-item">
-    <p><strong>Connection Type:</strong> Selects between <strong>Bluetooth</strong> (short-range) and <strong>USB</strong> (direct OTG cable or long-range 3DR / LoRa radio modems).</p>
+<div class="item">
+    <p><strong>Pressure Units:</strong> PSI, BAR or kPascal (test stands with pressure sensors).</p>
 </div>
-<div class="setting-item">
-    <p><strong>Graphics Library:</strong> Allows switching between rendering engines. <em>Note: On Android 8.0 and above, you must select the <strong>MPAndroidChart</strong> library to prevent application crashes.</em></p>
+
+<h2>Connection</h2>
+<div class="item">
+    <p><strong>Connection Type:</strong> <strong>Bluetooth</strong>, or <strong>USB</strong> for a cable or a long range telemetry module (3DR, LoRa).</p>
+</div>
+<div class="item">
+    <p><strong>Baud Rate:</strong> USB speed. It must match the speed of the test stand (38400 baud by default).</p>
+</div>
+<div class="item">
+    <p><strong>Allow manual recording:</strong> shows the <strong>[Recording]</strong> button on the status screen to start a recording from the phone.</p>
 </div>
 
 <div class="warning-box">
     <div class="warning-title">&#9888; USB CONFIGURATION WARNING</div>
-    <div><strong>Full USB Support:</strong> Enable this option <strong>only</strong> when connected directly via a USB cable. <strong>Keep disabled</strong> when using wireless long-range telemetry modules (LoRa / 3DR) to prevent EEPROM configuration corruption.</div>
+    <div><strong>Full USB Support:</strong> enable it <strong>only</strong> when the test stand is connected directly with a USB cable. <strong>Keep it disabled</strong> with long range telemetry modules (LoRa / 3DR).</div>
 </div>
 
-<h2>Saving Changes</h2>
-<p>Whenever you are done, click on <strong>[Save]</strong> to apply and store your new parameters. You can also exit without saving or restore factory default settings via the menu options.</p>
+<h2>Buttons</h2>
+<div class="item">
+    <p><strong>[Save]:</strong> stores the settings and applies them immediately.</p>
+</div>
+<div class="item">
+    <p><strong>[Default]:</strong> replaces every setting of the screen by its default value. A warning asks you to confirm first. The default values are only stored when you press <strong>[Save]</strong>: if you leave without saving, your previous settings are kept.</p>
+</div>
+<div class="item">
+    <p><strong>[Dismiss]:</strong> closes the screen. If you have changed something without saving, the application asks whether you want to save: <strong>[Save]</strong>, <strong>[Leave without saving]</strong> or <strong>[Cancel]</strong>. The same question is asked when you press the Back button.</p>
+</div>
 
 </body>
 </html>

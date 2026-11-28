@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuração do módulo eByte LoRa E220</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
+        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        ul, ol { padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Configuração do módulo eByte LoRa E220</h1>
+
+<p>Para fazer telemetria de longo alcance, tem de substituir o módulo Bluetooth por um módulo de telemetria de longo alcance como o LoRa E220.</p>
+
+<h3>Módulos testados com sucesso</h3>
+<ul>
+    <li>E220-400T30D</li>
+    <li>E220-400T30S</li>
+    <li>E220-900T30D</li>
+    <li>E220-900T30S</li>
+    <li>E220-400T22D</li>
+    <li>E220-900T22S</li>
+</ul>
+
+<p>
+    <img src="file:///android_asset/help/images/E220-900T22S.jpg" alt="Módulo LoRa E220 SMD"/>
+    <img src="file:///android_asset/help/images/E220-900T30D.jpg" alt="Módulo LoRa E220 DIP"/>
+</p>
+
+<div class="info-box">
+    <strong>Alimentação:</strong> a bateria do dispositivo Android tem de ser suficiente para alimentar o módulo LoRa. Use uma bateria externa se o módulo for potente.
+</div>
+
+<h2>Material necessário</h2>
+<ul>
+    <li>Um cabo adaptador série USB-TTL.<br/><img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="Cabo TTL"/></li>
+    <li>Um adaptador USB (USB-C ou Micro-USB conforme o dispositivo Android).<br/><img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="Adaptador USB"/></li>
+    <li>Um adaptador JST e cabos JST compatíveis.</li>
+</ul>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; IMPORTANTE: JUMPERS</div>
+    <div>Para entrar no modo de configuração, tem de colocar <strong>os dois jumpers</strong>. Antes da utilização, <strong>retire os dois jumpers</strong> para sair do modo de configuração.</div>
+</div>
+
+<h2>Acertar a velocidade</h2>
+<p>O módulo tem de ser configurado para funcionar com a sua placa. Estes módulos vêm normalmente configurados a 57600 baud, mas a placa funciona por predefinição a 38400 baud. Certifique-se de que se liga à velocidade correta.</p>
+
+<div class="warning-box">
+    <div class="warning-title">&#9888; CUIDADO</div>
+    <div>Não desligue o módulo nem o cabo durante os passos seguintes.</div>
+</div>
+
+<h2>Procedimento</h2>
+<ol>
+    <li class="step-item"><strong>Preparar o material:</strong> coloque os dois jumpers no módulo. Ligue o módulo ao dispositivo Android com um cabo OTG ou um adaptador USB.</li>
+    <li class="step-item"><strong>Ler a configuração:</strong> carregue em <strong>[Ler cfg]</strong>. A aplicação liga-se ao módulo a 9600 baud e depois carrega a configuração atual.</li>
+    <li class="step-item"><strong>Guardar a configuração:</strong> altere os parâmetros pretendidos. Escolha uma velocidade compatível com a placa (38400 baud por predefinição). Os canais têm de ser iguais no emissor e no recetor. Se definir uma chave de encriptação, tem de ser igual nos dois. Carregue em <strong>[Guardar cfg]</strong> para escrever a configuração. Em caso de erro, a gravação é interrompida.</li>
+    <li class="step-item"><strong>Modo normal:</strong> desligue o módulo e <strong>retire os dois jumpers</strong> antes de o instalar.</li>
+</ol>
+
+<div class="info-box">
+    <strong>Par de módulos:</strong> os módulos LoRa são vendidos aos pares; repita o mesmo procedimento para cada módulo.<br/>
+    <em>Nota: os módulos de telemetria LoRa ainda não funcionam com as placas ESP32.</em>
+</div>
+
+<!-- unsaved-changes-note -->
+<div class="info-box">
+    <strong>Alterações não guardadas:</strong> se modificar a configuração lida do módulo e depois carregar em <strong>[Fechar]</strong> ou no botão Voltar sem guardar, a aplicação pergunta se pretende guardar primeiro as alterações. Escolha <strong>[Guardar]</strong> para as escrever no módulo, <strong>[Sair sem guardar]</strong> para as descartar ou <strong>[Cancelar]</strong> para permanecer no ecrã.
+</div>
+
+</body>
+</html>

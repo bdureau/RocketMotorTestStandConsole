@@ -1,34 +1,44 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кривые тяги</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
         .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .screen-item { margin-bottom: 12px; }
-        .screen-item strong { color: #0277BD; }
+        .item { margin-bottom: 12px; }
+        .item strong, .step-item strong { color: #0277BD; }
+        .step-item { margin-bottom: 10px; }
+        .hardware-item { margin-bottom: 12px; }
+        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
         ul, ol { padding-left: 20px; }
     </style>
 </head>
 <body>
 
-<h1>Справка по экрану кривых тяги</h1>
+<h1>Кривые тяги</h1>
 
-<p>Раздел кривых тяги разделен на 2 основных экрана:</p>
+<p>После чтения кривых тяги, сохранённых в стенде, выберите кривую в списке, чтобы открыть её. Кривая отображается на 2 страницах (проведите пальцем, чтобы сменить страницу).</p>
 
-<div class="screen-item">
-    <p><strong>График кривых:</strong> Отображает интерактивные кривые тяги двигателя. На этом экране можно выбрать нужные графики для отображения (в настоящее время доступна только тяга, в будущем планируется поддержка давления в камере сгорания).</p>
-</div>
+<h2>Просмотр кривой</h2>
+<div class="item"><p>Строит график тяги во времени и, на платах с датчиками давления, давления каналов 1 и 2. Кнопка <strong>[Выбрать кривую]</strong> позволяет выбрать отображаемые кривые. Масштаб меняется двумя пальцами.</p></div>
 
-<div class="screen-item">
-    <p><strong>Информация о тяге:</strong> Отображает подробную сводку текущей кривой тяги (пиковая тяга, полный импульс, время работы двигателя). Вы также можете экспортировать все записанные кривые в формат CSV.</p>
-</div>
+<h2>Информация о кривой</h2>
+<div class="item"><p>Показывает основные параметры двигателя: длительность записи, время работы, максимальную и среднюю тягу, полный импульс, класс двигателя и максимальные давления. Горение определяется автоматически: конец горения — момент, когда тяга опускается ниже 5% от максимума.</p></div>
+
+<h2>Экспорт и отправка</h2>
+<div class="item"><p><strong>[Экспорт в CSV]</strong> / <strong>[Полный экспорт в CSV]:</strong> сохраняет измерения в файл CSV, который открывается в электронной таблице.</p></div>
+<div class="item"><p><strong>[Экспорт в ENG]:</strong> создаёт файл RASP .eng для симуляторов ракет (OpenRocket, RockSim...). Введите диаметр, длину, замедления, массу топлива, полную массу и производителя двигателя.</p></div>
+<div class="item"><p><strong>[Отправить Eng]</strong> / <strong>[Отправить Zip]:</strong> передаёт файлы через другое приложение (почта, мессенджер, облако...).</p></div>
 
 <div class="info-box">
-    <strong>Совет по экспорту :</strong> Созданный CSV-файл можно открыть в электронных таблицах или специализированных программах для детального анализа характеристик двигателя.
+    <strong>Где файлы?</strong> Экспортированные файлы сохраняются в папке <em>Download/RocketMotorTestStand</em> телефона.
 </div>
 
 </body>
