@@ -1,5 +1,5 @@
 package com.rocketmotorteststand.Flash;
-/**
+/*
  *   @description: This is used to flash the ESP32 altimeter firmware from the Android device using an OTG cable
  *   so that the store Android application is compatible with the altimeter.
  *   Note that this is an Android port of the ESPLoader.py done by myself
@@ -15,7 +15,7 @@ package com.rocketmotorteststand.Flash;
  *  Note: the flashing is very slow due to the delay en the send command. This needs to be improved
  *  Also the reset() and enterBootLoader() do not currently work, you will need to enter the bootloader mode using the reset
  *  and boot buttons on the board
- **/
+ */
 import com.physicaloid.lib.Physicaloid;
 
 import java.io.ByteArrayOutputStream;

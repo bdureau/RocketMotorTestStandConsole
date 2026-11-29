@@ -1,5 +1,5 @@
 package com.rocketmotorteststand.Flash;
-/**
+/*
  *   @description: This is used to flash the STM32 altimeter firmware from the Android device using an OTG cable
  *   so that the store Android application is compatible with the altimeter.
  *   Note that this is an Android port of the stm32loader.py (stm32flash) done by myself
@@ -12,7 +12,7 @@ package com.rocketmotorteststand.Flash;
  *
  *   @author: boris.dureau@neuf.fr
  *
- **/
+ */
 import com.google.android.gms.common.util.IOUtils;
 import com.physicaloid.lib.Physicaloid;
 

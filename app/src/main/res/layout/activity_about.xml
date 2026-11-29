@@ -16,6 +16,10 @@
         android:layout_height="wrap_content"
         android:id="@+id/imageView"
         android:src="@drawable/ic_launcher"
+        android:background="@android:color/white"
+        android:padding="4dp"
+        android:adjustViewBounds="true"
+        android:contentDescription="@string/thrustcurve"
         android:layout_above="@+id/txtViewTitle"
         android:layout_centerHorizontal="true" />
 

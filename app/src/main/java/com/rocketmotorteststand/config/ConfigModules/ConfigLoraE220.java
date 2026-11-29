@@ -29,13 +29,13 @@ import com.rocketmotorteststand.config.AppConfigTabActivity;
 
 import java.nio.ByteBuffer;
 
-/**
+/*
  * @description: This allows the configuration of Lora Ebytes telemetry modules from an Android
  * phone or tablet using a ttl cable.
  * This is not perfect code but should work. Feel free to re-use it for your own project.
  * Make sure that you report any bugs or suggestions so that it can be improved
  * @author: boris.dureau@neuf.fr
- **/
+ */
 public class ConfigLoraE220 extends AppCompatActivity implements UnsavedChangesHelper.Screen {
 
     // values shown after the configuration was read from the module (null = not read yet)
