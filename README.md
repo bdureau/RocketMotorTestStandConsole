@@ -19,3 +19,7 @@ If you download it from the store make sure that you do flash your board firmwar
 <p></p>
 Currently available in French and English. I am looking for help to translate the app to other languages if your language is not English and you want to contribute please contact me.
 The string to translate are in the string.xml files
+
+## Website
+
+Documentation and more information about my altimeters and my rocketry projects: [Bear Altimeters](https://bear.altimeter.bdureau.com/)
