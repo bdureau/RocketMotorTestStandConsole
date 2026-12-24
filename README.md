@@ -17,8 +17,8 @@ https://play.google.com/store/apps/details?id=com.rocketmotorteststand
 <p></p>
 If you download it from the store make sure that you do flash your board firmware so that it is compatible with ths application.
 <p></p>
-Currently available in French and English. I am looking for help to translate the app to other languages if your language is not English and you want to contribute please contact me.
-The string to translate are in the string.xml files
+Currently available in English, French, German, Spanish, Italian, Dutch, Polish, Portuguese, Hungarian and Russian. I am looking for help to translate the app to other languages if your language is not in the list and you want to contribute please contact me.
+The string to translate are in the strings.xml files
 
 ## Website
 
